@@ -1,4 +1,4 @@
-const CACHE = 'german-g1-v1';
+const CACHE = 'german-g1-v2';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './hero.png', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
 
 self.addEventListener('install', (event) => {
