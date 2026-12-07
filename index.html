@@ -152,6 +152,7 @@
   .drawer a.active { background: var(--raised); font-weight: 700; box-shadow: inset 3px 0 0 var(--teal); }
   .drawer .d-foot { margin-top: auto; padding: 14px 18px; color: var(--ink2); font-size: 11.5px; border-top: 1px solid var(--hairline); }
 
+  .word .big { font-size: 32px; font-weight: 800; color: var(--teal); line-height: 1.6; min-height: 52px; display: flex; align-items: center; }
   .word .pic { width: 64px; height: 64px; object-fit: cover; border-radius: 14px; }
   .sentence .pic { width: 56px; height: 56px; object-fit: cover; border-radius: 12px; flex-shrink: 0; }
   .quiz-prompt .pic { width: 56px; height: 56px; object-fit: cover; border-radius: 12px; }
@@ -183,7 +184,7 @@
 <div class="card">
   <header>
     <h1>ألماني الصف الأول</h1>
-    <p class="fact">منهج Mini Deutsch 1 · الدروس ١-٤</p>
+    <p class="fact">منهج Mini Deutsch 1 · الدروس ١-٥ (الكتاب كامل)</p>
     <p class="intro">تطبيق بسيط لولي الأمر والطفل يذاكروا الألماني مع بعض: دوس على أي كلمة أو جملة تسمعها متنطقة بالألماني، وتحتها معناها بالعربي.</p>
   </header>
 
@@ -191,8 +192,8 @@
   <p class="caption">رسم توضيحي للتطبيق.</p>
 
   <div class="callout">
-    <b>أول أربع دروس من الكتاب الحقيقي</b>
-    <p>المحتوى متبني على منهج Mini Deutsch 1: الدرس الأول «Das bin ich» (التعارف)، والتاني «Das Abc» (الحروف وكلماتها)، والتالت «Guten Morgen» (التحيات)، والرابع «Mein Name ist» (اسمك إيه بطريقة تانية). النصوص والرسومات من إعدادنا على نفس ترتيب الكتاب، من غير ما ننسخ صفحاته. دوس على أي كلمة أو جملة تسمعها بالألماني.</p>
+    <b>الكتاب كامل: خمس دروس</b>
+    <p>المحتوى متبني على منهج Mini Deutsch 1: الدرس الأول «Das bin ich» (التعارف)، والتاني «Das Abc» (الحروف وكلماتها)، والتالت «Guten Morgen» (التحيات)، والرابع «Mein Name ist» (اسمك إيه بطريقة تانية)، والخامس «Zahlen» (الأرقام والساعة). النصوص والرسومات من إعدادنا على نفس ترتيب الكتاب، من غير ما ننسخ صفحاته. دوس على أي كلمة أو جملة تسمعها بالألماني.</p>
   </div>
 
   <div class="callout danger" id="noSpeech" hidden>
@@ -202,7 +203,7 @@
 
   <main id="main"></main>
 
-  <footer>النطق بيشتغل من المتصفح نفسه، ومفيش حاجة بتتبعت أو بتتسجل. المحتوى متبني على منهج Mini Deutsch 1 بنصوص وشرح من إعدادنا؛ باقي الدروس هتتضاف تباعاً.</footer>
+  <footer>النطق بيشتغل من المتصفح نفسه، ومفيش حاجة بتتبعت أو بتتسجل. المحتوى متبني على منهج Mini Deutsch 1 بنصوص وشرح من إعدادنا؛ الكتاب كامل بقى موجود: خمس دروس بصور وصوت وتمارين.</footer>
 </div>
 
 <script>
@@ -406,6 +407,80 @@ const LESSONS = [
       { play: 'Wer bist du?', q: 'Wer ___ du?', ar: 'اختار الكلمة الناقصة', options: ['bin', 'ist', 'bist', 'dein'], answer: 'bist' },
       { play: 'Mein Name ist Sebastian. Und wie heißt du?', q: 'اسمع الجملة', ar: 'الجملة دي فيها طريقتين من طرق الاسم. إيه هما؟', options: ['Mein Name ist + Wie heißt du', 'Ich bin + Guten Tag', 'Mein Name ist + Tschüss', 'Wer bist du + Hallo'], answer: 'Mein Name ist + Wie heißt du' },
     ] },
+  { id: 'zahlen', icon: '🔢', title: 'الدرس ٥: Zahlen — الأرقام والساعة',
+    note: 'آخر درس في الكتاب: الأرقام من صفر لمية، وبعدين بنتعلم نقول الساعة. دوس على أي رقم أو جملة تسمعه متنطق بالألماني.',
+    hero: 'img/l5-hero.png',
+    sections: [
+      { label: 'الأرقام من صفر ل١٢', note: 'دي أهم أرقام الدرس، وهنحتاجها كمان في الساعة.',
+        words: [
+          { de: 'null', ar: 'صفر', big: '٠' },
+          { de: 'eins', ar: 'واحد', big: '١' },
+          { de: 'zwei', ar: 'اتنين', big: '٢' },
+          { de: 'drei', ar: 'تلاتة', big: '٣' },
+          { de: 'vier', ar: 'أربعة', big: '٤' },
+          { de: 'fünf', ar: 'خمسة', big: '٥' },
+          { de: 'sechs', ar: 'ستة', big: '٦' },
+          { de: 'sieben', ar: 'سبعة', big: '٧' },
+          { de: 'acht', ar: 'تمانية', big: '٨' },
+          { de: 'neun', ar: 'تسعة', big: '٩' },
+          { de: 'zehn', ar: 'عشرة', big: '١٠' },
+          { de: 'elf', ar: 'حداشر', big: '١١' },
+          { de: 'zwölf', ar: 'اتناشر', big: '١٢' }
+        ] },
+      { label: 'من ١٣ لعشرين', note: 'لاحظ النمط: الرقم الصغير + zehn، زي تلاتاشر = drei + zehn.',
+        words: [
+          { de: 'dreizehn', ar: 'تلاتاشر', big: '١٣' },
+          { de: 'vierzehn', ar: 'أربعتاشر', big: '١٤' },
+          { de: 'fünfzehn', ar: 'خمستاشر', big: '١٥' },
+          { de: 'sechzehn', ar: 'ستاشر', big: '١٦' },
+          { de: 'siebzehn', ar: 'سبعتاشر', big: '١٧' },
+          { de: 'achtzehn', ar: 'تمنتاشر', big: '١٨' },
+          { de: 'neunzehn', ar: 'تسعتاشر', big: '١٩' },
+          { de: 'zwanzig', ar: 'عشرين', big: '٢٠' }
+        ] },
+      { label: 'العشرات والمية', note: 'لاحظ إن ٣٠ بتتكتب dreißig بحرف الـ ß، مش zehn.',
+        words: [
+          { de: 'dreißig', ar: 'تلاتين', big: '٣٠' },
+          { de: 'vierzig', ar: 'أربعين', big: '٤٠' },
+          { de: 'fünfzig', ar: 'خمسين', big: '٥٠' },
+          { de: 'sechzig', ar: 'ستين', big: '٦٠' },
+          { de: 'siebzig', ar: 'سبعين', big: '٧٠' },
+          { de: 'achtzig', ar: 'تمانين', big: '٨٠' },
+          { de: 'neunzig', ar: 'تسعين', big: '٩٠' },
+          { de: 'hundert', ar: 'مية', big: '١٠٠' }
+        ] },
+      { label: 'الساعة', note: 'سؤالين بنفس المعنى: بنسأل بيهم عن الوقت.',
+        words: [
+          { de: 'die Uhr', ar: 'الساعة', img: 'img/l5-clock.png' },
+          { de: 'Wie viel Uhr ist es?', ar: 'الساعة كام؟', img: 'img/l5-clock.png' },
+          { de: 'Wie spät ist es?', ar: 'الساعة كام؟ (طريقة تانية)', img: 'img/l5-clock.png' },
+          { de: 'Es ist drei Uhr.', ar: 'الساعة تلاتة.', img: 'img/l5-clock.png' },
+        ] },
+    ],
+    grammar: { title: 'الأرقام المركبة معكوسة!',
+      html: 'في الألماني بنقول الآحاد الأول وبعدين العشرات: <b>53 = dreiundfünfzig</b> يعني حرفياً «تلاتة وخمسين»: <b>drei</b> (٣) + <b>und</b> (و) + <b>fünfzig</b> (٥٠). زي العربي بالظبط: تلاتة وخمسين!' },
+    sentences: [
+      { de: 'Wie viel Uhr ist es?', ar: 'الساعة كام؟', img: 'img/l5-clock.png' },
+      { de: 'Wie spät ist es?', ar: 'الساعة كام؟ (طريقة تانية)', img: 'img/l5-clock.png' },
+      { de: 'Es ist drei Uhr.', ar: 'الساعة تلاتة.', img: 'img/l5-clock.png' },
+      { de: 'Es ist acht Uhr. Guten Morgen!', ar: 'الساعة تمانية. صباح الخير!', img: 'img/l3-morgen.png' },
+      { de: 'Es ist neun Uhr. Gute Nacht!', ar: 'الساعة تسعة. تصبح على خير!', img: 'img/l3-nacht.png' },
+      { de: 'Wie viele Ballons? Fünf Ballons.', ar: 'كام بالونة؟ خمس بالونات.', img: 'img/l5-balloons.png' },
+      { de: 'Wie viele Bücher? Drei Bücher.', ar: 'كام كتاب؟ تلات كتب.', img: 'img/l5-books.png' },
+    ],
+    exercises: [
+      { play: 'sieben', q: 'اسمع الرقم واختاره', ar: 'أي رقم سمعته؟', options: ['٧', '٨', '٦', '٩'], answer: '٧' },
+      { play: 'zwölf', q: 'اسمع الرقم واختاره', ar: 'أي رقم سمعته؟', options: ['١٠', '١١', '١٢', '٢٠'], answer: '١٢' },
+      { play: 'fünfzehn', q: 'اسمع الرقم واختاره', ar: 'خمسطاشر ولا خمسين؟ ركز!', options: ['٥', '١٥', '٥٠', '٥٥'], answer: '١٥' },
+      { play: 'fünfzig', q: 'اسمع الرقم واختاره', ar: 'خمسطاشر ولا خمسين؟ ركز!', options: ['٥', '١٥', '٥٠', '١٦'], answer: '٥٠' },
+      { play: 'dreiundfünfzig', q: 'اسمع الرقم واختاره', ar: 'أي رقم سمعته؟', options: ['٣٥', '٥٣', '٤٣', '٦٣'], answer: '٥٣' },
+      { play: 'achtundvierzig', q: '٤٨ بالألماني =', ar: 'فكر: بنقول الآحاد الأول', options: ['vierundachtzig', 'achtundvierzig', 'vierzigacht', 'achtzigvier'], answer: 'achtundvierzig' },
+      { img: 'img/l5-balloons.png', play: 'Wie viele Ballons? Fünf Ballons.', q: 'عد البالونات', ar: 'كام بالونة في الصورة؟', options: ['drei', 'vier', 'fünf', 'sechs'], answer: 'fünf' },
+      { img: 'img/l5-books.png', play: 'Wie viele Bücher? Drei Bücher.', q: 'عد الكتب', ar: 'كام كتاب في الصورة؟', options: ['zwei', 'drei', 'vier', 'fünf'], answer: 'drei' },
+      { img: 'img/l5-trees.png', play: 'Wie viele Bäume? Vier Bäume.', q: 'عد الشجر', ar: 'كام شجرة في الصورة؟', options: ['drei', 'fünf', 'sechs', 'vier'], answer: 'vier' },
+      { img: 'img/l5-clock.png', play: 'Es ist drei Uhr.', q: 'شوف الساعة', ar: 'الساعة كام في الصورة؟', options: ['Es ist drei Uhr.', 'Es ist acht Uhr.', 'Es ist zwölf Uhr.', 'Es ist sechs Uhr.'], answer: 'Es ist drei Uhr.' },
+      { play: 'Wie spät ist es?', q: 'Wie spät ist es?', ar: 'إيه معنى السؤال ده؟', options: ['الساعة كام؟', 'اسمك إيه؟', 'انت مين؟', 'عندك كام سنة؟'], answer: 'الساعة كام؟' },
+    ] },
 ];
 const ALL_WORDS = LESSONS.flatMap(l => (l.sections || []).flatMap(sec => sec.words)).filter(w => !w.letter);
 
@@ -447,7 +522,7 @@ function esc(s) { return s.replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
 function renderLesson(lesson) {
   const wordCard = w => `
       <button type="button" class="word" data-say="${esc(w.de)}" aria-label="${esc(w.de)} يعني ${esc(w.ar)}. اضغط للسماع">
-        ${w.img ? `<img class="pic" src="${w.img}" alt="" loading="lazy">` : `<span class="emoji" aria-hidden="true">${w.emoji}</span>`}
+        ${w.img ? `<img class="pic" src="${w.img}" alt="" loading="lazy">` : w.big ? `<span class="big" aria-hidden="true">${esc(w.big)}</span>` : `<span class="emoji" aria-hidden="true">${w.emoji}</span>`}
         <span class="de" dir="ltr" lang="de">${esc(w.de)}</span>
         <span class="ar">${esc(w.ar)}</span>
         <span class="hint" aria-hidden="true">🔊</span>
