@@ -5,7 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>German Grade 1</title>
 <meta name="description" content="تطبيق بسيط لولي الأمر والطفل يذاكروا الألماني مع بعض: دوس على أي كلمة أو جملة تسمعها متنطقة بالألماني.">
-<meta name="theme-color" content="#251f21">
+<meta name="theme-color" content="#006861">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -14,13 +16,13 @@
 <meta name="apple-mobile-web-app-title" content="German Grade 1">
 <style>
   :root {
-    --ink: #251f21; --ink2: #585254; --hairline: #eae9ea;
-    --page: #ffffff; --raised: #f4efec; --teal: #2f7a6a; --red: #d5202e;
+    --ink: #16263F; --ink2: #5B6B82; --hairline: #E3E9EF;
+    --page: #ffffff; --raised: #F3F6F8; --teal: #008378; --teal-dark: #004F4D; --red: #d5202e;
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; background: var(--raised); }
   body {
-    font-family: "Segoe UI", Tahoma, "Noto Kufi Arabic", "Noto Sans Arabic", Arial, sans-serif;
+    font-family: "Cairo", "IBM Plex Sans Arabic", "Segoe UI", Tahoma, "Noto Kufi Arabic", "Noto Sans Arabic", Arial, sans-serif;
     color: var(--ink); -webkit-text-size-adjust: 100%;
   }
   .card {
@@ -34,7 +36,8 @@
   .fact { color: var(--ink2); font-size: 13px; margin: 0 0 14px; }
   .intro { font-size: 15px; line-height: 1.8; margin: 0 0 18px; }
 
-  .hero { width: 100%; border-radius: 16px; display: block; }
+  .hero { width: calc(100% + 40px); max-width: none; margin: -28px -20px 18px; border-radius: 0 0 24px 24px; display: block; }
+  @media (min-width: 768px) { .hero { width: calc(100% + 72px); margin: -40px -36px 24px; } }
   .caption { color: var(--ink2); font-size: 12px; margin: 6px 0 16px; }
 
   .callout { background: var(--raised); border-radius: 14px; padding: 14px 16px; margin: 0 0 18px; }
@@ -49,10 +52,10 @@
     padding: 12px 0; color: var(--ink2); text-decoration: none; font-size: 14.5px; white-space: nowrap;
     min-height: 44px; display: inline-flex; align-items: center;
   }
-  nav a.active { color: var(--ink); font-weight: 600; box-shadow: inset 0 -2px 0 var(--ink); }
+  nav a.active { color: var(--teal-dark); font-weight: 600; box-shadow: inset 0 -2px 0 var(--teal); }
 
   .group-label { color: var(--ink2); font-size: 12.5px; margin: 18px 0 4px; }
-  h2 { font-size: 21px; margin: 0 0 10px; letter-spacing: -.02em; }
+  h2 { font-size: 21px; margin: 0 0 10px; letter-spacing: -.02em; color: var(--teal-dark); }
   .note { font-size: 14px; line-height: 1.8; color: var(--ink); margin: 0 0 14px; }
 
   .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
@@ -103,7 +106,7 @@
   .feedback.right { color: var(--teal); }
   .feedback.wrong { color: var(--red); }
   .next {
-    border: 1px solid var(--ink); background: var(--ink); color: var(--page);
+    border: none; background: linear-gradient(115deg, #008378, #006861); color: #fff;
     border-radius: 999px; padding: 0 18px; min-height: 44px; font: inherit; font-size: 14px; cursor: pointer;
   }
   .result { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
@@ -120,7 +123,7 @@
     align-items: center; justify-content: center; gap: 5px; box-shadow: 0 2px 10px rgba(37,31,33,.10);
     -webkit-tap-highlight-color: transparent;
   }
-  .menu-btn span { display: block; width: 22px; height: 2.5px; border-radius: 2px; background: var(--ink); }
+  .menu-btn span { display: block; width: 22px; height: 2.5px; border-radius: 2px; background: var(--teal-dark); }
   .overlay {
     position: fixed; inset: 0; background: rgba(37,31,33,.45); z-index: 50;
     opacity: 0; pointer-events: none; transition: opacity .2s;
@@ -138,7 +141,7 @@
     padding: 18px 18px 14px; border-bottom: 1px solid var(--hairline);
     display: flex; align-items: center; justify-content: space-between; gap: 8px;
   }
-  .drawer .d-head b { font-size: 16px; }
+  .drawer .d-head b { font-size: 16px; color: var(--teal-dark); }
   .drawer .d-close {
     border: none; background: var(--raised); border-radius: 10px; width: 40px; height: 40px;
     font-size: 17px; cursor: pointer; color: var(--ink);
@@ -182,20 +185,7 @@
   <div class="d-foot">الكتاب كامل: خمس دروس بصور وصوت وتمارين.</div>
 </aside>
 <div class="card">
-  <header>
-    <h1>ألماني الصف الأول</h1>
-    <p class="fact">منهج Mini Deutsch 1 · الدروس ١-٥ (الكتاب كامل)</p>
-    <p class="intro">تطبيق بسيط لولي الأمر والطفل يذاكروا الألماني مع بعض: دوس على أي كلمة أو جملة تسمعها متنطقة بالألماني، وتحتها معناها بالعربي.</p>
-  </header>
-
   <img class="hero" src="hero.png" alt="رسم توضيحي لولي أمر وطفل بيقروا كتاب صور وبيظهر حواليهم كلمات ألماني وحيوانات">
-  <p class="caption">رسم توضيحي للتطبيق.</p>
-
-  <div class="callout">
-    <b>الكتاب كامل: خمس دروس</b>
-    <p>المحتوى متبني على منهج Mini Deutsch 1: الدرس الأول «Das bin ich» (التعارف)، والتاني «Das Abc» (الحروف وكلماتها)، والتالت «Guten Morgen» (التحيات)، والرابع «Mein Name ist» (اسمك إيه بطريقة تانية)، والخامس «Zahlen» (الأرقام والساعة). النصوص والرسومات من إعدادنا على نفس ترتيب الكتاب، من غير ما ننسخ صفحاته. دوس على أي كلمة أو جملة تسمعها بالألماني.</p>
-  </div>
-
   <div class="callout danger" id="noSpeech" hidden>
     <b>الصوت مش متاح هنا</b>
     <p>المتصفح ده مش بيدعم النطق. جرب تفتح الصفحة من متصفح تاني على الموبايل.</p>
