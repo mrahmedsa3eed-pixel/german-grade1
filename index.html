@@ -111,13 +111,75 @@
   .result p { font-size: 14.5px; line-height: 1.8; margin: 0; }
 
   footer { margin-top: 28px; color: var(--ink2); font-size: 12.5px; line-height: 1.8; border-top: 1px solid var(--hairline); padding-top: 14px; }
+
+  /* hamburger + side drawer */
+  .menu-btn {
+    position: fixed; top: 14px; inset-inline-end: 14px; z-index: 40;
+    width: 48px; height: 48px; border-radius: 14px; border: 1px solid var(--hairline);
+    background: var(--page); cursor: pointer; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 5px; box-shadow: 0 2px 10px rgba(37,31,33,.10);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .menu-btn span { display: block; width: 22px; height: 2.5px; border-radius: 2px; background: var(--ink); }
+  .overlay {
+    position: fixed; inset: 0; background: rgba(37,31,33,.45); z-index: 50;
+    opacity: 0; pointer-events: none; transition: opacity .2s;
+  }
+  .overlay.open { opacity: 1; pointer-events: auto; }
+  .drawer {
+    position: fixed; top: 0; bottom: 0; inset-inline-end: 0; width: 272px; max-width: 84vw;
+    background: var(--page); z-index: 60; box-shadow: -8px 0 30px rgba(37,31,33,.18);
+    transform: translateX(-110%); transition: transform .25s ease;
+    display: flex; flex-direction: column; overflow-y: auto;
+  }
+  [dir="rtl"] .drawer { transform: translateX(-110%); }
+  .drawer.open { transform: translateX(0); }
+  .drawer .d-head {
+    padding: 18px 18px 14px; border-bottom: 1px solid var(--hairline);
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .drawer .d-head b { font-size: 16px; }
+  .drawer .d-close {
+    border: none; background: var(--raised); border-radius: 10px; width: 40px; height: 40px;
+    font-size: 17px; cursor: pointer; color: var(--ink);
+  }
+  .drawer .d-group { padding: 12px 18px 4px; color: var(--ink2); font-size: 12.5px; }
+  .drawer a {
+    display: flex; align-items: center; gap: 10px; padding: 12px 18px; min-height: 48px;
+    color: var(--ink); text-decoration: none; font-size: 15px;
+  }
+  .drawer a .ico { width: 24px; text-align: center; }
+  .drawer a.active { background: var(--raised); font-weight: 700; box-shadow: inset 3px 0 0 var(--teal); }
+  .drawer .d-foot { margin-top: auto; padding: 14px 18px; color: var(--ink2); font-size: 11.5px; border-top: 1px solid var(--hairline); }
+
+  /* exercises */
+  .ex { border: 1px solid var(--hairline); border-radius: 16px; padding: 16px; margin-bottom: 14px; }
+  .ex .ex-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+  .ex .ex-q { font-weight: 700; font-size: 16px; }
+  .ex .ex-q .de { font-size: 18px; }
+  .ex .hear { flex-shrink: 0; }
+  .ex .options { margin-top: 6px; }
+  .ex .ex-fb { margin-top: 10px; font-weight: 700; font-size: 14.5px; min-height: 20px; }
+  .ex .ex-fb.right { color: var(--teal); }
+  .ex .ex-fb.wrong { color: var(--red); }
+  .ex.done { opacity: .92; }
 </style>
 </head>
 <body>
+<button type="button" class="menu-btn" id="menuBtn" aria-label="افتح القايمة" aria-expanded="false">
+  <span></span><span></span><span></span>
+</button>
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="قايمة الدروس">
+  <div class="d-head"><b>📚 القايمة</b><button type="button" class="d-close" id="drawerClose" aria-label="اقفل القايمة">✕</button></div>
+  <div class="d-group">الوحدة الأولى — Mini Deutsch 1</div>
+  <div id="drawerLinks"></div>
+  <div class="d-foot">باقي الدروس هتتضاف هنا أول ما تجهز.</div>
+</aside>
 <div class="card">
   <header>
     <h1>ألماني الصف الأول</h1>
-    <p class="fact">نسخة تجربة: المحتوى مؤقت</p>
+    <p class="fact">منهج Mini Deutsch 1 · الدرس ١ والدرس ٢</p>
     <p class="intro">تطبيق بسيط لولي الأمر والطفل يذاكروا الألماني مع بعض: دوس على أي كلمة أو جملة تسمعها متنطقة بالألماني، وتحتها معناها بالعربي.</p>
   </header>
 
@@ -125,8 +187,8 @@
   <p class="caption">رسم توضيحي للتطبيق.</p>
 
   <div class="callout">
-    <b>المحتوى ده مثال مؤقت</b>
-    <p>الدروس دي عينة بس تشوف بيها شكل التطبيق وطريقة التفاعل. أول ما منهج المدرسة يوصل، هنحط الدروس والكلمات الحقيقية مكانها بنفس الطريقة.</p>
+    <b>أول درسين من الكتاب الحقيقي</b>
+    <p>المحتوى متبني على منهج Mini Deutsch 1: الدرس الأول «Das bin ich» (التعارف) والدرس التاني «Das Abc» (الحروف وكلماتها). النصوص والرموز من إعدادنا على نفس ترتيب الكتاب، من غير ما ننسخ صفحاته. دوس على أي كلمة أو جملة تسمعها بالألماني.</p>
   </div>
 
   <div class="callout danger" id="noSpeech" hidden>
@@ -134,55 +196,132 @@
     <p>المتصفح ده مش بيدعم النطق. جرب تفتح الصفحة من متصفح تاني على الموبايل.</p>
   </div>
 
-  <nav id="nav" aria-label="الدروس"></nav>
   <main id="main"></main>
 
-  <footer>النطق بيشتغل من المتصفح نفسه، ومفيش حاجة بتتبعت أو بتتسجل. المحتوى هيتبدل بمنهج المدرسة أول ما يوصل.</footer>
+  <footer>النطق بيشتغل من المتصفح نفسه، ومفيش حاجة بتتبعت أو بتتسجل. المحتوى متبني على منهج Mini Deutsch 1 بنصوص وشرح من إعدادنا؛ باقي الدروس هتتضاف تباعاً.</footer>
 </div>
 
 <script>
 const LESSONS = [
-  { id: 'greetings', icon: '👋', title: 'التحيات', note: 'أول ما بيتعلمه الطفل في الألماني: يسلم ويشكر ويودع.',
-    words: [
-      { de: 'Hallo', ar: 'أهلاً', emoji: '👋' },
-      { de: 'Guten Morgen', ar: 'صباح الخير', emoji: '🌅' },
-      { de: 'Guten Tag', ar: 'نهارك سعيد', emoji: '☀️' },
-      { de: 'Danke', ar: 'شكراً', emoji: '🙏' },
-      { de: 'Bitte', ar: 'من فضلك', emoji: '🌷' },
-      { de: 'Auf Wiedersehen', ar: 'مع السلامة', emoji: '🚶' },
+  { id: 'das-bin-ich', icon: '🧒', title: 'الدرس ١: Das bin ich — أنا',
+    note: 'أول درس في الكتاب: الطفل يعرف يقول اسمه ويسأل عن اسم اللي قدامه.',
+    sections: [
+      { label: 'كلمات الدرس', note: 'الكلمات الأساسية اللي بيبني بيها الطفل جمل التعارف. دوس على أي كلمة تسمعها.',
+        words: [
+          { de: 'ich', ar: 'أنا', emoji: '🧒' },
+          { de: 'du', ar: 'انت / انتي', emoji: '👉' },
+          { de: 'wer', ar: 'مين؟', emoji: '❓' },
+          { de: 'wie', ar: 'إيه / إزاي', emoji: '🤔' },
+          { de: 'bin', ar: 'بكون (مع أنا)', emoji: '🟢' },
+          { de: 'bist', ar: 'بتكون (مع انت)', emoji: '🟡' },
+          { de: 'heiße', ar: 'اسمي بيكون (مع أنا)', emoji: '🏷️' },
+          { de: 'heißt', ar: 'اسمك بيكون (مع انت)', emoji: '🔖' },
+        ] },
     ],
-    sentence: { de: "Hallo! Wie geht's?", ar: 'أهلاً! كيف حالك؟', emoji: '😊' } },
-  { id: 'colors', icon: '🎨', title: 'الألوان', note: 'أسماء الألوان في الألماني بتتكتب بحرف صغير.',
-    words: [
-      { de: 'rot', ar: 'أحمر', emoji: '🔴' },
-      { de: 'blau', ar: 'أزرق', emoji: '🔵' },
-      { de: 'gelb', ar: 'أصفر', emoji: '🟡' },
-      { de: 'grün', ar: 'أخضر', emoji: '🟢' },
-      { de: 'schwarz', ar: 'أسود', emoji: '⚫' },
-      { de: 'weiß', ar: 'أبيض', emoji: '⚪' },
+    grammar: {
+      title: 'القاعدة: طريقتين تقول اسمك',
+      html: '<b>Ich heiße …</b> = أنا اسمي … &nbsp;·&nbsp; <b>Ich bin …</b> = أنا …<br>وللسؤال: <b>Wie heißt du?</b> = انت اسمك إيه؟ &nbsp;·&nbsp; <b>Wer bist du?</b> = انت مين؟<br>خلي بالك من التصريف: مع <b>ich</b> بنقول <b>heiße / bin</b>، ومع <b>du</b> بنقول <b>heißt / bist</b>.'
+    },
+    sentences: [
+      { de: 'Ich heiße Jasmin. Und wie heißt du?', ar: 'أنا اسمي ياسمين. وانت اسمك إيه؟', emoji: '👧' },
+      { de: 'Ich bin Lukas. Und wer bist du?', ar: 'أنا لوكاس. وانت مين؟', emoji: '👦' },
+      { de: 'Ich heiße Christina. Und wie heißt du?', ar: 'أنا اسمي كريستينا. وانت اسمك إيه؟', emoji: '👧' },
+      { de: 'Ich bin Thomas. Und wer bist du?', ar: 'أنا توماس. وانت مين؟', emoji: '👦' },
+      { de: 'Ich heiße Anita. Und wie heißt du?', ar: 'أنا اسمي أنيتا. وانت اسمك إيه؟', emoji: '👧' },
+      { de: 'Ich bin Sebastian. Und wer bist du?', ar: 'أنا سباستيان. وانت مين؟', emoji: '👦' },
     ],
-    sentence: { de: 'Der Apfel ist rot.', ar: 'التفاحة حمراء.', emoji: '🍎' } },
-  { id: 'numbers', icon: '🔢', title: 'الأرقام', note: 'العد من واحد لعشرة، ودوس على أي رقم تسمعه.',
-    words: [
-      { de: 'eins', ar: 'واحد', emoji: '1️⃣' }, { de: 'zwei', ar: 'اتنين', emoji: '2️⃣' },
-      { de: 'drei', ar: 'تلاتة', emoji: '3️⃣' }, { de: 'vier', ar: 'أربعة', emoji: '4️⃣' },
-      { de: 'fünf', ar: 'خمسة', emoji: '5️⃣' }, { de: 'sechs', ar: 'ستة', emoji: '6️⃣' },
-      { de: 'sieben', ar: 'سبعة', emoji: '7️⃣' }, { de: 'acht', ar: 'تمانية', emoji: '8️⃣' },
-      { de: 'neun', ar: 'تسعة', emoji: '9️⃣' }, { de: 'zehn', ar: 'عشرة', emoji: '🔟' },
+    exercises: [
+      { play: 'Wie heißt du?', q: 'Wie ___ du?', ar: 'إيه الكلمة الناقصة؟', options: ['heißt', 'bist', 'heiße'], answer: 'heißt' },
+      { play: 'Ich heiße Thomas.', q: '___ heiße Thomas.', ar: 'إيه الكلمة الناقصة؟', options: ['Lukas', 'Ich', 'Wer'], answer: 'Ich' },
+      { play: 'Wer bist du?', q: 'Wer ___ du?', ar: 'إيه الكلمة الناقصة؟', options: ['bin', 'bist', 'heißt'], answer: 'bist' },
+      { play: 'Ich bin Jasmin.', q: 'Ich ___ Jasmin.', ar: 'إيه الكلمة الناقصة؟', options: ['bist', 'heißt', 'bin'], answer: 'bin' },
+      { play: 'Wie heißt du?', q: 'Wie heißt ___?', ar: 'إيه الكلمة الناقصة؟', options: ['ich', 'wer', 'du'], answer: 'du' },
+      { play: 'Ich heiße Sebastian.', q: 'Ich ___ Sebastian.', ar: 'إيه الكلمة الناقصة؟', options: ['heiße', 'bin', 'heißt'], answer: 'heiße' },
+      { play: 'Ich heiße Lukas. Wie heißt du?', q: 'Ich heiße Lukas. Und ___?', ar: 'كمّل السؤال: عايز يسأل عن اسم اللي قدامه', options: ['wer bist', 'wie heißt du', 'ich bin'], answer: 'wie heißt du' },
+    ] },
+  { id: 'das-abc', icon: '🔤', title: 'الدرس ٢: Das Abc — الحروف',
+    note: 'تاني درس: الحروف الألمانية ونطقها، وبعدين كلمة على كل حرف.',
+    sections: [
+      { label: 'الحروف', note: 'دوس على أي حرف تسمع اسمه بالألماني، وجنبه نطقه مقرب بالعربي. الألماني فيه ٣ حروف زيادة: ä و ö و ü، وحرف ß (بيتقال Eszett).',
+        words: [
+          { de: 'A', ar: 'آ', emoji: '🅰️', letter: true },
+          { de: 'B', ar: 'بيه', emoji: '🅱️', letter: true },
+          { de: 'C', ar: 'تسيه', emoji: '©️', letter: true },
+          { de: 'D', ar: 'ديه', emoji: '🇩', letter: true },
+          { de: 'E', ar: 'إيه', emoji: '🇪', letter: true },
+          { de: 'F', ar: 'إف', emoji: '🇫', letter: true },
+          { de: 'G', ar: 'جيه', emoji: '🇬', letter: true },
+          { de: 'H', ar: 'ها', emoji: '🇭', letter: true },
+          { de: 'I', ar: 'إي', emoji: '🇮', letter: true },
+          { de: 'J', ar: 'يوت', emoji: '🇯', letter: true },
+          { de: 'K', ar: 'كا', emoji: '🇰', letter: true },
+          { de: 'L', ar: 'إل', emoji: '🇱', letter: true },
+          { de: 'M', ar: 'إم', emoji: '🇲', letter: true },
+          { de: 'N', ar: 'إن', emoji: '🇳', letter: true },
+          { de: 'O', ar: 'أو', emoji: '🇴', letter: true },
+          { de: 'P', ar: 'بيه', emoji: '🇵', letter: true },
+          { de: 'Q', ar: 'كو', emoji: '🇶', letter: true },
+          { de: 'R', ar: 'إر', emoji: '🇷', letter: true },
+          { de: 'S', ar: 'إس', emoji: '🇸', letter: true },
+          { de: 'T', ar: 'تيه', emoji: '🇹', letter: true },
+          { de: 'U', ar: 'أو', emoji: '🇺', letter: true },
+          { de: 'V', ar: 'فاو', emoji: '🇻', letter: true },
+          { de: 'W', ar: 'ڤيه', emoji: '🇼', letter: true },
+          { de: 'X', ar: 'إكس', emoji: '🇽', letter: true },
+          { de: 'Y', ar: 'إيبسيلون', emoji: '🇾', letter: true },
+          { de: 'Z', ar: 'تسيت', emoji: '🇿', letter: true },
+          { de: 'ä', ar: 'آ (أوملاوت)', emoji: '✳️', letter: true },
+          { de: 'ö', ar: 'أو مدورة (أوملاوت)', emoji: '✳️', letter: true },
+          { de: 'ü', ar: 'إي شفايف مدورة (أوملاوت)', emoji: '✳️', letter: true },
+          { de: 'ß', ar: 'إس تسيت', emoji: '✳️', letter: true },
+        ] },
+      { label: 'كلمة على كل حرف', note: 'من صفحة «Unsere Welt» في الكتاب: كلمة بتبدأ بكل حرف من A لـ Z. دوس تسمع الكلمة، وتحتها معناها.',
+        words: [
+          { de: 'Auto', ar: 'عربية', emoji: '🚗' },
+          { de: 'Berg', ar: 'جبل', emoji: '⛰️' },
+          { de: 'Clown', ar: 'مهرج', emoji: '🤡' },
+          { de: 'Drachen', ar: 'طيارة ورق', emoji: '🪁' },
+          { de: 'Elefant', ar: 'فيل', emoji: '🐘' },
+          { de: 'Fisch', ar: 'سمكة', emoji: '🐟' },
+          { de: 'Giraffe', ar: 'زرافة', emoji: '🦒' },
+          { de: 'Haus', ar: 'بيت', emoji: '🏠' },
+          { de: 'Igel', ar: 'قنفذ', emoji: '🦔' },
+          { de: 'Junge', ar: 'ولد', emoji: '👦' },
+          { de: 'Katze', ar: 'قطة', emoji: '🐱' },
+          { de: 'Löwe', ar: 'أسد', emoji: '🦁' },
+          { de: 'Meer', ar: 'بحر', emoji: '🌊' },
+          { de: 'Note', ar: 'نوتة موسيقية', emoji: '🎵' },
+          { de: 'Oma', ar: 'جدة', emoji: '👵' },
+          { de: 'Papagei', ar: 'ببغاء', emoji: '🦜' },
+          { de: 'Qualle', ar: 'قنديل بحر', emoji: '🪼' },
+          { de: 'Regenbogen', ar: 'قوس قزح', emoji: '🌈' },
+          { de: 'Sonne', ar: 'شمس', emoji: '☀️' },
+          { de: 'Tiger', ar: 'نمر', emoji: '🐯' },
+          { de: 'Uhu', ar: 'بومة', emoji: '🦉' },
+          { de: 'Vogel', ar: 'عصفور', emoji: '🐦' },
+          { de: 'Wolke', ar: 'سحابة', emoji: '☁️' },
+          { de: 'Xylophon', ar: 'آلة إكسيليفون', emoji: '🎶' },
+          { de: 'Yak', ar: 'ثور الياك', emoji: '🐂' },
+          { de: 'Zoo', ar: 'حديقة حيوان', emoji: '🦓' },
+        ] },
     ],
-    sentence: { de: 'Ich bin sechs Jahre alt.', ar: 'عمري ست سنين.', emoji: '🎂' } },
-  { id: 'animals', icon: '🐾', title: 'الحيوانات', note: 'في الألماني كل اسم ليه أداة: der و die و das. هنحفظها مع الاسم من الأول.',
-    words: [
-      { de: 'der Hund', ar: 'الكلب', emoji: '🐶' },
-      { de: 'die Katze', ar: 'القطة', emoji: '🐱' },
-      { de: 'der Vogel', ar: 'العصفور', emoji: '🐦' },
-      { de: 'der Fisch', ar: 'السمكة', emoji: '🐟' },
-      { de: 'das Pferd', ar: 'الحصان', emoji: '🐴' },
-      { de: 'der Hase', ar: 'الأرنب', emoji: '🐰' },
+    sentences: [
+      { de: 'Das ist das Abc.', ar: 'دي الحروف الألمانية.', emoji: '🔤' },
     ],
-    sentence: { de: 'Die Katze ist klein.', ar: 'القطة صغيرة.', emoji: '🐈' } },
+    exercises: [
+      { play: 'S', q: 'اسمع الحرف واختاره', ar: 'أي حرف سمعته؟', options: ['S', 'E', 'C', 'G'], answer: 'S' },
+      { play: 'A', q: 'اسمع الحرف واختاره', ar: 'أي حرف سمعته؟', options: ['E', 'A', 'O', 'U'], answer: 'A' },
+      { play: 'K', q: 'اسمع الحرف واختاره', ar: 'أي حرف سمعته؟', options: ['K', 'G', 'C', 'P'], answer: 'K' },
+      { play: 'Auto', q: 'Auto', ar: 'الكلمة دي بتبدأ بأي حرف؟', options: ['A', 'B', 'C', 'D'], answer: 'A' },
+      { play: 'Elefant', q: 'Elefant', ar: 'الكلمة دي بتبدأ بأي حرف؟', options: ['F', 'I', 'E', 'A'], answer: 'E' },
+      { play: 'Katze', q: 'Katze', ar: 'الكلمة دي بتبدأ بأي حرف؟', options: ['C', 'K', 'G', 'Q'], answer: 'K' },
+      { play: 'Zoo', q: 'Zoo', ar: 'الكلمة دي بتبدأ بأي حرف؟', options: ['S', 'X', 'Y', 'Z'], answer: 'Z' },
+      { play: 'Sonne', q: 'Sonne', ar: 'إيه معنى الكلمة دي؟', options: ['شمس', 'سحابة', 'بحر', 'قطة'], answer: 'شمس' },
+      { play: 'Vogel', q: 'Vogel', ar: 'إيه معنى الكلمة دي؟', options: ['سمكة', 'عصفور', 'فيل', 'بومة'], answer: 'عصفور' },
+      { play: 'Regenbogen', q: 'Regenbogen', ar: 'إيه معنى الكلمة دي؟', options: ['قوس قزح', 'جبل', 'بيت', 'مهرج'], answer: 'قوس قزح' },
+    ] },
 ];
-const ALL_WORDS = LESSONS.flatMap(l => l.words);
+const ALL_WORDS = LESSONS.flatMap(l => (l.sections || []).flatMap(sec => sec.words)).filter(w => !w.letter);
 
 function speak(text) {
   if (!('speechSynthesis' in window)) return false;
@@ -199,34 +338,91 @@ function speak(text) {
 if (!('speechSynthesis' in window)) document.getElementById('noSpeech').hidden = false;
 
 const main = document.getElementById('main');
-const nav = document.getElementById('nav');
-const routes = [...LESSONS.map(l => ({ path: '#/' + l.id, label: l.icon + ' ' + l.title })), { path: '#/quiz', label: '⭐ اختبر نفسك' }];
-nav.innerHTML = routes.map(r => `<a href="${r.path}" data-path="${r.path}">${r.label}</a>`).join('');
+const drawer = document.getElementById('drawer');
+const overlay = document.getElementById('overlay');
+const menuBtn = document.getElementById('menuBtn');
+const routes = [{ path: '#/das-bin-ich', label: 'الرئيسية', icon: '🏠', home: true },
+  ...LESSONS.map(l => ({ path: '#/' + l.id, label: l.title, icon: l.icon })),
+  { path: '#/quiz', label: 'اختبر نفسك', icon: '⭐' }];
+document.getElementById('drawerLinks').innerHTML = routes.filter(r => !r.home).map(r =>
+  `<a href="${r.path}" data-path="${r.path}"><span class="ico" aria-hidden="true">${r.icon}</span>${esc(r.label)}</a>`).join('');
+function setDrawer(open) {
+  drawer.classList.toggle('open', open);
+  overlay.classList.toggle('open', open);
+  menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+menuBtn.addEventListener('click', () => setDrawer(!drawer.classList.contains('open')));
+document.getElementById('drawerClose').addEventListener('click', () => setDrawer(false));
+overlay.addEventListener('click', () => setDrawer(false));
+drawer.addEventListener('click', e => { if (e.target.closest('a')) setDrawer(false); });
 
 function esc(s) { return s.replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
 
 function renderLesson(lesson) {
-  main.innerHTML = `
-    <p class="group-label">الكلمات</p>
-    <h2>${lesson.title}</h2>
-    <p class="note">${lesson.note}</p>
-    <div class="grid">${lesson.words.map(w => `
+  const wordCard = w => `
       <button type="button" class="word" data-say="${esc(w.de)}" aria-label="${esc(w.de)} يعني ${esc(w.ar)}. اضغط للسماع">
         <span class="emoji" aria-hidden="true">${w.emoji}</span>
         <span class="de" dir="ltr" lang="de">${esc(w.de)}</span>
         <span class="ar">${esc(w.ar)}</span>
         <span class="hint" aria-hidden="true">🔊</span>
-      </button>`).join('')}
-    </div>
-    <p class="group-label">جملة الدرس</p>
-    <div class="sentence">
-      <span class="emoji" aria-hidden="true">${lesson.sentence.emoji}</span>
-      <span class="text">
-        <span class="de" dir="ltr" lang="de">${esc(lesson.sentence.de)}</span>
-        <span class="ar">${esc(lesson.sentence.ar)}</span>
-      </span>
-      <button type="button" class="hear" data-say="${esc(lesson.sentence.de)}">🔊 اسمع</button>
-    </div>`;
+      </button>`;
+  main.innerHTML = `
+    <p class="group-label">${esc(lesson.title.split(':')[0])}</p>
+    <h2>${esc(lesson.title)}</h2>
+    <p class="note">${esc(lesson.note)}</p>
+    ${(lesson.sections || []).map(sec => `
+      <p class="group-label">${esc(sec.label)}</p>
+      ${sec.note ? `<p class="note">${esc(sec.note)}</p>` : ''}
+      <div class="grid">${sec.words.map(wordCard).join('')}
+    </div>`).join('')}
+    ${lesson.grammar ? `
+      <p class="group-label">القاعدة</p>
+      <div class="callout"><b>${esc(lesson.grammar.title)}</b><p dir="ltr" lang="de" style="text-align:start">${lesson.grammar.html}</p></div>` : ''}
+    ${lesson.sentences ? `
+      <p class="group-label">جمل الدرس — دوس على أي جملة تسمعها</p>
+      <div style="display:flex;flex-direction:column;gap:12px">
+      ${lesson.sentences.map(sn => `
+        <div class="sentence">
+          <span class="emoji" aria-hidden="true">${sn.emoji}</span>
+          <span class="text">
+            <span class="de" dir="ltr" lang="de">${esc(sn.de)}</span>
+            <span class="ar">${esc(sn.ar)}</span>
+          </span>
+          <button type="button" class="hear" data-say="${esc(sn.de)}">🔊 اسمع</button>
+        </div>`).join('')}
+      </div>` : ''}
+    ${lesson.exercises ? `
+      <p class="group-label">تمارين الدرس — زي الكتاب واكتر</p>
+      ${lesson.exercises.map((ex, i) => `
+        <div class="ex" data-ex="${i}">
+          <div class="ex-top">
+            <button type="button" class="hear" data-say="${esc(ex.play)}">🔊 اسمع</button>
+            <span class="ex-q"><span class="de" dir="ltr" lang="de">${esc(ex.q)}</span> <span class="ar" style="font-weight:400;color:var(--ink2);font-size:13.5px">${esc(ex.ar)}</span></span>
+          </div>
+          <div class="options">${ex.options.map(o => `
+            <button type="button" class="option" data-o="${esc(o)}"><span dir="auto">${esc(o)}</span><span class="mark" aria-hidden="true"></span></button>`).join('')}
+          </div>
+          <div class="ex-fb" aria-live="polite"></div>
+        </div>`).join('')}` : ''}`;
+  main.querySelectorAll('.ex').forEach(box => {
+    const ex = lesson.exercises[+box.dataset.ex];
+    box.querySelectorAll('.option').forEach(btn => btn.addEventListener('click', () => {
+      if (box.classList.contains('done')) return;
+      const right = btn.dataset.o === ex.answer;
+      const fb = box.querySelector('.ex-fb');
+      if (right) {
+        box.classList.add('done');
+        btn.classList.add('right'); btn.querySelector('.mark').textContent = ' ✅';
+        box.querySelectorAll('.option').forEach(b => { if (b !== btn) b.classList.add('muted'); });
+        fb.textContent = 'صح! برافو 👏'; fb.className = 'ex-fb right';
+        speak(ex.play);
+      } else {
+        btn.classList.add('wrong'); btn.querySelector('.mark').textContent = ' ❌';
+        setTimeout(() => { btn.classList.remove('wrong'); btn.querySelector('.mark').textContent = ''; }, 900);
+        fb.textContent = 'لأ، جرب تاني'; fb.className = 'ex-fb wrong';
+      }
+    }));
+  });
   main.querySelectorAll('[data-say]').forEach(el => el.addEventListener('click', () => {
     if (el.classList.contains('hear') && speak(el.dataset.say)) el.classList.add('played');
     else speak(el.dataset.say);
@@ -293,12 +489,12 @@ function renderQuiz() {
 }
 
 function route() {
-  const hash = location.hash || '#/greetings';
-  nav.querySelectorAll('a').forEach(a => a.classList.toggle('active', a.dataset.path === hash));
+  const hash = location.hash || '#/das-bin-ich';
+  drawer.querySelectorAll('a').forEach(a => a.classList.toggle('active', a.dataset.path === hash));
   const lesson = LESSONS.find(l => '#/' + l.id === hash);
   if (lesson) renderLesson(lesson);
   else if (hash === '#/quiz') renderQuiz();
-  else { location.hash = '#/greetings'; }
+  else { location.hash = '#/das-bin-ich'; }
   window.scrollTo(0, 0);
 }
 window.addEventListener('hashchange', route);
