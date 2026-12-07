@@ -152,6 +152,10 @@
   .drawer a.active { background: var(--raised); font-weight: 700; box-shadow: inset 3px 0 0 var(--teal); }
   .drawer .d-foot { margin-top: auto; padding: 14px 18px; color: var(--ink2); font-size: 11.5px; border-top: 1px solid var(--hairline); }
 
+  .word .pic { width: 64px; height: 64px; object-fit: cover; border-radius: 14px; }
+  .sentence .pic { width: 56px; height: 56px; object-fit: cover; border-radius: 12px; flex-shrink: 0; }
+  .quiz-prompt .pic { width: 56px; height: 56px; object-fit: cover; border-radius: 12px; }
+  .ex .ex-img { width: 84px; height: 84px; object-fit: cover; border-radius: 12px; }
   /* exercises */
   .ex { border: 1px solid var(--hairline); border-radius: 16px; padding: 16px; margin-bottom: 14px; }
   .ex .ex-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
@@ -179,7 +183,7 @@
 <div class="card">
   <header>
     <h1>ألماني الصف الأول</h1>
-    <p class="fact">منهج Mini Deutsch 1 · الدرس ١ والدرس ٢</p>
+    <p class="fact">منهج Mini Deutsch 1 · الدروس ١-٣</p>
     <p class="intro">تطبيق بسيط لولي الأمر والطفل يذاكروا الألماني مع بعض: دوس على أي كلمة أو جملة تسمعها متنطقة بالألماني، وتحتها معناها بالعربي.</p>
   </header>
 
@@ -187,8 +191,8 @@
   <p class="caption">رسم توضيحي للتطبيق.</p>
 
   <div class="callout">
-    <b>أول درسين من الكتاب الحقيقي</b>
-    <p>المحتوى متبني على منهج Mini Deutsch 1: الدرس الأول «Das bin ich» (التعارف) والدرس التاني «Das Abc» (الحروف وكلماتها). النصوص والرموز من إعدادنا على نفس ترتيب الكتاب، من غير ما ننسخ صفحاته. دوس على أي كلمة أو جملة تسمعها بالألماني.</p>
+    <b>أول تلات دروس من الكتاب الحقيقي</b>
+    <p>المحتوى متبني على منهج Mini Deutsch 1: الدرس الأول «Das bin ich» (التعارف)، والتاني «Das Abc» (الحروف وكلماتها)، والتالت «Guten Morgen» (التحيات وأوقات اليوم). النصوص والرسومات من إعدادنا على نفس ترتيب الكتاب، من غير ما ننسخ صفحاته. دوس على أي كلمة أو جملة تسمعها بالألماني.</p>
   </div>
 
   <div class="callout danger" id="noSpeech" hidden>
@@ -223,12 +227,12 @@ const LESSONS = [
       html: '<b>Ich heiße …</b> = أنا اسمي … &nbsp;·&nbsp; <b>Ich bin …</b> = أنا …<br>وللسؤال: <b>Wie heißt du?</b> = انت اسمك إيه؟ &nbsp;·&nbsp; <b>Wer bist du?</b> = انت مين؟<br>خلي بالك من التصريف: مع <b>ich</b> بنقول <b>heiße / bin</b>، ومع <b>du</b> بنقول <b>heißt / bist</b>.'
     },
     sentences: [
-      { de: 'Ich heiße Jasmin. Und wie heißt du?', ar: 'أنا اسمي ياسمين. وانت اسمك إيه؟', emoji: '👧' },
-      { de: 'Ich bin Lukas. Und wer bist du?', ar: 'أنا لوكاس. وانت مين؟', emoji: '👦' },
-      { de: 'Ich heiße Christina. Und wie heißt du?', ar: 'أنا اسمي كريستينا. وانت اسمك إيه؟', emoji: '👧' },
-      { de: 'Ich bin Thomas. Und wer bist du?', ar: 'أنا توماس. وانت مين؟', emoji: '👦' },
-      { de: 'Ich heiße Anita. Und wie heißt du?', ar: 'أنا اسمي أنيتا. وانت اسمك إيه؟', emoji: '👧' },
-      { de: 'Ich bin Sebastian. Und wer bist du?', ar: 'أنا سباستيان. وانت مين؟', emoji: '👦' },
+      { de: 'Ich heiße Jasmin. Und wie heißt du?', ar: 'أنا اسمي ياسمين. وانت اسمك إيه؟', img: 'img/l1-girl.png' },
+      { de: 'Ich bin Lukas. Und wer bist du?', ar: 'أنا لوكاس. وانت مين؟', img: 'img/l1-boy.png' },
+      { de: 'Ich heiße Christina. Und wie heißt du?', ar: 'أنا اسمي كريستينا. وانت اسمك إيه؟', img: 'img/l1-girl.png' },
+      { de: 'Ich bin Thomas. Und wer bist du?', ar: 'أنا توماس. وانت مين؟', img: 'img/l1-boy.png' },
+      { de: 'Ich heiße Anita. Und wie heißt du?', ar: 'أنا اسمي أنيتا. وانت اسمك إيه؟', img: 'img/l1-girl.png' },
+      { de: 'Ich bin Sebastian. Und wer bist du?', ar: 'أنا سباستيان. وانت مين؟', img: 'img/l1-boy.png' },
     ],
     exercises: [
       { play: 'Wie heißt du?', q: 'Wie ___ du?', ar: 'إيه الكلمة الناقصة؟', options: ['heißt', 'bist', 'heiße'], answer: 'heißt' },
@@ -320,6 +324,48 @@ const LESSONS = [
       { play: 'Vogel', q: 'Vogel', ar: 'إيه معنى الكلمة دي؟', options: ['سمكة', 'عصفور', 'فيل', 'بومة'], answer: 'عصفور' },
       { play: 'Regenbogen', q: 'Regenbogen', ar: 'إيه معنى الكلمة دي؟', options: ['قوس قزح', 'جبل', 'بيت', 'مهرج'], answer: 'قوس قزح' },
     ] },
+  { id: 'guten-morgen', icon: '🌅', title: 'الدرس ٣: Guten Morgen — التحيات',
+    note: 'في الدرس ده بنتعلم نحيي الناس حسب وقت اليوم: الصبح غير النهار غير المساء غير قبل النوم. دوس على أي كلمة أو جملة تسمعها بالألماني.',
+    hero: 'img/l3-hero.png',
+    sections: [
+      { label: 'أوقات اليوم', note: 'أربع كلمات أساسية لازم نحفظها كويس، لأن التحية بتتغير على حسبها.',
+        words: [
+          { de: 'Morgen', ar: 'الصبح', img: 'img/l3-morgen.png' },
+          { de: 'Tag', ar: 'النهار', img: 'img/l3-tag.png' },
+          { de: 'Abend', ar: 'المساء', img: 'img/l3-abend.png' },
+          { de: 'Nacht', ar: 'الليل', img: 'img/l3-nacht.png' },
+        ] },
+      { label: 'التحيات', note: 'كل تحية وليها وقتها. «Hallo» تنفع في أي وقت، و«Tschüss» بنقولها لما نسيب بعض.',
+        words: [
+          { de: 'Guten Morgen', ar: 'صباح الخير', img: 'img/l3-morgen.png' },
+          { de: 'Guten Tag', ar: 'نهارك سعيد', img: 'img/l3-tag.png' },
+          { de: 'Guten Abend', ar: 'مساء الخير', img: 'img/l3-abend.png' },
+          { de: 'Gute Nacht', ar: 'تصبح على خير', img: 'img/l3-nacht.png' },
+          { de: 'Hallo', ar: 'أهلاً (في أي وقت)', img: 'img/l3-hallo.png' },
+          { de: 'Tschüss', ar: 'باي باي (بين الأصحاب)', img: 'img/l3-tschuss.png' },
+          { de: 'Auf Wiedersehen', ar: 'مع السلامة', img: 'img/l3-tschuss.png' },
+        ] },
+    ],
+    grammar: { title: 'ليه بنقول Guten في تلات تحيات وGute في واحدة؟',
+      html: 'Morgen وTag وAbend كلمات مذكرة، فبنقول <b>Guten</b>. لكن Nacht كلمة مؤنثة، فبنقول <b>Gute</b> Nacht. و«Gute Nacht» بنقولها بس قبل النوم، مش تحية مساء عادية.' },
+    sentences: [
+      { de: 'Es ist Morgen. Ich sage: Guten Morgen!', ar: 'الوقت الصبح. بقول: صباح الخير!', img: 'img/l3-morgen.png' },
+      { de: 'Es ist Tag. Ich sage: Guten Tag!', ar: 'الوقت نهار. بقول: نهارك سعيد!', img: 'img/l3-tag.png' },
+      { de: 'Es ist Abend. Ich sage: Guten Abend!', ar: 'الوقت مساء. بقول: مساء الخير!', img: 'img/l3-abend.png' },
+      { de: 'Es ist Nacht. Ich sage: Gute Nacht!', ar: 'الوقت ليل. بقول: تصبح على خير!', img: 'img/l3-nacht.png' },
+      { de: 'Hallo! Ich heiße Jasmin. Und wie heißt du?', ar: 'أهلاً! أنا اسمي ياسمين. وانت اسمك إيه؟', img: 'img/l3-hallo.png' },
+      { de: 'Tschüss! Auf Wiedersehen!', ar: 'باي باي! مع السلامة!', img: 'img/l3-tschuss.png' },
+    ],
+    exercises: [
+      { img: 'img/l3-morgen.png', play: 'Guten Morgen', q: 'شوف الصورة', ar: 'الشمس طالعة. نقول إيه؟', options: ['Guten Morgen', 'Guten Abend', 'Gute Nacht', 'Tschüss'], answer: 'Guten Morgen' },
+      { img: 'img/l3-abend.png', play: 'Guten Abend', q: 'شوف الصورة', ar: 'الشمس بتغرب. نقول إيه؟', options: ['Guten Morgen', 'Guten Tag', 'Guten Abend', 'Hallo'], answer: 'Guten Abend' },
+      { img: 'img/l3-nacht.png', play: 'Gute Nacht', q: 'شوف الصورة', ar: 'هننام. نقول إيه قبل النوم؟', options: ['Guten Tag', 'Gute Nacht', 'Hallo', 'Guten Morgen'], answer: 'Gute Nacht' },
+      { img: 'img/l3-hallo.png', play: 'Hallo', q: 'شوف الصورة', ar: 'صديقك قابلك في الشارع. تقوله إيه؟', options: ['Gute Nacht', 'Tschüss', 'Hallo', 'Guten Abend'], answer: 'Hallo' },
+      { play: 'Tschüss', q: 'Tschüss', ar: 'إيه معنى الكلمة دي؟', options: ['أهلاً', 'باي باي', 'صباح الخير', 'تصبح على خير'], answer: 'باي باي' },
+      { play: 'Auf Wiedersehen', q: 'Auf Wiedersehen', ar: 'إيه معنى الجملة دي؟', options: ['مع السلامة', 'نهارك سعيد', 'أهلاً', 'صباح الخير'], answer: 'مع السلامة' },
+      { play: 'Guten Tag', q: 'اسمع التحية واختارها', ar: 'أي تحية سمعتها؟', options: ['Guten Morgen', 'Guten Tag', 'Gute Nacht', 'Tschüss'], answer: 'Guten Tag' },
+      { play: 'Guten Abend', q: 'اسمع التحية واختارها', ar: 'أي تحية سمعتها؟', options: ['Hallo', 'Guten Morgen', 'Guten Abend', 'Auf Wiedersehen'], answer: 'Guten Abend' },
+    ] },
 ];
 const ALL_WORDS = LESSONS.flatMap(l => (l.sections || []).flatMap(sec => sec.words)).filter(w => !w.letter);
 
@@ -361,7 +407,7 @@ function esc(s) { return s.replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
 function renderLesson(lesson) {
   const wordCard = w => `
       <button type="button" class="word" data-say="${esc(w.de)}" aria-label="${esc(w.de)} يعني ${esc(w.ar)}. اضغط للسماع">
-        <span class="emoji" aria-hidden="true">${w.emoji}</span>
+        ${w.img ? `<img class="pic" src="${w.img}" alt="" loading="lazy">` : `<span class="emoji" aria-hidden="true">${w.emoji}</span>`}
         <span class="de" dir="ltr" lang="de">${esc(w.de)}</span>
         <span class="ar">${esc(w.ar)}</span>
         <span class="hint" aria-hidden="true">🔊</span>
@@ -370,6 +416,7 @@ function renderLesson(lesson) {
     <p class="group-label">${esc(lesson.title.split(':')[0])}</p>
     <h2>${esc(lesson.title)}</h2>
     <p class="note">${esc(lesson.note)}</p>
+    ${lesson.hero ? `<img class="hero" src="${lesson.hero}" alt="" loading="lazy"><p class="caption">رسم توضيحي للدرس.</p>` : ''}
     ${(lesson.sections || []).map(sec => `
       <p class="group-label">${esc(sec.label)}</p>
       ${sec.note ? `<p class="note">${esc(sec.note)}</p>` : ''}
@@ -383,7 +430,7 @@ function renderLesson(lesson) {
       <div style="display:flex;flex-direction:column;gap:12px">
       ${lesson.sentences.map(sn => `
         <div class="sentence">
-          <span class="emoji" aria-hidden="true">${sn.emoji}</span>
+          ${sn.img ? `<img class="pic" src="${sn.img}" alt="" loading="lazy">` : `<span class="emoji" aria-hidden="true">${sn.emoji}</span>`}
           <span class="text">
             <span class="de" dir="ltr" lang="de">${esc(sn.de)}</span>
             <span class="ar">${esc(sn.ar)}</span>
@@ -395,6 +442,7 @@ function renderLesson(lesson) {
       <p class="group-label">تمارين الدرس — زي الكتاب واكتر</p>
       ${lesson.exercises.map((ex, i) => `
         <div class="ex" data-ex="${i}">
+          ${ex.img ? `<img class="ex-img" src="${ex.img}" alt="" loading="lazy">` : ''}
           <div class="ex-top">
             <button type="button" class="hear" data-say="${esc(ex.play)}">🔊 اسمع</button>
             <span class="ex-q"><span class="de" dir="ltr" lang="de">${esc(ex.q)}</span> <span class="ar" style="font-weight:400;color:var(--ink2);font-size:13.5px">${esc(ex.ar)}</span></span>
@@ -458,7 +506,7 @@ function renderQuiz() {
     <p class="group-label">سؤال ${quiz.i + 1} من ${quiz.qs.length}</p>
     <h2>اختبر نفسك</h2>
     <div class="quiz-prompt">
-      <span class="emoji" aria-hidden="true">${q.prompt.emoji}</span>
+      ${q.prompt.img ? `<img class="pic" src="${q.prompt.img}" alt="" loading="lazy">` : `<span class="emoji" aria-hidden="true">${q.prompt.emoji}</span>`}
       <span class="ar">${esc(q.prompt.ar)}</span>
       <span class="ask">يعني إيه بالألماني؟</span>
     </div>
