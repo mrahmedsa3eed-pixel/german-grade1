@@ -183,7 +183,7 @@
 <div class="card">
   <header>
     <h1>ألماني الصف الأول</h1>
-    <p class="fact">منهج Mini Deutsch 1 · الدروس ١-٣</p>
+    <p class="fact">منهج Mini Deutsch 1 · الدروس ١-٤</p>
     <p class="intro">تطبيق بسيط لولي الأمر والطفل يذاكروا الألماني مع بعض: دوس على أي كلمة أو جملة تسمعها متنطقة بالألماني، وتحتها معناها بالعربي.</p>
   </header>
 
@@ -191,8 +191,8 @@
   <p class="caption">رسم توضيحي للتطبيق.</p>
 
   <div class="callout">
-    <b>أول تلات دروس من الكتاب الحقيقي</b>
-    <p>المحتوى متبني على منهج Mini Deutsch 1: الدرس الأول «Das bin ich» (التعارف)، والتاني «Das Abc» (الحروف وكلماتها)، والتالت «Guten Morgen» (التحيات وأوقات اليوم). النصوص والرسومات من إعدادنا على نفس ترتيب الكتاب، من غير ما ننسخ صفحاته. دوس على أي كلمة أو جملة تسمعها بالألماني.</p>
+    <b>أول أربع دروس من الكتاب الحقيقي</b>
+    <p>المحتوى متبني على منهج Mini Deutsch 1: الدرس الأول «Das bin ich» (التعارف)، والتاني «Das Abc» (الحروف وكلماتها)، والتالت «Guten Morgen» (التحيات)، والرابع «Mein Name ist» (اسمك إيه بطريقة تانية). النصوص والرسومات من إعدادنا على نفس ترتيب الكتاب، من غير ما ننسخ صفحاته. دوس على أي كلمة أو جملة تسمعها بالألماني.</p>
   </div>
 
   <div class="callout danger" id="noSpeech" hidden>
@@ -365,6 +365,46 @@ const LESSONS = [
       { play: 'Auf Wiedersehen', q: 'Auf Wiedersehen', ar: 'إيه معنى الجملة دي؟', options: ['مع السلامة', 'نهارك سعيد', 'أهلاً', 'صباح الخير'], answer: 'مع السلامة' },
       { play: 'Guten Tag', q: 'اسمع التحية واختارها', ar: 'أي تحية سمعتها؟', options: ['Guten Morgen', 'Guten Tag', 'Gute Nacht', 'Tschüss'], answer: 'Guten Tag' },
       { play: 'Guten Abend', q: 'اسمع التحية واختارها', ar: 'أي تحية سمعتها؟', options: ['Hallo', 'Guten Morgen', 'Guten Abend', 'Auf Wiedersehen'], answer: 'Guten Abend' },
+    ] },
+  { id: 'mein-name-ist', icon: '🏷️', title: 'الدرس ٤: Mein Name ist — اسمي',
+    note: 'في الدرس ده بنتعلم طريقة تانية نقول بيها اسمنا ونسأل عن اسم اللي قدامنا: Mein Name ist... بنراجع كمان الطرق اللي اتعلمناها في الدرس الأول.',
+    hero: 'img/l4-hero.png',
+    sections: [
+      { label: 'كلمات الدرس', note: 'الكلمات الجديدة اللي بيبني بيها الطفل جمل الدرس. دوس على أي كلمة تسمعها.',
+        words: [
+          { de: 'Name', ar: 'اسم', img: 'img/l4-nametag.png' },
+          { de: 'mein', ar: 'بتاعي / اللي يخصني', img: 'img/l4-nametag.png' },
+          { de: 'dein', ar: 'بتاعك / اللي يخصك', img: 'img/l4-question.png' },
+          { de: 'ist', ar: 'بيكون (هو / هي / ده)', img: 'img/l4-friends.png' },
+          { de: 'und', ar: 'و', emoji: '➕' },
+        ] },
+      { label: 'أسئلة الدرس', note: 'تلات طرق نسأل بيها عن الاسم. كلها صح وكلها سمعناها في الكتاب.',
+        words: [
+          { de: 'Wie heißt du?', ar: 'انت اسمك إيه؟ (الدرس ١)', img: 'img/l4-question.png' },
+          { de: 'Wie ist dein Name?', ar: 'ما هو اسمك؟', img: 'img/l4-question.png' },
+          { de: 'Wer bist du?', ar: 'انت مين؟ (الدرس ١)', img: 'img/l4-question.png' },
+        ] },
+    ],
+    grammar: { title: 'تلات طرق تقول اسمك',
+      html: '<b>Ich heiße Jasmin.</b> = أنا اسمي ياسمين<br><b>Mein Name ist Jasmin.</b> = اسمي ياسمين<br><b>Ich bin Jasmin.</b> = أنا ياسمين<br>وللسؤال: <b>Wie heißt du?</b> = <b>Wie ist dein Name?</b> · ومع «Wer bist du?» بنجاوب بـ <b>Ich bin …</b>' },
+    sentences: [
+      { de: 'Wie ist dein Name?', ar: 'ما هو اسمك؟', img: 'img/l4-question.png' },
+      { de: 'Mein Name ist Christina. Und wie ist dein Name?', ar: 'اسمي كريستينا. وانت اسمك إيه؟', img: 'img/l1-girl.png' },
+      { de: 'Mein Name ist Thomas.', ar: 'اسمي توماس.', img: 'img/l1-boy.png' },
+      { de: 'Wie ist dein Name? Mein Name ist Jasmin. Und du?', ar: 'اسمك إيه؟ اسمي ياسمين. وانت؟', img: 'img/l4-girl2.png' },
+      { de: 'Ich bin Sebastian. Und wer bist du?', ar: 'أنا سباستيان. وانت مين؟', img: 'img/l4-boy2.png' },
+      { de: 'Ich heiße Anita. Und wie heißt du?', ar: 'أنا اسمي أنيتا. وانت اسمك إيه؟', img: 'img/l4-girl2.png' },
+      { de: 'Ich bin Lukas.', ar: 'أنا لوكاس.', img: 'img/l4-boy2.png' },
+    ],
+    exercises: [
+      { play: 'Mein Name ist Lukas.', q: 'Mein Name ist Lukas.', ar: 'إيه معنى الجملة دي؟', options: ['اسمي لوكاس', 'أنا عندي لوكاس', 'صباح الخير لوكاس', 'باي باي لوكاس'], answer: 'اسمي لوكاس' },
+      { play: 'Wie ist dein Name?', q: 'Wie ist dein Name?', ar: 'إيه معنى السؤال ده؟', options: ['انت مين؟', 'ما هو اسمك؟', 'انت عامل إيه؟', 'اسمي إيه؟'], answer: 'ما هو اسمك؟' },
+      { play: 'Wie ist dein Name?', q: 'Wie ist dein Name?', ar: 'حد سألك السؤال ده. ترد بإيه؟', options: ['Mein Name ist Anita.', 'Guten Tag!', 'Tschüss!', 'Gute Nacht!'], answer: 'Mein Name ist Anita.' },
+      { play: 'Ich heiße Jasmin.', q: 'Ich ___ Jasmin.', ar: 'اختار الكلمة الناقصة', options: ['heiße', 'heißt', 'bist', 'ist'], answer: 'heiße' },
+      { play: 'Wie heißt du?', q: 'Wie ___ du?', ar: 'اختار الكلمة الناقصة', options: ['bin', 'heiße', 'ist', 'heißt'], answer: 'heißt' },
+      { play: 'Ich bin Lukas.', q: 'Ich ___ Lukas.', ar: 'اختار الكلمة الناقصة', options: ['bist', 'bin', 'ist', 'mein'], answer: 'bin' },
+      { play: 'Wer bist du?', q: 'Wer ___ du?', ar: 'اختار الكلمة الناقصة', options: ['bin', 'ist', 'bist', 'dein'], answer: 'bist' },
+      { play: 'Mein Name ist Sebastian. Und wie heißt du?', q: 'اسمع الجملة', ar: 'الجملة دي فيها طريقتين من طرق الاسم. إيه هما؟', options: ['Mein Name ist + Wie heißt du', 'Ich bin + Guten Tag', 'Mein Name ist + Tschüss', 'Wer bist du + Hallo'], answer: 'Mein Name ist + Wie heißt du' },
     ] },
 ];
 const ALL_WORDS = LESSONS.flatMap(l => (l.sections || []).flatMap(sec => sec.words)).filter(w => !w.letter);
