@@ -179,7 +179,7 @@
   <div class="d-head"><b>📚 القايمة</b><button type="button" class="d-close" id="drawerClose" aria-label="اقفل القايمة">✕</button></div>
   <div class="d-group">الوحدة الأولى — Mini Deutsch 1</div>
   <div id="drawerLinks"></div>
-  <div class="d-foot">باقي الدروس هتتضاف هنا أول ما تجهز.</div>
+  <div class="d-foot">الكتاب كامل: خمس دروس بصور وصوت وتمارين.</div>
 </aside>
 <div class="card">
   <header>
@@ -664,7 +664,20 @@ window.addEventListener('hashchange', route);
 route();
 
 if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+  let refreshing = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (refreshing) return;
+    refreshing = true;
+    location.reload();
+  });
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').then((reg) => {
+      reg.update().catch(() => {});
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') reg.update().catch(() => {});
+      });
+    }).catch(() => {});
+  });
 }
 </script>
 </body>
