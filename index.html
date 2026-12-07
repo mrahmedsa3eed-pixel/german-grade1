@@ -152,7 +152,7 @@
     color: var(--ink); text-decoration: none; font-size: 15px;
   }
   .drawer a .ico { width: 24px; text-align: center; }
-  .drawer a.active { background: var(--raised); font-weight: 700; box-shadow: inset 3px 0 0 var(--teal); }
+  .drawer a.active { background: linear-gradient(115deg, #008378, #006861); color: #fff; font-weight: 700; border-radius: 12px; margin: 0 10px; padding-inline: 8px; }
   .drawer .d-foot { margin-top: auto; padding: 14px 18px; color: var(--ink2); font-size: 11.5px; border-top: 1px solid var(--hairline); }
 
   .word .big { font-size: 32px; font-weight: 800; color: var(--teal); line-height: 1.6; min-height: 52px; display: flex; align-items: center; }
@@ -171,6 +171,26 @@
   .ex .ex-fb.right { color: var(--teal); }
   .ex .ex-fb.wrong { color: var(--red); }
   .ex.done { opacity: .92; }
+
+  /* home dashboard (MADAR style) */
+  .home-greet {
+    background: var(--page); border: 1px solid var(--hairline); border-radius: 16px;
+    padding: 16px 18px; margin: 0 0 18px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .home-greet b { font-size: 18px; color: var(--teal-dark); }
+  .home-greet span { color: var(--ink2); font-size: 13px; display: block; margin-top: 2px; }
+  .tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  @media (min-width: 768px) { .tiles { grid-template-columns: repeat(3, 1fr); gap: 16px; } }
+  .tile {
+    display: flex; flex-direction: column; align-items: center; gap: 8px; text-decoration: none;
+    background: var(--page); border: 1px solid var(--hairline); border-radius: 16px; padding: 14px 12px 16px;
+    color: var(--ink); text-align: center; min-height: 44px; -webkit-tap-highlight-color: transparent;
+  }
+  .tile:active { background: var(--raised); }
+  .tile img { width: 100%; aspect-ratio: 3/2; object-fit: cover; border-radius: 12px; display: block; }
+  .tile .t-emoji { font-size: 52px; line-height: 1.6; }
+  .tile .t-ar { font-weight: 700; font-size: 15.5px; color: var(--teal-dark); }
+  .tile .t-de { color: var(--ink2); font-size: 12.5px; }
 </style>
 </head>
 <body>
@@ -185,7 +205,6 @@
   <div class="d-foot">الكتاب كامل: خمس دروس بصور وصوت وتمارين.</div>
 </aside>
 <div class="card">
-  <img class="hero" src="hero.png" alt="رسم توضيحي لولي أمر وطفل بيقروا كتاب صور وبيظهر حواليهم كلمات ألماني وحيوانات">
   <div class="callout danger" id="noSpeech" hidden>
     <b>الصوت مش متاح هنا</b>
     <p>المتصفح ده مش بيدعم النطق. جرب تفتح الصفحة من متصفح تاني على الموبايل.</p>
@@ -193,7 +212,6 @@
 
   <main id="main"></main>
 
-  <footer>النطق بيشتغل من المتصفح نفسه، ومفيش حاجة بتتبعت أو بتتسجل. المحتوى متبني على منهج Mini Deutsch 1 بنصوص وشرح من إعدادنا؛ الكتاب كامل بقى موجود: خمس دروس بصور وصوت وتمارين.</footer>
 </div>
 
 <script>
@@ -492,10 +510,10 @@ const main = document.getElementById('main');
 const drawer = document.getElementById('drawer');
 const overlay = document.getElementById('overlay');
 const menuBtn = document.getElementById('menuBtn');
-const routes = [{ path: '#/das-bin-ich', label: 'الرئيسية', icon: '🏠', home: true },
+const routes = [{ path: '#/', label: 'الرئيسية', icon: '🏠', home: true },
   ...LESSONS.map(l => ({ path: '#/' + l.id, label: l.title, icon: l.icon })),
   { path: '#/quiz', label: 'اختبر نفسك', icon: '⭐' }];
-document.getElementById('drawerLinks').innerHTML = routes.filter(r => !r.home).map(r =>
+document.getElementById('drawerLinks').innerHTML = routes.map(r =>
   `<a href="${r.path}" data-path="${r.path}"><span class="ico" aria-hidden="true">${r.icon}</span>${esc(r.label)}</a>`).join('');
 function setDrawer(open) {
   drawer.classList.toggle('open', open);
@@ -508,6 +526,35 @@ overlay.addEventListener('click', () => setDrawer(false));
 drawer.addEventListener('click', e => { if (e.target.closest('a')) setDrawer(false); });
 
 function esc(s) { return s.replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+
+const TILE_IMG = { 'das-bin-ich': 'img/l1-girl.png', 'das-abc': 'img/tile-abc.png' };
+
+function renderHome() {
+  const tiles = LESSONS.map(l => {
+    const img = TILE_IMG[l.id] || l.hero;
+    const num = (l.title.match(/الدرس \S+/) || [''])[0].replace(':', '');
+    const parts = (l.title.split(': ')[1] || '').split(' — ');
+    const de = parts[0] || '';
+    const ar = parts[1] || '';
+    return `<a class="tile" href="#/${l.id}">
+      ${img ? `<img src="${img}" alt="" loading="lazy">` : `<span class="t-emoji" aria-hidden="true">${l.icon}</span>`}
+      <span class="t-ar">${esc(num)}${ar ? ' · ' + esc(ar) : ''}</span>
+      <span class="t-de" dir="ltr" lang="de">${esc(de)}</span>
+    </a>`;
+  }).join('');
+  main.innerHTML = `
+    <img class="hero" src="hero.png" alt="رسم توضيحي لولي أمر وطفل بيقروا كتاب صور وبيظهر حواليهم كلمات ألماني وحيوانات">
+    <div class="home-greet">
+      <div><b>👋 أهلاً!</b><span>اختار درس وابدأ: كل كلمة وجملة بتتسمع بالألماني.</span></div>
+    </div>
+    <div class="tiles">${tiles}
+      <a class="tile" href="#/quiz">
+        <span class="t-emoji" aria-hidden="true">⭐</span>
+        <span class="t-ar">اختبر نفسك</span>
+        <span class="t-de">أسئلة سريعة من كل الدروس</span>
+      </a>
+    </div>`;
+}
 
 function renderLesson(lesson) {
   const wordCard = w => `
@@ -642,12 +689,13 @@ function renderQuiz() {
 }
 
 function route() {
-  const hash = location.hash || '#/das-bin-ich';
+  const hash = location.hash || '#/';
   drawer.querySelectorAll('a').forEach(a => a.classList.toggle('active', a.dataset.path === hash));
   const lesson = LESSONS.find(l => '#/' + l.id === hash);
   if (lesson) renderLesson(lesson);
   else if (hash === '#/quiz') renderQuiz();
-  else { location.hash = '#/das-bin-ich'; }
+  else if (hash === '#/') renderHome();
+  else { location.hash = '#/'; }
   window.scrollTo(0, 0);
 }
 window.addEventListener('hashchange', route);
