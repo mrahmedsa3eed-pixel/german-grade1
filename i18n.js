@@ -535,7 +535,13 @@ var D = {
 "die Uhr ليست من كلمات جمل الاسم، والباقي منها.": "die Uhr is not a word from the name sentences, the others are.",
 "fünf رقم، والباقي كلمات من جمل الاسم.": "fünf is a number, the others are words from the name sentences.",
 "hundert رقم، والباقي كلمات من جمل الاسم.": "hundert is a number, the others are words from the name sentences.",
-"zwanzig رقم، والباقي كلمات من جمل الاسم.": "zwanzig is a number, the others are words from the name sentences."
+"zwanzig رقم، والباقي كلمات من جمل الاسم.": "zwanzig is a number, the others are words from the name sentences.",
+"حصلت مشكلة في التحميل.": "Something went wrong while loading.",
+"حاول تاني": "Try again",
+"📲 ثبّت التطبيق على موبايلك": "📲 Install the app on your phone",
+"افتحه من الشاشة الرئيسية زي أي تطبيق، وبيشتغل أسرع.": "Open it from your home screen like any app. It also loads faster.",
+"ثبّت التطبيق": "Install the app",
+"من Safari اضغط على زرار المشاركة (Share)، وبعدين اختار «Add to Home Screen»، وبعدين اضغط Add.": "In Safari, tap the Share button, then choose \"Add to Home Screen\", then tap Add."
 };
 var LETTER = {A:'ah',B:'bay',C:'tseh',D:'deh',E:'eh',F:'eff',G:'geh',H:'hah',I:'ee',J:'yot',K:'kah',L:'ell',M:'em',N:'en',O:'oh',P:'pay',Q:'koo',R:'err',S:'ess',T:'teh',U:'oo',V:'fow',W:'veh',X:'iks',Y:'ypsilon',Z:'tset','ä':'ah (umlaut)','ö':'rounded "o" (umlaut)','ü':'"ee" with rounded lips (umlaut)','ß':'ess-tset'};
 var AR = /[\u0600-\u06FF]/;
