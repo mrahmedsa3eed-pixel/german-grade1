@@ -1,11 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
-<head><meta charset="utf-8"></head>
-<body>
-<div id="root" style="display: contents;">
-
-
-<meta charset="utf-8">
+<head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:,">
@@ -137,10 +132,22 @@
   .home-link{color:#fff;text-decoration:none;font-weight:700;font-size:13.5px;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.18);white-space:nowrap;display:inline-flex;align-items:center;min-height:44px}
   .home-link:hover{background:rgba(255,255,255,.3)}
   .site-foot{text-align:center;font-size:12.5px;color:var(--muted);padding:18px 12px 26px;direction:ltr}
+
+  /* phone fit */
+  html,body{max-width:100%;overflow-x:hidden}
+  .topbar{flex-wrap:wrap;row-gap:6px;padding-left:10px;padding-right:10px}
+  .act-label{flex:1 1 auto;min-width:0;font-size:.9rem}
+  .sound-btn{padding:6px 10px;font-size:.85rem}
+  @media (max-width:430px){.act-label{display:none}.topbar{justify-content:space-between}}
+  .card,.wrap,.choices,.numbers,.sequence{min-width:0;max-width:100%}
 </style>
 
 
 
+
+</head>
+<body>
+<div id="root" style="display: contents;">
 <header class="topbar">
   <div class="stars" aria-label="النجوم">
     <span aria-hidden="true">⭐</span>
