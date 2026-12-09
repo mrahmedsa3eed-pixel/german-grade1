@@ -1,0 +1,607 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap">
+<title>لعبة المختلف: Was passt hier nicht?</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  :root{
+    --bg1:#F3F6F8; --bg2:#E7F0EF; --card:#ffffff; --ink:#16263F; --muted:#5B6B82;
+    --line:#BFE0DC; --accent:#1d9e57; --accent-ink:#ffffff; --good:#1d9e57; --bad:#e04a3a;
+    --chip:#EAF4F3; --shadow:0 10px 28px rgba(0,104,97,.14); --teal-grad:linear-gradient(115deg,#008378 0%,#006861 100%);
+  }
+  html,body{ margin:0; padding:0; }
+  body{
+    font-family: "Cairo","IBM Plex Sans Arabic","Segoe UI",Tahoma,"Noto Kufi Arabic","Noto Sans Arabic",Arial,sans-serif;
+    background: linear-gradient(160deg, var(--bg1), var(--bg2));
+    color: var(--ink);
+    min-height: 100vh;
+    padding-bottom: max(env(safe-area-inset-bottom, 0px), 0px);
+  }
+  .wrap{ max-width: 760px; margin: 0 auto; padding: 16px 16px 40px; }
+  .topbar{
+    position:sticky; top:0; z-index:20;
+    display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; row-gap:6px;
+    padding:10px 10px; padding-top:max(10px,env(safe-area-inset-top,0px)); background:var(--teal-grad); color:#fff;
+    box-shadow:0 3px 12px rgba(0,0,0,.18);
+  }
+  .stars{ display:flex; align-items:center; gap:7px; font-size:1.25rem; font-weight:700; white-space:nowrap; }
+  .stars .star-ico{ font-size:1.5rem; line-height:1; }
+  .sound-btn{
+    font:inherit; font-weight:700; font-size:.85rem; color:#fff; background:transparent;
+    border:2px solid rgba(255,255,255,.75); border-radius:999px;
+    padding:6px 10px; min-height:44px; white-space:nowrap; cursor:pointer;
+  }
+  .sound-btn:active{ transform:scale(.97); }
+  .card{
+    background:var(--card); border:2px solid var(--line); border-radius:28px;
+    box-shadow:var(--shadow); padding:26px 22px 30px; text-align:center;
+  }
+  @media (max-width:639px){
+    .card{ padding:20px 14px 24px; }
+  }
+  h1{ margin:0; font-size:clamp(2.2rem, 8vw, 3.4rem); line-height:1.15; }
+  h1 .de{ display:block; direction:ltr; unicode-bidi:isolate; letter-spacing:.5px; font-size:.82em; margin-top:6px; }
+  .subtitle{ margin:14px 0 4px; font-size:1.2rem; color:var(--muted); font-weight:700; line-height:1.8; }
+  .intro-emoji{ font-size:3.4rem; line-height:1.25; margin:14px 0 2px; letter-spacing:.35em; }
+  .howto{
+    background:var(--chip); border:2px solid var(--line); border-radius:22px;
+    padding:16px 18px; margin:20px 0 4px; text-align:right;
+    font-size:1.12rem; font-weight:700; line-height:1.9;
+  }
+  .howto p{ margin:0; }
+  .howto p + p{ margin-top:6px; }
+  .big-btn{
+    font:inherit; cursor:pointer; border:none; border-radius:999px;
+    background:var(--accent); color:var(--accent-ink);
+    font-size:1.5rem; font-weight:900; padding:16px 44px; min-height:64px;
+    margin-top:24px; box-shadow:0 5px 0 rgba(0,0,0,.22);
+    transition:transform .12s ease;
+  }
+  .big-btn:active{ transform:scale(.96); }
+  .ghost-btn{
+    font:inherit; cursor:pointer; border-radius:999px; background:var(--chip); color:var(--ink);
+    border:3px solid var(--line); font-size:1.2rem; font-weight:800;
+    padding:14px 34px; min-height:60px; margin-top:14px;
+  }
+  .ghost-btn:active{ transform:scale(.96); }
+
+  /* game screen */
+  .activity-label{ font-size:1.15rem; font-weight:800; color:var(--muted); margin:0; }
+  .activity-title{ font-size:clamp(1.6rem,6vw,2.1rem); font-weight:900; margin:6px 0 0; line-height:1.4; }
+  .progress{ height:14px; background:var(--chip); border:2px solid var(--line); border-radius:999px; overflow:hidden; margin:18px 0 6px; direction:ltr; }
+  .progress > div{ height:100%; width:0; background:linear-gradient(90deg,#008378,#1d9e57,#ffc928); border-radius:999px; transition:width .4s ease; }
+  .q-count{ font-weight:800; color:var(--muted); margin:4px 0 0; font-size:1.05rem; }
+  .prompt{ font-size:1.35rem; font-weight:900; margin:20px 0 6px; line-height:1.7; }
+  .star-chip{
+    display:inline-block; background:var(--chip); border:2px solid var(--line);
+    border-radius:999px; padding:8px 20px; margin-top:14px;
+    font-size:1.12rem; font-weight:900; line-height:1.6;
+  }
+  .options{
+    display:grid; grid-template-columns:repeat(2, 1fr); gap:14px; margin-top:22px;
+  }
+  .opt{
+    font:inherit; cursor:pointer; background:var(--chip); color:var(--ink);
+    border:4px solid var(--line); border-radius:24px; min-height:104px;
+    display:flex; align-items:center; justify-content:center;
+    padding:14px 8px; transition:transform .12s ease, border-color .12s ease, background .12s ease;
+  }
+  .opt:active{ transform:scale(.97); }
+  .opt .de-word{
+    font-size:clamp(1.55rem, 6.4vw, 2.2rem); font-weight:900;
+    direction:ltr; unicode-bidi:isolate; line-height:1.15; overflow-wrap:anywhere;
+  }
+  .opt .de-word.long{ font-size:clamp(1.3rem, 5.6vw, 2rem); }
+  .opt.correct{ border-color:var(--good); background:rgba(46,158,79,.16); animation:pop .45s ease; }
+  .opt.wrong{ border-color:var(--bad); background:rgba(224,69,69,.13); animation:shake .4s ease; opacity:.6; }
+  .opt:disabled{ cursor:default; }
+  @keyframes pop{ 0%{transform:scale(1)} 40%{transform:scale(1.07)} 100%{transform:scale(1)} }
+  @keyframes shake{ 0%,100%{transform:translateX(0)} 25%{transform:translateX(-7px)} 75%{transform:translateX(7px)} }
+  .feedback{ min-height:2.2em; font-size:1.45rem; font-weight:900; margin:20px 0 0; line-height:1.6; }
+  .feedback.good{ color:var(--good); }
+  .feedback.bad{ color:var(--bad); }
+
+  /* reason + meanings, shown after a correct answer */
+  .answer-panel{
+    background:var(--chip); border:2px solid var(--line); border-radius:22px;
+    padding:16px 16px 12px; margin-top:8px; text-align:right;
+  }
+  .reason{ margin:0; font-size:1.25rem; font-weight:900; line-height:1.8; }
+  .reason .de{ direction:ltr; unicode-bidi:isolate; }
+  .meanings-title{ margin:14px 0 8px; font-size:1.1rem; font-weight:900; color:var(--muted); }
+  .meaning-row{
+    font:inherit; cursor:pointer; width:100%; text-align:right;
+    display:flex; align-items:center; gap:10px;
+    background:var(--card); color:var(--ink);
+    border:3px solid var(--line); border-radius:16px;
+    padding:10px 14px; min-height:56px; margin:0 0 8px;
+    font-size:1.15rem; font-weight:800; line-height:1.5;
+    transition:transform .12s ease;
+  }
+  .meaning-row:active{ transform:scale(.98); }
+  .meaning-row .de-word{ direction:ltr; unicode-bidi:isolate; font-weight:900; font-size:1.3rem; }
+  .meaning-row .eq{ color:var(--muted); }
+  .meaning-row .odd-tag{
+    margin-inline-start:auto; flex:none;
+    background:rgba(46,158,79,.18); border:2px solid var(--good); color:var(--ink);
+    border-radius:999px; padding:2px 14px; font-size:1rem; font-weight:900;
+  }
+  .meaning-row.is-odd{ border-color:var(--good); }
+  .meaning-row .speaker{ flex:none; font-size:1.15rem; }
+
+  /* finish */
+  .trophy{ font-size:6rem; line-height:1.2; }
+  .final-stars{ font-size:2.6rem; font-weight:900; margin:8px 0 0; }
+  .final-msg{ font-size:1.35rem; font-weight:800; color:var(--muted); line-height:1.8; margin:10px 0 0; }
+  .confetti{ position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:5; }
+  .confetti span{ position:absolute; top:-40px; animation:fall linear forwards; }
+  @keyframes fall{ to{ transform:translateY(110vh) rotate(320deg); } }
+  [hidden]{ display:none !important; }
+  @media (prefers-reduced-motion: reduce){
+    .opt.correct, .opt.wrong, .confetti span{ animation:none; }
+    .progress > div{ transition:none; }
+  }
+
+  .home-link{color:#fff;text-decoration:none;font-weight:700;font-size:13.5px;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.18);white-space:nowrap;display:inline-flex;align-items:center;min-height:44px}
+  .home-link:hover{background:rgba(255,255,255,.3)}
+  .site-foot{text-align:center;font-size:12.5px;color:var(--muted);padding:18px 12px 26px;direction:ltr}
+  html,body{max-width:100%;overflow-x:hidden}
+  .card,.wrap,.options{min-width:0;max-width:100%}
+</style>
+
+
+
+<script src="../i18n.js"></script>
+</head>
+<body>
+<div id="root" style="display: contents;">
+<div class="topbar">
+    <div class="stars" aria-label="عدد النجوم"><span class="star-ico">⭐</span><span dir="ltr"><span id="starCount">0</span> / 20</span></div>
+    <button class="sound-btn" id="soundBtn" type="button" aria-pressed="true">🔊 الصوت</button>
+    <a class="home-link" href="../">🏠 الرئيسية</a>
+  </div>
+<div class="wrap">
+  <!-- Intro -->
+  <section class="card" id="introScreen">
+    <h1>لعبة المختلف<span class="de">Was passt hier nicht?</span></h1>
+    <div class="intro-emoji" aria-hidden="true">🔍🧩</div>
+    <p class="subtitle">في كل سؤال توجد أربع كلمات ألمانية.<br>اضغط على الكلمة المختلفة، التي لا تناسب الباقي!</p>
+    <div class="howto">
+      <p>🔊 الضغط على أي كلمة ينطقها بالألماني.</p>
+      <p>✅ بعد الإجابة الصحيحة ستظهر معاني الكلمات والسبب.</p>
+      <p>⭐⭐ أسئلة النشاطين 1 و2 بنجمتين، وأسئلة النشاطين 3 و4 بنجمة واحدة. المجموع 20 نجمة!</p>
+    </div>
+    <button class="big-btn" id="startBtn" type="button">ابدأ اللعب ▶</button>
+  </section>
+
+  <!-- Game -->
+  <section class="card" id="gameScreen" hidden="">
+    <p class="activity-label" id="activityLabel"></p>
+    <h2 class="activity-title" id="activityTitle"></h2>
+    <div class="progress" aria-hidden="true"><div id="progressBar"></div></div>
+    <p class="q-count" id="qCount"></p>
+    <div><span class="star-chip" id="starChip"></span></div>
+    <p class="prompt">اضغط على الكلمة المختلفة 👇</p>
+    <div class="options" id="optionsArea"></div>
+    <p class="feedback" id="feedback" aria-live="polite"></p>
+    <div class="answer-panel" id="answerPanel" hidden="">
+      <p class="reason" id="reasonText"></p>
+      <p class="meanings-title">معاني الكلمات — اضغط على أي كلمة لسماعها 🔊</p>
+      <div id="meaningsArea"></div>
+    </div>
+    <button class="big-btn" id="nextBtn" type="button" hidden=""></button>
+  </section>
+
+  <!-- Finish -->
+  <section class="card" id="finishScreen" hidden="">
+    <div class="trophy" aria-hidden="true">🏆</div>
+    <h1>أحسنت!</h1>
+    <p class="final-stars">⭐ <span dir="ltr"><span id="finalStars">0</span> / 20</span></p>
+    <p class="final-msg" id="finalMsg"></p>
+    <button class="big-btn" id="againBtn" type="button">العب مرة أخرى 🔁</button>
+    <br>
+    <button class="ghost-btn" id="homeBtn" type="button">العودة إلى البداية 🏠</button>
+  </section>
+</div>
+<footer class="site-foot" dir="ltr">Created and developed by Mr/Ahmed Elsaeed ❤️</footer>
+<div class="confetti" id="confetti" aria-hidden="true"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  var MEANINGS = {
+    "Michael": "اسم ولد",
+    "Andreas": "اسم ولد",
+    "Auto": "عربية",
+    "Anita": "اسم بنت",
+    "Papagei": "ببغاء",
+    "bin": "بكون",
+    "Vogel": "عصفور",
+    "Uhu": "بومة",
+    "Meer": "بحر",
+    "Fisch": "سمكة",
+    "Qualle": "قنديل بحر",
+    "du": "انت",
+    "Sonne": "شمس",
+    "Tiger": "نمر",
+    "Regenbogen": "قوس قزح",
+    "Wolke": "سحابة",
+    "Katze": "قطة",
+    "Löwe": "أسد",
+    "Mütze": "قبعة",
+    "Elefant": "فيل",
+    "Igel": "قنفذ",
+    "Yak": "ثور الياك",
+    "Christina": "اسم بنت",
+    "Jasmin": "اسم بنت",
+    "Sarah": "اسم بنت",
+    "Lisa": "اسم بنت",
+    "Vanessa": "اسم بنت",
+    "Lukas": "اسم ولد",
+    "Thomas": "اسم ولد",
+    "Sebastian": "اسم ولد",
+    "Max": "اسم ولد",
+    "Daniel": "اسم ولد",
+    "Jonas": "اسم ولد"
+  };
+
+  var ACTIVITIES = [
+    {
+      title: "المختلف بين الكلمات 🔍",
+      starValue: 2,
+      questions: [
+        { words:["Michael","Andreas","Auto","Anita"], odd:"Auto",
+          reason:"Auto ليست اسم شخص، والباقي أسماء أشخاص." },
+        { words:["Papagei","bin","Vogel","Uhu"], odd:"bin",
+          reason:"bin ليست طائراً، والباقي طيور." },
+        { words:["Meer","Fisch","Qualle","du"], odd:"du",
+          reason:"du ليست من أشياء البحر، والباقي من البحر." }
+      ]
+    },
+    {
+      title: "المختلف بين الكلمات 👀",
+      starValue: 2,
+      questions: [
+        { words:["Sonne","Tiger","Regenbogen","Wolke"], odd:"Tiger",
+          reason:"Tiger ليس في السماء، والباقي في السماء." },
+        { words:["Katze","Löwe","Meer","Tiger"], odd:"Meer",
+          reason:"Meer ليس حيواناً، والباقي حيوانات." },
+        { words:["Mütze","Elefant","Igel","Yak"], odd:"Mütze",
+          reason:"Mütze ليست حيواناً، والباقي حيوانات." }
+      ]
+    },
+    {
+      title: "أسماء الأولاد والبنات 👦👧",
+      starValue: 1,
+      questions: [
+        { words:["Anita","Sarah","Lisa","Max"], odd:"Max",
+          reason:"Max اسم ولد، والباقي أسماء بنات." },
+        { words:["Lukas","Thomas","Jonas","Vanessa"], odd:"Vanessa",
+          reason:"Vanessa اسم بنت، والباقي أسماء أولاد." },
+        { words:["Jasmin","Christina","Daniel","Vanessa"], odd:"Daniel",
+          reason:"Daniel اسم ولد، والباقي أسماء بنات." },
+        { words:["Sebastian","Max","Lisa","Thomas"], odd:"Lisa",
+          reason:"Lisa اسم بنت، والباقي أسماء أولاد." }
+      ]
+    },
+    {
+      title: "خليط من الكلمات 🧩",
+      starValue: 1,
+      questions: [
+        { words:["Lisa","Vanessa","Sarah","Tiger"], odd:"Tiger",
+          reason:"Tiger ليس اسم شخص، والباقي أسماء أشخاص." },
+        { words:["Daniel","Jonas","Auto","Lukas"], odd:"Auto",
+          reason:"Auto ليست اسم شخص، والباقي أسماء أشخاص." },
+        { words:["Elefant","Igel","Anita","Yak"], odd:"Anita",
+          reason:"Anita ليست حيواناً، والباقي حيوانات." },
+        { words:["Katze","Wolke","Sonne","Regenbogen"], odd:"Katze",
+          reason:"Katze حيوان، والباقي أشياء في السماء." }
+      ]
+    }
+  ];
+
+  var TOTAL_STARS = 20;
+  var TOTAL_QUESTIONS = 0;
+  ACTIVITIES.forEach(function(a){ TOTAL_QUESTIONS += a.questions.length; });
+
+  var soundOn = true;
+  var stars = 0;
+  var actIdx = 0, qIdx = 0;
+  var firstTry = true, locked = false;
+
+  function $(id){ return document.getElementById(id); }
+  var introScreen = $("introScreen"), gameScreen = $("gameScreen"), finishScreen = $("finishScreen");
+
+  /* ---------- speech ---------- */
+  function speakWord(text){
+    if(!soundOn) return;
+    if(!("speechSynthesis" in window)) return;
+    try{
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = "de-DE";
+      u.rate = 0.85;
+      var voices = window.speechSynthesis.getVoices() || [];
+      for(var i=0;i<voices.length;i++){
+        if(voices[i].lang && voices[i].lang.toLowerCase().indexOf("de") === 0){ u.voice = voices[i]; break; }
+      }
+      window.speechSynthesis.speak(u);
+    }catch(e){}
+  }
+  if("speechSynthesis" in window){
+    window.speechSynthesis.getVoices();
+    if(window.speechSynthesis.onvoiceschanged !== undefined){
+      window.speechSynthesis.onvoiceschanged = function(){ window.speechSynthesis.getVoices(); };
+    }
+  }
+
+  /* ---------- sound effects ---------- */
+  var audioCtx = null;
+  function ensureAudio(){
+    if(!audioCtx){
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if(AC) audioCtx = new AC();
+    }
+    if(audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+  }
+  function tone(freq, start, dur){
+    if(!audioCtx) return;
+    var t = audioCtx.currentTime + start;
+    var osc = audioCtx.createOscillator();
+    var gain = audioCtx.createGain();
+    osc.type = "sine";
+    osc.frequency.value = freq;
+    gain.gain.setValueAtTime(0.0001, t);
+    gain.gain.exponentialRampToValueAtTime(0.18, t + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    osc.start(t); osc.stop(t + dur + 0.05);
+  }
+  function playCorrect(){ if(!soundOn) return; ensureAudio(); tone(659,0,0.18); tone(880,0.14,0.28); }
+  function playWrong(){ if(!soundOn) return; ensureAudio(); tone(220,0,0.22); tone(185,0.16,0.3); }
+  function playWin(){
+    if(!soundOn) return; ensureAudio();
+    var notes = [523,659,784,1047,784,1047];
+    for(var i=0;i<notes.length;i++) tone(notes[i], i*0.16, 0.32);
+  }
+
+  /* ---------- sound toggle ---------- */
+  var soundBtn = $("soundBtn");
+  soundBtn.addEventListener("click", function(){
+    soundOn = !soundOn;
+    soundBtn.textContent = soundOn ? "🔊 الصوت" : "🔇 الصوت";
+    soundBtn.setAttribute("aria-pressed", soundOn ? "true" : "false");
+    if(!soundOn && "speechSynthesis" in window) window.speechSynthesis.cancel();
+    if(soundOn) ensureAudio();
+  });
+
+  /* ---------- game flow ---------- */
+  function shuffle(arr){
+    var a = arr.slice();
+    for(var i=a.length-1;i>0;i--){
+      var j = Math.floor(Math.random()*(i+1));
+      var t = a[i]; a[i]=a[j]; a[j]=t;
+    }
+    return a;
+  }
+
+  function show(screen){
+    introScreen.hidden = screen !== introScreen;
+    gameScreen.hidden = screen !== gameScreen;
+    finishScreen.hidden = screen !== finishScreen;
+    window.scrollTo(0,0);
+  }
+
+  function updateStars(){ $("starCount").textContent = stars; }
+
+  function questionsDoneBefore(act, q){
+    var n = 0;
+    for(var i=0;i<act;i++) n += ACTIVITIES[i].questions.length;
+    return n + q;
+  }
+
+  function isLastQuestion(){
+    return actIdx === ACTIVITIES.length - 1 &&
+           qIdx === ACTIVITIES[actIdx].questions.length - 1;
+  }
+
+  function startGame(){
+    ensureAudio();
+    stars = 0; actIdx = 0; qIdx = 0;
+    updateStars();
+    show(gameScreen);
+    renderQuestion();
+  }
+
+  function renderQuestion(){
+    var activity = ACTIVITIES[actIdx];
+    var q = activity.questions[qIdx];
+    firstTry = true;
+    locked = false;
+
+    $("activityLabel").textContent = "النشاط " + (actIdx+1) + " من 4";
+    $("activityTitle").textContent = activity.title;
+    $("progressBar").style.width =
+      (questionsDoneBefore(actIdx, qIdx) / TOTAL_QUESTIONS * 100) + "%";
+    $("qCount").textContent = "السؤال " + (qIdx+1) + " من " + activity.questions.length;
+    $("starChip").textContent = activity.starValue === 2
+      ? "⭐⭐ هذا السؤال بنجمتين"
+      : "⭐ هذا السؤال بنجمة واحدة";
+
+    var feedback = $("feedback");
+    feedback.textContent = "";
+    feedback.className = "feedback";
+    $("answerPanel").hidden = true;
+    $("nextBtn").hidden = true;
+
+    var optionsArea = $("optionsArea");
+    optionsArea.innerHTML = "";
+    shuffle(q.words).forEach(function(word){
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "opt";
+      btn.setAttribute("aria-label", word);
+      var span = document.createElement("span");
+      span.className = "de-word" + (word.length > 8 ? " long" : "");
+      span.textContent = word;
+      btn.appendChild(span);
+      btn.addEventListener("click", function(){ choose(btn, word, q, activity); });
+      optionsArea.appendChild(btn);
+    });
+  }
+
+  function choose(btn, word, q, activity){
+    ensureAudio();
+    speakWord(word);
+    if(locked) return;
+    if(btn.classList.contains("wrong")) return;
+    var feedback = $("feedback");
+    if(word === q.odd){
+      locked = true;
+      btn.classList.add("correct");
+      var opts = $("optionsArea").children;
+      for(var i=0;i<opts.length;i++) opts[i].disabled = true;
+      var earned = 0;
+      if(firstTry){
+        earned = activity.starValue;
+        stars += earned;
+        updateStars();
+      }
+      playCorrect();
+      feedback.textContent = earned === 2 ? "أحسنت! ⭐⭐"
+        : earned === 1 ? "أحسنت! ⭐"
+        : "أحسنت! 🎉";
+      feedback.className = "feedback good";
+      $("progressBar").style.width =
+        ((questionsDoneBefore(actIdx, qIdx) + 1) / TOTAL_QUESTIONS * 100) + "%";
+      showAnswer(q);
+    }else{
+      firstTry = false;
+      btn.classList.remove("wrong");
+      void btn.offsetWidth;
+      btn.classList.add("wrong");
+      playWrong();
+      feedback.textContent = "حاول مرة أخرى 💪";
+      feedback.className = "feedback bad";
+    }
+  }
+
+  function showAnswer(q){
+    var reasonEl = $("reasonText");
+    reasonEl.innerHTML = "";
+    var deSpan = document.createElement("span");
+    deSpan.className = "de";
+    deSpan.textContent = q.odd;
+    reasonEl.appendChild(deSpan);
+    reasonEl.appendChild(document.createTextNode(q.reason.slice(q.odd.length)));
+
+    var meaningsArea = $("meaningsArea");
+    meaningsArea.innerHTML = "";
+    q.words.forEach(function(word){
+      var row = document.createElement("button");
+      row.type = "button";
+      row.className = "meaning-row" + (word === q.odd ? " is-odd" : "");
+      row.setAttribute("aria-label", word + " = " + MEANINGS[word]);
+
+      var speaker = document.createElement("span");
+      speaker.className = "speaker";
+      speaker.setAttribute("aria-hidden", "true");
+      speaker.textContent = "🔊";
+      row.appendChild(speaker);
+
+      var deWord = document.createElement("span");
+      deWord.className = "de-word";
+      deWord.textContent = word;
+      row.appendChild(deWord);
+
+      var eq = document.createElement("span");
+      eq.className = "eq";
+      eq.textContent = "=";
+      row.appendChild(eq);
+
+      var arWord = document.createElement("span");
+      arWord.textContent = MEANINGS[word];
+      row.appendChild(arWord);
+
+      if(word === q.odd){
+        var tag = document.createElement("span");
+        tag.className = "odd-tag";
+        tag.textContent = "المختلف ⭐";
+        row.appendChild(tag);
+      }
+
+      row.addEventListener("click", function(){
+        ensureAudio();
+        speakWord(word);
+      });
+      meaningsArea.appendChild(row);
+    });
+
+    $("answerPanel").hidden = false;
+    var nextBtn = $("nextBtn");
+    nextBtn.textContent = isLastQuestion() ? "شاهد النتيجة 🏆" : "السؤال التالي ▶";
+    nextBtn.hidden = false;
+    var reduceMotion = window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    try{
+      $("answerPanel").scrollIntoView({
+        behavior: reduceMotion ? "auto" : "smooth",
+        block: "start"
+      });
+    }catch(e){}
+  }
+
+  function nextQuestion(){
+    qIdx++;
+    if(qIdx >= ACTIVITIES[actIdx].questions.length){ qIdx = 0; actIdx++; }
+    if(actIdx >= ACTIVITIES.length){ finishGame(); return; }
+    renderQuestion();
+    window.scrollTo(0,0);
+  }
+
+  function finishGame(){
+    show(finishScreen);
+    $("finalStars").textContent = stars;
+    var msg;
+    if(stars >= 18) msg = "رائع! أنت تجد الكلمة المختلفة بسرعة 🔍";
+    else if(stars >= 12) msg = "عمل جميل! العب مرة أخرى وستجد المختلف أسرع 🔍";
+    else msg = "محاولة طيبة! العب مرة أخرى وتذكّر معاني الكلمات 🔍";
+    $("finalMsg").textContent = msg;
+    playWin();
+    confetti();
+  }
+
+  function confetti(){
+    var box = $("confetti");
+    box.innerHTML = "";
+    var pieces = ["⭐","🎉","🧩","🔍"];
+    for(var i=0;i<36;i++){
+      var s = document.createElement("span");
+      s.textContent = pieces[i % pieces.length];
+      s.style.left = (Math.random()*100) + "vw";
+      s.style.fontSize = (18 + Math.random()*22) + "px";
+      s.style.animationDuration = (2.2 + Math.random()*1.8) + "s";
+      s.style.animationDelay = (Math.random()*0.7) + "s";
+      box.appendChild(s);
+    }
+    setTimeout(function(){ box.innerHTML = ""; }, 5200);
+  }
+
+  $("startBtn").addEventListener("click", startGame);
+  $("againBtn").addEventListener("click", startGame);
+  $("nextBtn").addEventListener("click", nextQuestion);
+  $("homeBtn").addEventListener("click", function(){ show(introScreen); });
+
+  updateStars();
+})();
+</script>
+
+
+</div>
+
+</body></html>

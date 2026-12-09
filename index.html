@@ -201,6 +201,7 @@
   .game-cta .gc-text span { font-size: 12.5px; opacity: .92; }
   .game-cta .gc-go { font-size: 22px; }
 </style>
+<script src="i18n.js"></script>
 </head>
 <body>
 <button type="button" class="menu-btn" id="menuBtn" aria-label="افتح القايمة" aria-expanded="false">
@@ -297,6 +298,10 @@ const LESSONS = [
           { de: 'ö', ar: 'أو مدورة (أوملاوت)', emoji: '✳️', letter: true },
           { de: 'ü', ar: 'إي شفايف مدورة (أوملاوت)', emoji: '✳️', letter: true },
           { de: 'ß', ar: 'إس تسيت', emoji: '✳️', letter: true },
+        ] },
+      { label: 'كلمة فيها ü', note: 'حرف ü في كلمة حقيقية: دوس تسمع Mütze.',
+        words: [
+          { de: 'Mütze', ar: 'قبعة', emoji: '🧢' },
         ] },
       { label: 'كلمة على كل حرف', note: 'من صفحة «Unsere Welt» في الكتاب: كلمة بتبدأ بكل حرف من A لـ Z. دوس تسمع الكلمة، وتحتها معناها.',
         words: [
@@ -545,6 +550,7 @@ const GAME_LINK = {
   'das-abc': ['games/abc.html', 'لعبة الحروف', 'Das Abc'],
   'guten-morgen': ['games/greetings.html', 'لعبة التحيات', 'Guten Morgen'],
   'zahlen': ['games/zahlen.html', 'لعبة الأرقام', 'Die Zahlen'],
+  'mein-name-ist': ['games/mukhtalif.html', 'لعبة المختلف', 'Was passt hier nicht?'],
 };
 
 function renderHome() {
