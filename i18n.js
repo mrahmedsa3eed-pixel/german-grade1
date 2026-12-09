@@ -496,7 +496,16 @@ var D = {
 "ليس اسم شخص، والباقي أسماء أشخاص.": "is not a person's name, and the others are names of people.",
 "Nacht. و«Gute Nacht» بنقولها بس قبل النوم، مش تحية مساء عادية.": "Nacht. And \"Gute Nacht\" is only said before going to sleep, not as an ordinary evening greeting.",
 "ارجع للدروس واسمع الكلمات تاني وبعدين جرب من الأول.": "Go back to the lessons, listen to the words again, then try again from the start.",
-"؟": "?"
+"؟": "?",
+"كلمات الأوملاوت": "Umlaut words",
+"الصورة دي بتوضح الفكرة: ä في Äpfel، ö في Öl، ü في Mütze، وحرف ß في Fuß (بيتقال زي ss). دوس على أي كلمة تسمعها.": "This picture shows the idea: ä in Äpfel, ö in Öl, ü in Mütze, and the letter ß in Fuß (said like ss). Tap any word to hear it.",
+"تفاحة": "apple",
+"تفاح (الجمع: A بقت Ä)": "apples (plural: A becomes Ä)",
+"زيت": "oil",
+"قدم": "foot",
+"تفاح": "apples",
+"الصورة دي بتوضح الفكرة: ⁦Apfel → Äpfel⁩ (A ← Ä)، ⁦Öl⁩ (O ← Ö)، ⁦Mütze⁩ (U ← Ü)، ⁦Fuß⁩ (حرف ß بيتقال زي ss). دوس على أي كلمة تسمعها.": "This picture shows the idea: ⁦Apfel → Äpfel⁩ (A → Ä), ⁦Öl⁩ (O → Ö), ⁦Mütze⁩ (U → Ü), ⁦Fuß⁩ (the letter ß is said like ss). Tap any word to hear it.",
+"إيه الحرف الخاص في الكلمة دي؟": "Which special letter is in this word?"
 };
 var LETTER = {A:'ah',B:'bay',C:'tseh',D:'deh',E:'eh',F:'eff',G:'geh',H:'hah',I:'ee',J:'yot',K:'kah',L:'ell',M:'em',N:'en',O:'oh',P:'pay',Q:'koo',R:'err',S:'ess',T:'teh',U:'oo',V:'fow',W:'veh',X:'iks',Y:'ypsilon',Z:'tset','ä':'ah (umlaut)','ö':'rounded "o" (umlaut)','ü':'"ee" with rounded lips (umlaut)','ß':'ess-tset'};
 var AR = /[\u0600-\u06FF]/;

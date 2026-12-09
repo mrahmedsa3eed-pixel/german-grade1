@@ -299,10 +299,16 @@ const LESSONS = [
           { de: 'ü', ar: 'إي شفايف مدورة (أوملاوت)', emoji: '✳️', letter: true },
           { de: 'ß', ar: 'إس تسيت', emoji: '✳️', letter: true },
         ] },
-      { label: 'كلمة فيها ü', note: 'حرف ü في كلمة حقيقية: دوس تسمع Mütze.',
+      { label: 'كلمات الأوملاوت', note: 'الصورة دي بتوضح الفكرة: ⁦Apfel → Äpfel⁩ (A ← Ä)، ⁦Öl⁩ (O ← Ö)، ⁦Mütze⁩ (U ← Ü)، ⁦Fuß⁩ (حرف ß بيتقال زي ss). دوس على أي كلمة تسمعها.',
+        img: 'img/l2-umlaut.jpg',
         words: [
+          { de: 'Apfel', ar: 'تفاحة', emoji: '🍎' },
+          { de: 'Äpfel', ar: 'تفاح', emoji: '🧺' },
+          { de: 'Öl', ar: 'زيت', emoji: '🫒' },
           { de: 'Mütze', ar: 'قبعة', emoji: '🧢' },
+          { de: 'Fuß', ar: 'قدم', emoji: '🦶' },
         ] },
+
       { label: 'كلمة على كل حرف', note: 'من صفحة «Unsere Welt» في الكتاب: كلمة بتبدأ بكل حرف من A لـ Z. دوس تسمع الكلمة، وتحتها معناها.',
         words: [
           { de: 'Auto', ar: 'عربية', img: 'img/w-auto.png' },
@@ -347,6 +353,12 @@ const LESSONS = [
       { play: 'Sonne', q: 'Sonne', ar: 'إيه معنى الكلمة دي؟', options: ['شمس', 'سحابة', 'بحر', 'قطة'], answer: 'شمس' },
       { play: 'Vogel', q: 'Vogel', ar: 'إيه معنى الكلمة دي؟', options: ['سمكة', 'عصفور', 'فيل', 'بومة'], answer: 'عصفور' },
       { play: 'Regenbogen', q: 'Regenbogen', ar: 'إيه معنى الكلمة دي؟', options: ['قوس قزح', 'جبل', 'بيت', 'مهرج'], answer: 'قوس قزح' },
+      { play: 'Äpfel', q: 'Äpfel', ar: 'الكلمة دي بتبدأ بأي حرف؟', options: ['A', 'Ä', 'E', 'O'], answer: 'Ä' },
+      { play: 'Öl', q: 'Öl', ar: 'الكلمة دي بتبدأ بأي حرف؟', options: ['O', 'U', 'Ö', 'Ü'], answer: 'Ö' },
+      { play: 'Fuß', q: 'Fuß', ar: 'إيه الحرف الخاص في الكلمة دي؟', options: ['ä', 'ß', 'ö', 'ü'], answer: 'ß' },
+      { play: 'Mütze', q: 'Mütze', ar: 'إيه معنى الكلمة دي؟', options: ['قدم', 'زيت', 'قبعة', 'تفاحة'], answer: 'قبعة' },
+      { play: 'Äpfel', q: 'Äpfel', ar: 'إيه معنى الكلمة دي؟', options: ['تفاحة', 'تفاح', 'زيت', 'قدم'], answer: 'تفاح' },
+      { play: 'Fuß', q: 'Fuß', ar: 'إيه معنى الكلمة دي؟', options: ['قبعة', 'زيت', 'تفاح', 'قدم'], answer: 'قدم' },
     ] },
   { id: 'guten-morgen', icon: '🌅', title: 'الدرس 3: Guten Morgen — التحيات',
     note: 'في الدرس ده بنتعلم نحيي الناس حسب وقت اليوم: الصبح غير النهار غير المساء غير قبل النوم. دوس على أي كلمة أو جملة تسمعها بالألماني.',
@@ -601,6 +613,7 @@ function renderLesson(lesson) {
     ${(lesson.sections || []).map(sec => `
       <p class="group-label">${esc(sec.label)}</p>
       ${sec.note ? `<p class="note">${esc(sec.note)}</p>` : ''}
+      ${sec.img ? `<img class="hero" src="${sec.img}" alt="Apfel, Äpfel, Öl, Mütze, Fuß" loading="lazy">` : ''}
       <div class="grid">${sec.words.map(wordCard).join('')}
     </div>`).join('')}
     ${lesson.grammar ? `
