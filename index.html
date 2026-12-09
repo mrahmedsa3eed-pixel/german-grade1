@@ -193,6 +193,12 @@
   .tile .t-de { color: var(--ink2); font-size: 12.5px; }
 
   .site-foot { text-align: center; font-size: 12.5px; color: #7A8A99; margin-top: 26px; padding-top: 14px; border-top: 1px solid #E3EAEF; direction: ltr; }
+  .game-cta { display: flex; align-items: center; gap: 12px; background: linear-gradient(115deg, #008378, #006861); color: #fff; border-radius: 14px; padding: 14px 16px; text-decoration: none; margin-top: 22px; box-shadow: 0 6px 18px rgba(0,104,97,.22); }
+  .game-cta .gc-emoji { font-size: 30px; }
+  .game-cta .gc-text { flex: 1; display: flex; flex-direction: column; gap: 1px; }
+  .game-cta .gc-text b { font-size: 15.5px; }
+  .game-cta .gc-text span { font-size: 12.5px; opacity: .92; }
+  .game-cta .gc-go { font-size: 22px; }
 </style>
 </head>
 <body>
@@ -532,6 +538,12 @@ function esc(s) { return s.replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
 
 const TILE_IMG = { 'das-bin-ich': 'img/l1-girl.png', 'das-abc': 'img/tile-abc.png' };
 
+const GAME_LINK = {
+  'das-bin-ich': ['games/das-bin-ich.html', 'لعبة التعارف', 'Das bin ich'],
+  'das-abc': ['games/abc.html', 'لعبة الحروف', 'Das Abc'],
+  'guten-morgen': ['games/greetings.html', 'لعبة التحيات', 'Guten Morgen'],
+};
+
 function renderHome() {
   const tiles = LESSONS.map(l => {
     const img = TILE_IMG[l.id] || l.hero;
@@ -555,6 +567,11 @@ function renderHome() {
         <span class="t-emoji" aria-hidden="true">⭐</span>
         <span class="t-ar">اختبر نفسك</span>
         <span class="t-de">أسئلة سريعة من كل الدروس</span>
+      </a>
+      <a class="tile" href="games/index.html">
+        <span class="t-emoji" aria-hidden="true">🎮</span>
+        <span class="t-ar">ألعاب</span>
+        <span class="t-de">العب وراجع الدروس</span>
       </a>
     </div>`;
 }
@@ -630,6 +647,12 @@ function renderLesson(lesson) {
     if (el.classList.contains('hear') && speak(el.dataset.say)) el.classList.add('played');
     else speak(el.dataset.say);
   }));
+  const gl = GAME_LINK[lesson.id];
+  if (gl) main.insertAdjacentHTML('beforeend', `<a class="game-cta" href="${gl[0]}">
+    <span class="gc-emoji" aria-hidden="true">🎮</span>
+    <span class="gc-text"><b>العب دلوقتي</b><span>${esc(gl[1])} · <span dir="ltr" lang="de">${esc(gl[2])}</span></span></span>
+    <span class="gc-go" aria-hidden="true">‹</span>
+  </a>`);
 }
 
 let quiz = null;

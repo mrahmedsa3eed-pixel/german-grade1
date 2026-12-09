@@ -1,0 +1,761 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head><meta charset="utf-8"></head>
+<body>
+<div id="root" style="display: contents;">
+
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap">
+<title>لعبة التعارف: Das bin ich</title>
+<style>
+  :root{
+    --bg:#F3F6F8; --bg2:#E7F0EF; --card:#ffffff; --ink:#16263F; --muted:#5B6B82;
+    --blue:linear-gradient(115deg,#008378 0%,#006861 100%); --blue-dark:#004F4D; --yellow:#ffc928; --yellow-soft:#fff0b3;
+    --green:#1d9e57; --green-soft:#dcf7e6; --red:#e04a3a; --red-soft:#ffe3de;
+    --tile:#EAF4F3; --tile-border:#BFE0DC; --shadow:0 10px 28px rgba(0,104,97,.14);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  body{
+    margin:0; color:var(--ink);
+    font-family:"Cairo","IBM Plex Sans Arabic","Segoe UI",Tahoma,"Noto Kufi Arabic","Noto Sans Arabic",Arial,sans-serif;
+    background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%);
+    min-height:100vh;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  button{
+    font-family:inherit; cursor:pointer; min-height:56px;
+    -webkit-tap-highlight-color:transparent; touch-action:manipulation;
+  }
+  button:focus-visible{outline:3px solid var(--yellow); outline-offset:2px}
+  .de{direction:ltr; unicode-bidi:isolate}
+
+  .topbar{
+    position:sticky; top:0; z-index:20;
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+    padding:calc(8px + env(safe-area-inset-top,0px))
+            max(14px,env(safe-area-inset-right,0px)) 8px
+            max(14px,env(safe-area-inset-left,0px));
+    background:var(--blue); color:#fff;
+    box-shadow:0 3px 12px rgba(0,0,0,.18);
+  }
+  .stars{font-size:1.25rem; font-weight:700; white-space:nowrap}
+  .act-label{font-weight:700; font-size:1rem; text-align:center; opacity:.95}
+  .sound-btn{
+    border:2px solid rgba(255,255,255,.75); background:transparent; color:#fff;
+    border-radius:999px; padding:6px 16px; font-size:1rem; font-weight:700; white-space:nowrap;
+  }
+  .sound-btn:active{transform:scale(.96)}
+
+  .wrap{
+    max-width:760px; margin:0 auto;
+    padding:18px max(14px,env(safe-area-inset-right,0px)) 44px
+            max(14px,env(safe-area-inset-left,0px));
+  }
+  .steps{display:flex;gap:8px;justify-content:center;margin:4px 0 14px}
+  .step{
+    width:38px;height:38px;border-radius:50%;display:grid;place-items:center;
+    background:var(--card);border:2px solid var(--tile-border);font-weight:700;color:var(--muted);
+  }
+  .step.now{background:var(--yellow);border-color:var(--yellow);color:#5a4300}
+  .step.done{background:var(--green);border-color:var(--green);color:#fff}
+
+  .card{
+    background:var(--card);border-radius:24px;box-shadow:var(--shadow);
+    padding:26px 20px 30px;text-align:center;
+  }
+  h1{font-size:2.1rem;margin:0 0 6px;color:var(--blue-dark);line-height:1.3}
+  h2{font-size:1.55rem;margin:0 0 8px;color:var(--blue-dark);line-height:1.35}
+  .sub{color:var(--muted);font-size:1.1rem;margin:0 auto 18px;max-width:34rem;line-height:1.6}
+  .qcount{color:var(--muted);font-weight:700;margin:0 0 6px;font-size:.98rem}
+  .emoji-big{font-size:3.2rem;line-height:1.2;margin:2px 0 6px}
+
+  .example{
+    background:var(--yellow-soft);border:3px solid var(--yellow);border-radius:18px;
+    padding:14px 16px;margin:14px auto 18px;max-width:30rem;
+  }
+  .example .de-sentence{font-size:1.9rem;font-weight:700;color:var(--blue-dark);line-height:1.3}
+  .example .ar-meaning{font-size:1.2rem;margin-top:4px}
+  .listen-small{
+    border:3px solid var(--tile-border);background:var(--tile);color:var(--ink);
+    border-radius:999px;font-size:1.05rem;font-weight:700;padding:8px 20px;margin-top:10px;
+  }
+  .listen-small:active{transform:scale(.96)}
+
+  .word-list{
+    display:grid;grid-template-columns:repeat(2,1fr);gap:10px;
+    max-width:30rem;margin:0 auto 20px;
+  }
+  .word-item{
+    background:var(--tile);border:2px solid var(--tile-border);border-radius:14px;
+    padding:10px 8px;
+  }
+  .word-item .w-de{font-size:1.45rem;font-weight:700;color:var(--blue-dark);line-height:1.25}
+  .word-item .w-ar{font-size:1.05rem;color:var(--muted);margin-top:2px}
+
+  .big-btn{
+    border:none;border-radius:999px;background:var(--green);color:#fff;
+    font-size:1.3rem;font-weight:700;padding:14px 42px;min-height:60px;
+    box-shadow:0 5px 0 rgba(0,0,0,.22);
+  }
+  .big-btn:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.22)}
+  .next-row{margin-top:22px;min-height:60px}
+
+  .sentence-big{
+    font-size:clamp(1.9rem,8vw,2.8rem);font-weight:700;line-height:1.35;
+    margin:16px 0 6px;color:var(--ink);
+  }
+  .sentence-big .blank{
+    display:inline-block;min-width:110px;border-bottom:5px solid var(--blue);
+    color:var(--blue-dark);padding:0 8px;
+  }
+  .sentence-big .blank.filled{color:var(--green);border-color:var(--green)}
+  .meaning{color:var(--muted);font-size:1.2rem;margin:4px 0 20px}
+
+  .choices{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+  .choice{
+    font-size:1.6rem;font-weight:700;color:var(--ink);background:var(--tile);
+    border:3px solid var(--tile-border);border-radius:16px;padding:12px 26px;min-width:110px;
+  }
+  .choice:active{transform:scale(.96)}
+  .choice.good{background:var(--green-soft);border-color:var(--green);color:var(--green)}
+  .choice.bad{background:var(--red-soft);border-color:var(--red);color:var(--red)}
+  .choice:disabled{opacity:.85;cursor:default}
+
+  .sentence-choices{display:flex;flex-direction:column;gap:12px;max-width:440px;margin:0 auto}
+  .sentence-choices .choice{width:100%;padding:12px 18px}
+  .sentence-choices .choice .c-de{font-size:1.55rem;line-height:1.3}
+  .sentence-choices .choice .c-ar{font-size:1.05rem;font-weight:400;color:var(--muted);margin-top:2px}
+  .sentence-choices .choice.good .c-ar{color:var(--green)}
+  .sentence-choices .choice.bad .c-ar{color:var(--red)}
+
+  .listen-big{
+    width:104px;height:104px;border-radius:50%;font-size:3rem;line-height:1;
+    border:4px solid var(--yellow);background:var(--yellow-soft);
+    box-shadow:0 6px 0 rgba(0,0,0,.18);margin:10px auto 6px;display:block;
+  }
+  .listen-big:active{transform:translateY(3px) scale(.97);box-shadow:0 2px 0 rgba(0,0,0,.18)}
+  .sound-hint{color:var(--red);font-weight:700;font-size:1.05rem;margin:8px 0 14px}
+
+  .answer-line{
+    direction:ltr;min-height:80px;border:3px dashed var(--tile-border);border-radius:18px;
+    display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;
+    padding:12px;margin:6px auto 18px;max-width:32rem;background:var(--card);
+  }
+  .answer-line .dots{color:var(--muted);font-size:1.6rem;letter-spacing:4px}
+  .tiles{direction:ltr;display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:0 auto 20px}
+  .tile{
+    font-size:1.6rem;font-weight:700;color:var(--ink);background:var(--tile);
+    border:3px solid var(--tile-border);border-radius:16px;padding:12px 24px;min-width:96px;
+  }
+  .tile:active{transform:scale(.96)}
+  .tile.used{opacity:.3}
+  .tile.placed{background:var(--yellow-soft);border-color:var(--yellow)}
+  .tile.placed.good{background:var(--green-soft);border-color:var(--green);color:var(--green)}
+  .tile:disabled{cursor:default}
+  .check-btn{
+    border:none;border-radius:999px;background:var(--blue);color:#fff;
+    font-size:1.25rem;font-weight:700;padding:12px 40px;min-height:60px;
+    box-shadow:0 5px 0 rgba(0,0,0,.22);
+  }
+  .check-btn:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.22)}
+  .check-btn:disabled{opacity:.45;box-shadow:none}
+
+  .feedback{min-height:2rem;font-size:1.3rem;font-weight:700;margin:18px 0 0}
+  .feedback.good{color:var(--green)}
+  .feedback.bad{color:var(--red)}
+
+  .shake{animation:shake .4s}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+  .pop{animation:pop .35s}
+  @keyframes pop{0%{transform:scale(.85)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
+
+  .trophy{width:170px;height:auto;margin:4px auto 8px;display:block}
+  .final-score{font-size:2rem;font-weight:700;margin:6px 0 4px}
+  .final-stars{display:flex;justify-content:center;flex-wrap:wrap;gap:3px;max-width:340px;margin:12px auto 20px}
+  .final-stars svg{width:30px;height:30px}
+  .final-stars .off{opacity:.22}
+
+  #confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:30}
+  .confetti-piece{position:absolute;top:-16px;width:10px;height:16px;border-radius:3px;animation:fall linear forwards}
+  @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+  @media (prefers-reduced-motion: reduce){
+    .shake,.pop,.confetti-piece{animation:none}
+    .confetti-piece{display:none}
+  }
+
+  .home-link{color:#fff;text-decoration:none;font-weight:700;font-size:13.5px;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.18);white-space:nowrap;display:inline-flex;align-items:center;min-height:44px}
+  .home-link:hover{background:rgba(255,255,255,.3)}
+  .site-foot{text-align:center;font-size:12.5px;color:var(--muted);padding:18px 12px 26px;direction:ltr}
+</style>
+
+
+
+<header class="topbar">
+  <div class="stars" aria-label="النجوم"><span aria-hidden="true">⭐</span> <span id="score" dir="ltr">0 / 20</span></div>
+  <div class="act-label" id="actLabel">لعبة التعارف</div>
+  <button class="sound-btn" id="soundBtn" type="button" aria-pressed="true">🔊 الصوت: يعمل</button>
+  <a class="home-link" href="../">🏠 الرئيسية</a>
+</header>
+
+<main class="wrap">
+  <div class="steps" id="steps" aria-hidden="true">
+    <div class="step">1</div><div class="step">2</div><div class="step">3</div><div class="step">4</div>
+  </div>
+  <section class="card" id="stage"><div class="emoji-big" aria-hidden="true">👋🧒</div><h1>لعبة التعارف: <span class="de" dir="ltr" lang="de">Das bin ich</span></h1><p class="sub">هيا نتعلّم كيف نعرّف بأنفسنا بالألمانية! نقول اسمنا، ونسأل عن اسم صديقنا.</p><div class="example"><div class="de-sentence de" dir="ltr" lang="de">Ich heiße Jasmin.</div><div class="ar-meaning">أنا اسمي ياسمين.</div><button class="listen-small" id="exampleBtn" type="button">🔊 اسمع الجملة</button></div><p class="sub">هذه كلماتنا الجديدة:</p><div class="word-list"><div class="word-item"><div class="w-de de" dir="ltr" lang="de">ich</div><div class="w-ar">أنا</div></div><div class="word-item"><div class="w-de de" dir="ltr" lang="de">du</div><div class="w-ar">أنتَ / أنتِ</div></div><div class="word-item"><div class="w-de de" dir="ltr" lang="de">wer</div><div class="w-ar">مَن</div></div><div class="word-item"><div class="w-de de" dir="ltr" lang="de">wie</div><div class="w-ar">كيف / ما</div></div><div class="word-item"><div class="w-de de" dir="ltr" lang="de">bin</div><div class="w-ar">أكون</div></div><div class="word-item"><div class="w-de de" dir="ltr" lang="de">bist</div><div class="w-ar">تكون</div></div><div class="word-item"><div class="w-de de" dir="ltr" lang="de">heiße</div><div class="w-ar">أُدعى</div></div><div class="word-item"><div class="w-de de" dir="ltr" lang="de">heißt</div><div class="w-ar">يُدعى</div></div></div><p class="sub">العب 4 أنشطة قصيرة واجمع 20 نجمة ⭐</p><button class="big-btn" id="startBtn" type="button">ابدأ اللعب ▶</button></section>
+</main>
+<footer class="site-foot" dir="ltr">Created and developed by Mr/Ahmed Elsaeed ❤️</footer>
+<div id="confetti" aria-hidden="true"></div>
+
+<script>
+"use strict";
+
+/* ---------- Sound: synthesized tones + German speech (no audio files) ---------- */
+var soundOn = true;
+var audioCtx = null;
+function ensureAudio(){
+  if (!audioCtx){
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (AC) audioCtx = new AC();
+  }
+  if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+}
+function tone(freq, start, dur, type, vol){
+  if (!soundOn || !audioCtx) return;
+  var t = audioCtx.currentTime + start;
+  var osc = audioCtx.createOscillator();
+  var gain = audioCtx.createGain();
+  osc.type = type || "sine";
+  osc.frequency.setValueAtTime(freq, t);
+  gain.gain.setValueAtTime(0.0001, t);
+  gain.gain.exponentialRampToValueAtTime(vol || 0.22, t + 0.02);
+  gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  osc.connect(gain); gain.connect(audioCtx.destination);
+  osc.start(t); osc.stop(t + dur + 0.05);
+}
+function playCorrect(){ ensureAudio(); tone(659.25,0,0.18,"sine"); tone(987.77,0.13,0.28,"sine"); }
+function playWrong(){ ensureAudio(); tone(196,0,0.28,"triangle",0.18); tone(164.81,0.05,0.3,"triangle",0.16); }
+function playWin(){
+  ensureAudio();
+  var notes=[523.25,659.25,783.99,1046.5,783.99,1046.5,1318.5];
+  for (var i=0;i<notes.length;i++) tone(notes[i], i*0.16, 0.34, "sine", 0.24);
+}
+document.addEventListener("pointerdown", ensureAudio, false);
+document.addEventListener("touchstart", ensureAudio, false);
+
+/* German speech with the browser voice */
+var germanVoice = null;
+function loadVoices(){
+  if (!("speechSynthesis" in window)) return;
+  var voices = window.speechSynthesis.getVoices();
+  var i, v;
+  germanVoice = null;
+  for (i=0;i<voices.length;i++){
+    v = voices[i];
+    if (v.lang && v.lang.toLowerCase() === "de-de"){ germanVoice = v; return; }
+  }
+  for (i=0;i<voices.length;i++){
+    v = voices[i];
+    if (v.lang && v.lang.toLowerCase().indexOf("de") === 0){ germanVoice = v; return; }
+  }
+}
+if ("speechSynthesis" in window){
+  loadVoices();
+  if (window.speechSynthesis.addEventListener)
+    window.speechSynthesis.addEventListener("voiceschanged", loadVoices);
+  else
+    window.speechSynthesis.onvoiceschanged = loadVoices;
+}
+function speak(text){
+  if (!soundOn) return;
+  if (!("speechSynthesis" in window)) return;
+  try{
+    window.speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = "de-DE";
+    u.rate = 0.85;
+    if (germanVoice) u.voice = germanVoice;
+    window.speechSynthesis.speak(u);
+  }catch(e){}
+}
+function stopSpeech(){
+  if ("speechSynthesis" in window){
+    try{ window.speechSynthesis.cancel(); }catch(e){}
+  }
+}
+
+/* ---------- Game data ---------- */
+var WORDS = [
+  { de:"ich",   ar:"أنا" },
+  { de:"du",    ar:"أنتَ / أنتِ" },
+  { de:"wer",   ar:"مَن" },
+  { de:"wie",   ar:"كيف / ما" },
+  { de:"bin",   ar:"أكون" },
+  { de:"bist",  ar:"تكون" },
+  { de:"heiße", ar:"أُدعى" },
+  { de:"heißt", ar:"يُدعى" }
+];
+var SENTENCES = [
+  { de:"Ich heiße Jasmin.", ar:"أنا اسمي ياسمين." },
+  { de:"Wie heißt du?",     ar:"ما اسمك؟" },
+  { de:"Ich bin Lukas.",    ar:"أنا لوكاس." },
+  { de:"Wer bist du?",      ar:"مَن أنتَ؟" },
+  { de:"Ich heiße Thomas.", ar:"أنا اسمي توماس." }
+];
+var ACT1 = [ /* sentence with a blank: before + ___ + after */
+  { before:"Wie", after:"du?",     answer:"heißt", ar:"ما اسمك؟",
+    options:["bist","heißt","heiße"] },
+  { before:"Wer", after:"du?",     answer:"bist",  ar:"مَن أنتَ؟",
+    options:["bin","heißt","bist"] },
+  { before:"Ich", after:"Jasmin.", answer:"heiße", ar:"أنا اسمي ياسمين.",
+    options:["heiße","heißt","bist"] },
+  { before:"",    after:"heiße Thomas.", answer:"Ich", ar:"أنا اسمي توماس.",
+    options:["Wer","Du","Ich"] },
+  { before:"Ich", after:"Lukas.",  answer:"bin",   ar:"أنا لوكاس.",
+    options:["bist","bin","heißt"] }
+];
+var ACT2 = [ /* listen: target sentence index, option sentence indices */
+  { target:0, options:[1,0,2] },
+  { target:1, options:[1,3,4] },
+  { target:2, options:[4,3,2] },
+  { target:3, options:[3,2,1] },
+  { target:4, options:[1,0,4] }
+];
+var ACT3 = [ /* order the words: correct words, shuffled tiles, Arabic meaning */
+  { words:["Ich","heiße","Jasmin."], tiles:["Jasmin.","heiße","Ich"], ar:"أنا اسمي ياسمين." },
+  { words:["Wie","heißt","du?"],     tiles:["du?","Wie","heißt"],     ar:"ما اسمك؟" },
+  { words:["Ich","bin","Lukas."],    tiles:["bin","Lukas.","Ich"],    ar:"أنا لوكاس." },
+  { words:["Wer","bist","du?"],      tiles:["bist","du?","Wer"],      ar:"مَن أنتَ؟" },
+  { words:["Ich","heiße","Thomas."], tiles:["Thomas.","Ich","heiße"], ar:"أنا اسمي توماس." }
+];
+var ACT4 = [ /* answer the question */
+  { q:"Wie heißt du?", qAr:"ما اسمك؟", answer:"Ich heiße Jasmin.",
+    options:[
+      { de:"Ich heiße Jasmin.", ar:"أنا اسمي ياسمين." },
+      { de:"Wer bist du?",      ar:"مَن أنتَ؟" },
+      { de:"Du heißt Jasmin.",  ar:"أنتَ اسمك ياسمين." }
+    ] },
+  { q:"Wer bist du?", qAr:"مَن أنتَ؟", answer:"Ich bin Lukas.",
+    options:[
+      { de:"Wie heißt du?",  ar:"ما اسمك؟" },
+      { de:"Du bist Lukas.", ar:"أنتَ لوكاس." },
+      { de:"Ich bin Lukas.", ar:"أنا لوكاس." }
+    ] },
+  { q:"Wie heißt du?", qAr:"ما اسمك؟", answer:"Ich heiße Thomas.",
+    options:[
+      { de:"Du heißt Thomas.",  ar:"أنتَ اسمك توماس." },
+      { de:"Ich heiße Thomas.", ar:"أنا اسمي توماس." },
+      { de:"Wer bist du?",      ar:"مَن أنتَ؟" }
+    ] },
+  { q:"Wer bist du?", qAr:"مَن أنتَ؟", answer:"Ich bin Jasmin.",
+    options:[
+      { de:"Du bist Jasmin.", ar:"أنتِ ياسمين." },
+      { de:"Wie heißt du?",   ar:"ما اسمك؟" },
+      { de:"Ich bin Jasmin.", ar:"أنا ياسمين." }
+    ] },
+  { q:"Wie heißt du?", qAr:"ما اسمك؟", answer:"Ich heiße Lukas.",
+    options:[
+      { de:"Wer bist du?",     ar:"مَن أنتَ؟" },
+      { de:"Ich heiße Lukas.", ar:"أنا اسمي لوكاس." },
+      { de:"Du heißt Lukas.",  ar:"أنتَ اسمك لوكاس." }
+    ] }
+];
+var TOTAL = 20;
+var PRAISE = ["أحسنت! 🎉","رائع! 🎉","ممتاز! 🎉","برافو! 🎉","صح! 🎉"];
+
+/* ---------- State ---------- */
+var stage = document.getElementById("stage");
+var scoreEl = document.getElementById("score");
+var actLabel = document.getElementById("actLabel");
+var stepEls = document.querySelectorAll(".step");
+var score = 0, activity = 0, qIndex = 0, missed = false, locked = false;
+var currentListenText = null; /* sentence of the current listen question */
+
+function updateTop(){
+  scoreEl.textContent = score + " / " + TOTAL;
+  actLabel.textContent = activity === 0 ? "لعبة التعارف"
+    : activity <= 4 ? "النشاط " + activity + " من 4" : "النهاية 🎉";
+  for (var i=0;i<stepEls.length;i++){
+    stepEls[i].className = "step" + (activity === i+1 ? " now" : activity > i+1 ? " done" : "");
+    stepEls[i].textContent = activity > i+1 ? "✓" : String(i+1);
+  }
+}
+function praise(){ return PRAISE[Math.floor(Math.random()*PRAISE.length)]; }
+function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+function deSpan(text){ return '<span class="de" dir="ltr" lang="de">' + esc(text) + '</span>'; }
+
+function feedbackEl(){ return document.getElementById("feedback"); }
+function showGood(){
+  var f = feedbackEl();
+  f.className = "feedback good";
+  f.textContent = praise() + (missed ? "" : " ⭐");
+}
+function showBad(msg){
+  var f = feedbackEl();
+  f.className = "feedback bad";
+  f.textContent = msg || "حاول مرة أخرى! 💪";
+}
+function awardStar(){ if (!missed) score++; updateTop(); }
+function nextButton(label){
+  return '<div class="next-row"><button class="big-btn" id="nextBtn" type="button">' + label + '</button></div>';
+}
+function nextLabel(isLast){
+  return isLast ? (activity === 4 ? "النهاية 🏁" : "النشاط التالي ⬅") : "التالي ⬅";
+}
+function wireNext(fn){
+  var b = document.getElementById("nextBtn");
+  if (b) b.addEventListener("click", fn);
+}
+function advance(totalInActivity){
+  stopSpeech();
+  qIndex++;
+  if (qIndex >= totalInActivity){ activity++; qIndex = 0; }
+  render();
+}
+function markWrong(btn){
+  missed = true; playWrong(); showBad();
+  btn.classList.add("bad","shake");
+  btn.disabled = true;
+  setTimeout(function(){ btn.classList.remove("shake"); }, 450);
+}
+function finishQuestion(totalInActivity, speakText){
+  locked = true;
+  awardStar(); playCorrect(); showGood();
+  if (speakText) setTimeout(function(){ speak(speakText); }, 350);
+  document.getElementById("nextSlot").innerHTML =
+    nextButton(nextLabel(qIndex === totalInActivity - 1));
+  wireNext(function(){ advance(totalInActivity); });
+}
+
+/* Sound on/off: toggles tones AND speech */
+document.getElementById("soundBtn").addEventListener("click", function(){
+  soundOn = !soundOn;
+  this.textContent = soundOn ? "🔊 الصوت: يعمل" : "🔇 الصوت: مغلق";
+  this.setAttribute("aria-pressed", soundOn ? "true" : "false");
+  var hint = document.getElementById("soundHint");
+  if (hint) hint.style.display = soundOn ? "none" : "block";
+  if (!soundOn) stopSpeech();
+  else if (currentListenText && !locked) speak(currentListenText);
+  else playCorrect();
+});
+
+/* ---------- Screens ---------- */
+function renderIntro(){
+  currentListenText = null;
+  var words = "";
+  for (var i=0;i<WORDS.length;i++){
+    words += '<div class="word-item"><div class="w-de de" dir="ltr" lang="de">'
+      + esc(WORDS[i].de) + '</div><div class="w-ar">' + esc(WORDS[i].ar) + '</div></div>';
+  }
+  stage.innerHTML =
+    '<div class="emoji-big" aria-hidden="true">👋🧒</div>'
+    + '<h1>لعبة التعارف: ' + deSpan("Das bin ich") + '</h1>'
+    + '<p class="sub">هيا نتعلّم كيف نعرّف بأنفسنا بالألمانية! نقول اسمنا، ونسأل عن اسم صديقنا.</p>'
+    + '<div class="example">'
+    +   '<div class="de-sentence de" dir="ltr" lang="de">Ich heiße Jasmin.</div>'
+    +   '<div class="ar-meaning">أنا اسمي ياسمين.</div>'
+    +   '<button class="listen-small" id="exampleBtn" type="button">🔊 اسمع الجملة</button>'
+    + '</div>'
+    + '<p class="sub">هذه كلماتنا الجديدة:</p>'
+    + '<div class="word-list">' + words + '</div>'
+    + '<p class="sub">العب 4 أنشطة قصيرة واجمع 20 نجمة ⭐</p>'
+    + '<button class="big-btn" id="startBtn" type="button">ابدأ اللعب ▶</button>';
+  document.getElementById("exampleBtn").addEventListener("click", function(){
+    ensureAudio(); speak("Ich heiße Jasmin.");
+  });
+  document.getElementById("startBtn").addEventListener("click", function(){
+    ensureAudio();
+    speak("Hallo!"); /* this tap unlocks speech on iPhone */
+    activity = 1; qIndex = 0; render();
+  });
+}
+
+function renderAct1(){
+  currentListenText = null;
+  var q = ACT1[qIndex];
+  missed = false; locked = false;
+  var full = (q.before ? q.before + " " : "") + q.answer + " " + q.after;
+  var choices = "";
+  for (var i=0;i<q.options.length;i++){
+    choices += '<button class="choice de" dir="ltr" lang="de" type="button" data-c="'
+      + esc(q.options[i]) + '">' + esc(q.options[i]) + '</button>';
+  }
+  stage.innerHTML =
+    '<h2>أكمل الكلمة الناقصة ✏️</h2>'
+    + '<p class="qcount">سؤال ' + (qIndex+1) + ' من ' + ACT1.length + '</p>'
+    + '<p class="sub">اختر الكلمة الألمانية الصحيحة لتكمل الجملة.</p>'
+    + '<div class="sentence-big de" dir="ltr" lang="de">'
+    +   (q.before ? esc(q.before) + " " : "")
+    +   '<span class="blank" id="blank">&nbsp;</span> ' + esc(q.after)
+    + '</div>'
+    + '<p class="meaning">المعنى: ' + esc(q.ar) + '</p>'
+    + '<div class="choices">' + choices + '</div>'
+    + '<p class="feedback" id="feedback" aria-live="polite"></p>'
+    + '<div id="nextSlot"></div>';
+
+  var btns = stage.querySelectorAll(".choice");
+  for (var j=0;j<btns.length;j++){
+    btns[j].addEventListener("click", function(){
+      if (locked) return;
+      ensureAudio();
+      var c = this.getAttribute("data-c");
+      if (c === q.answer){
+        this.classList.add("good","pop");
+        var blank = document.getElementById("blank");
+        blank.textContent = c; blank.classList.add("filled");
+        var all = stage.querySelectorAll(".choice");
+        for (var k=0;k<all.length;k++) all[k].disabled = true;
+        finishQuestion(ACT1.length, full);
+      } else {
+        markWrong(this);
+      }
+    });
+  }
+}
+
+function renderAct2(){
+  var q = ACT2[qIndex];
+  var target = SENTENCES[q.target];
+  missed = false; locked = false;
+  currentListenText = target.de;
+  var choices = "";
+  for (var i=0;i<q.options.length;i++){
+    var s = SENTENCES[q.options[i]];
+    choices += '<button class="choice" type="button" data-c="' + esc(s.de) + '">'
+      + '<span class="c-de de" dir="ltr" lang="de">' + esc(s.de) + '</span>'
+      + '<span class="c-ar" style="display:block">' + esc(s.ar) + '</span></button>';
+  }
+  stage.innerHTML =
+    '<h2>اسمع الجملة واخترها 👂</h2>'
+    + '<p class="qcount">سؤال ' + (qIndex+1) + ' من ' + ACT2.length + '</p>'
+    + '<p class="sub">اضغط 🔊 لتسمع الجملة بالألمانية، ثم اختر الجملة الصحيحة.</p>'
+    + '<button class="listen-big" id="listenBtn" type="button" aria-label="اسمع الجملة">🔊</button>'
+    + '<p class="sound-hint" id="soundHint" style="display:' + (soundOn ? "none" : "block") + '">الصوت مغلق — شغّله لتسمع</p>'
+    + '<div class="sentence-choices">' + choices + '</div>'
+    + '<p class="feedback" id="feedback" aria-live="polite"></p>'
+    + '<div id="nextSlot"></div>';
+
+  document.getElementById("listenBtn").addEventListener("click", function(){
+    ensureAudio(); speak(target.de);
+  });
+  var btns = stage.querySelectorAll(".choice");
+  for (var j=0;j<btns.length;j++){
+    btns[j].addEventListener("click", function(){
+      if (locked) return;
+      ensureAudio();
+      var c = this.getAttribute("data-c");
+      if (c === target.de){
+        this.classList.add("good","pop");
+        var all = stage.querySelectorAll(".choice");
+        for (var k=0;k<all.length;k++) all[k].disabled = true;
+        finishQuestion(ACT2.length, target.de);
+      } else {
+        markWrong(this);
+      }
+    });
+  }
+  speak(target.de); /* auto-speak once when the question appears */
+}
+
+function renderAct3(){
+  currentListenText = null;
+  var q = ACT3[qIndex];
+  missed = false; locked = false;
+  var placed = []; /* tile indices, in tap order */
+  var tiles = "";
+  for (var i=0;i<q.tiles.length;i++){
+    tiles += '<button class="tile de" dir="ltr" lang="de" type="button" data-i="' + i + '">'
+      + esc(q.tiles[i]) + '</button>';
+  }
+  stage.innerHTML =
+    '<h2>رتّب كلمات الجملة 🧩</h2>'
+    + '<p class="qcount">سؤال ' + (qIndex+1) + ' من ' + ACT3.length + '</p>'
+    + '<p class="sub">اضغط الكلمات بالترتيب الصحيح لتكوّن الجملة. اضغط كلمة في الأعلى لإرجاعها.</p>'
+    + '<p class="meaning">المعنى: ' + esc(q.ar) + '</p>'
+    + '<div class="answer-line" id="answerLine"><span class="dots">…</span></div>'
+    + '<div class="tiles" id="tiles">' + tiles + '</div>'
+    + '<button class="check-btn" id="checkBtn" type="button" disabled>تحقّق ✓</button>'
+    + '<p class="feedback" id="feedback" aria-live="polite"></p>'
+    + '<div id="nextSlot"></div>';
+
+  var answerLine = document.getElementById("answerLine");
+  var checkBtn = document.getElementById("checkBtn");
+  var tileBtns = stage.querySelectorAll("#tiles .tile");
+
+  function redraw(){
+    if (placed.length === 0){
+      answerLine.innerHTML = '<span class="dots">…</span>';
+    } else {
+      var html = "";
+      for (var a=0;a<placed.length;a++){
+        html += '<button class="tile placed de" dir="ltr" lang="de" type="button" data-pos="' + a + '">'
+          + esc(q.tiles[placed[a]]) + '</button>';
+      }
+      answerLine.innerHTML = html;
+      var placedBtns = answerLine.querySelectorAll(".tile");
+      for (var b=0;b<placedBtns.length;b++){
+        placedBtns[b].addEventListener("click", function(){
+          if (locked) return;
+          ensureAudio();
+          var pos = Number(this.getAttribute("data-pos"));
+          var tileIndex = placed[pos];
+          placed.splice(pos,1);
+          tileBtns[tileIndex].classList.remove("used");
+          tileBtns[tileIndex].disabled = false;
+          redraw();
+        });
+      }
+    }
+    checkBtn.disabled = placed.length !== q.words.length;
+  }
+
+  for (var j=0;j<tileBtns.length;j++){
+    tileBtns[j].addEventListener("click", function(){
+      if (locked) return;
+      ensureAudio();
+      var idx = Number(this.getAttribute("data-i"));
+      if (placed.indexOf(idx) >= 0) return;
+      placed.push(idx);
+      this.classList.add("used");
+      this.disabled = true;
+      redraw();
+    });
+  }
+
+  checkBtn.addEventListener("click", function(){
+    if (locked || placed.length !== q.words.length) return;
+    ensureAudio();
+    var correct = true;
+    for (var a=0;a<q.words.length;a++){
+      if (q.tiles[placed[a]] !== q.words[a]) correct = false;
+    }
+    if (correct){
+      checkBtn.disabled = true;
+      var placedBtns = answerLine.querySelectorAll(".tile");
+      for (var b=0;b<placedBtns.length;b++){
+        placedBtns[b].classList.add("good","pop");
+        placedBtns[b].disabled = true;
+      }
+      finishQuestion(ACT3.length, q.words.join(" "));
+    } else {
+      missed = true; playWrong(); showBad();
+      answerLine.classList.remove("shake");
+      void answerLine.offsetWidth;
+      answerLine.classList.add("shake");
+    }
+  });
+  redraw();
+}
+
+function renderAct4(){
+  currentListenText = null;
+  var q = ACT4[qIndex];
+  missed = false; locked = false;
+  var choices = "";
+  for (var i=0;i<q.options.length;i++){
+    choices += '<button class="choice" type="button" data-c="' + esc(q.options[i].de) + '">'
+      + '<span class="c-de de" dir="ltr" lang="de">' + esc(q.options[i].de) + '</span>'
+      + '<span class="c-ar" style="display:block">' + esc(q.options[i].ar) + '</span></button>';
+  }
+  stage.innerHTML =
+    '<h2>أجب عن السؤال 💬</h2>'
+    + '<p class="qcount">سؤال ' + (qIndex+1) + ' من ' + ACT4.length + '</p>'
+    + '<p class="sub">اختر الجواب الصحيح عن هذا السؤال.</p>'
+    + '<div class="sentence-big de" dir="ltr" lang="de">' + esc(q.q) + '</div>'
+    + '<p class="meaning">المعنى: ' + esc(q.qAr) + '</p>'
+    + '<button class="listen-small" id="qListenBtn" type="button" style="margin:0 0 18px">🔊 اسمع السؤال</button>'
+    + '<div class="sentence-choices">' + choices + '</div>'
+    + '<p class="feedback" id="feedback" aria-live="polite"></p>'
+    + '<div id="nextSlot"></div>';
+
+  document.getElementById("qListenBtn").addEventListener("click", function(){
+    ensureAudio(); speak(q.q);
+  });
+  var btns = stage.querySelectorAll(".choice");
+  for (var j=0;j<btns.length;j++){
+    btns[j].addEventListener("click", function(){
+      if (locked) return;
+      ensureAudio();
+      var c = this.getAttribute("data-c");
+      if (c === q.answer){
+        this.classList.add("good","pop");
+        var all = stage.querySelectorAll(".choice");
+        for (var k=0;k<all.length;k++) all[k].disabled = true;
+        finishQuestion(ACT4.length, q.answer);
+      } else {
+        markWrong(this);
+      }
+    });
+  }
+}
+
+function starSvg(on){
+  return '<svg viewBox="0 0 24 24" class="' + (on ? "" : "off") + '" aria-hidden="true">'
+    + '<path fill="#ffc928" stroke="#e0a800" stroke-width="1.2" d="M12 2.2l2.9 6.2 6.8.8-5 4.7 1.3 6.7L12 17.3l-6 3.3 1.3-6.7-5-4.7 6.8-.8z"/></svg>';
+}
+function renderFinish(){
+  currentListenText = null;
+  var perfect = score === TOTAL;
+  var stars = "";
+  for (var i=0;i<TOTAL;i++) stars += starSvg(i < score);
+  stage.innerHTML =
+    '<svg class="trophy" viewBox="0 0 200 190" role="img" aria-label="كأس ذهبي">'
+    + '<path d="M55 22 h90 v52 a45 45 0 0 1 -90 0 Z" fill="#ffc928" stroke="#e0a800" stroke-width="4"/>'
+    + '<path d="M55 34 C26 34 22 74 58 80" fill="none" stroke="#e0a800" stroke-width="10"/>'
+    + '<path d="M145 34 C174 34 178 74 142 80" fill="none" stroke="#e0a800" stroke-width="10"/>'
+    + '<path d="M100 52 l7.4 15.6 17 2.1 -12.5 11.8 3.2 16.9 -15.1-8.3 -15.1 8.3 3.2-16.9 -12.5-11.8 17-2.1z" fill="#fff3bf"/>'
+    + '<rect x="90" y="116" width="20" height="26" fill="#e0a800"/>'
+    + '<rect x="62" y="142" width="76" height="16" rx="5" fill="#b97f06"/>'
+    + '<rect x="50" y="158" width="100" height="14" rx="5" fill="#8a5f04"/></svg>'
+    + '<h2>' + (perfect ? "ممتاز! حصلت على كل النجوم! 🏆" : "أحسنت! 🎉") + '</h2>'
+    + '<p class="final-score"><span dir="ltr">' + score + ' / ' + TOTAL + '</span> ⭐</p>'
+    + '<div class="final-stars">' + stars + '</div>'
+    + '<p class="sub">الآن تستطيع أن تعرّف بنفسك بالألمانية: '
+    + deSpan("Ich heiße …") + '</p>'
+    + '<button class="big-btn" id="againBtn" type="button">العب مرة أخرى 🔁</button>';
+  document.getElementById("againBtn").addEventListener("click", function(){
+    stopSpeech();
+    score = 0; activity = 0; qIndex = 0;
+    render();
+  });
+  playWin();
+  confetti();
+  setTimeout(function(){ speak("Super!"); }, 400);
+}
+function confetti(){
+  var box = document.getElementById("confetti");
+  box.innerHTML = "";
+  var colors = ["#ffc928","#1d9e57","#0b6fa4","#e04a3a","#9775fa","#ff922b"];
+  for (var i=0;i<90;i++){
+    var p = document.createElement("div");
+    p.className = "confetti-piece";
+    p.style.left = Math.random()*100 + "%";
+    p.style.background = colors[i % colors.length];
+    p.style.animationDuration = (2.2 + Math.random()*1.8) + "s";
+    p.style.animationDelay = (Math.random()*0.7) + "s";
+    box.appendChild(p);
+  }
+  setTimeout(function(){ box.innerHTML = ""; }, 5200);
+}
+
+function render(){
+  updateTop();
+  window.scrollTo(0,0);
+  if (activity === 0) renderIntro();
+  else if (activity === 1) renderAct1();
+  else if (activity === 2) renderAct2();
+  else if (activity === 3) renderAct3();
+  else if (activity === 4) renderAct4();
+  else renderFinish();
+}
+render();
+</script>
+
+
+</div>
+
+</body></html>

@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head><meta charset="utf-8"></head>
+<body>
+<div id="root" style="display: contents;">
+
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap">
+<title>لعبة التحيات: Guten Morgen</title>
+<style>
+  :root{
+    --bg:#F3F6F8; --bg2:#E7F0EF; --card:#ffffff; --ink:#16263F; --muted:#5B6B82;
+    --blue:linear-gradient(115deg,#008378 0%,#006861 100%); --blue-dark:#004F4D; --yellow:#ffc928; --yellow-soft:#fff0b3;
+    --green:#1d9e57; --green-soft:#dcf7e6; --red:#e04a3a; --red-soft:#ffe3de;
+    --tile:#EAF4F3; --tile-border:#BFE0DC; --shadow:0 10px 28px rgba(0,104,97,.14);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; font-family:"Cairo","IBM Plex Sans Arabic","Segoe UI",Tahoma,"Noto Kufi Arabic","Noto Sans Arabic",Arial,sans-serif; color:var(--ink);
+    background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%);
+    min-height:100vh;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),0px);
+  }
+  button{font-family:inherit; cursor:pointer; min-height:56px; -webkit-tap-highlight-color:transparent}
+  button:focus-visible{outline:3px solid var(--yellow); outline-offset:2px}
+  .topbar{
+    position:sticky; top:0; z-index:20;
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+    padding:10px 14px; padding-top:max(10px,env(safe-area-inset-top,0px)); background:var(--blue); color:#fff;
+    box-shadow:0 3px 12px rgba(0,0,0,.18);
+  }
+  .stars{display:flex; align-items:center; gap:7px; font-size:1.25rem; font-weight:700; white-space:nowrap}
+  .act-label{font-weight:700; font-size:1rem; text-align:center; opacity:.95}
+  .sound-btn{
+    border:2px solid rgba(255,255,255,.75); background:transparent; color:#fff;
+    border-radius:999px; padding:6px 14px; font-size:.95rem; font-weight:700; white-space:nowrap; min-height:44px;
+  }
+  .sound-btn:active{transform:scale(.96)}
+  .wrap{max-width:760px;margin:0 auto;padding:18px 14px 44px}
+  .steps{display:flex;gap:8px;justify-content:center;margin:4px 0 14px}
+  .step{
+    width:38px;height:38px;border-radius:50%;display:grid;place-items:center;
+    background:var(--card);border:2px solid var(--tile-border);font-weight:700;color:var(--muted);
+  }
+  .step.now{background:var(--yellow);border-color:var(--yellow);color:#5a4300}
+  .step.done{background:var(--green);border-color:var(--green);color:#fff}
+  .card{
+    background:var(--card);border-radius:24px;box-shadow:var(--shadow);
+    padding:26px 20px 30px;text-align:center;
+  }
+  h1{font-size:2rem;margin:0 0 6px;color:var(--blue-dark);line-height:1.3}
+  h2{font-size:1.55rem;margin:0 0 8px;color:var(--blue-dark);line-height:1.3}
+  .sub{color:var(--muted);font-size:1.1rem;margin:0 auto 18px;max-width:34rem;line-height:1.6}
+  .qcount{color:var(--muted);font-weight:700;margin:0 0 6px;font-size:.98rem}
+  .hint{color:var(--muted);font-size:1rem;margin:0 auto 14px;max-width:34rem;line-height:1.5}
+  .hint b{color:var(--blue-dark)}
+  .example{
+    display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;
+    margin:10px 0 4px;font-size:1.4rem;font-weight:700;
+  }
+  .example .de{font-size:1.8rem;background:var(--yellow);border-radius:999px;padding:4px 16px;color:#5a4300}
+  .times{display:flex;flex-direction:column;gap:8px;max-width:340px;margin:16px auto 20px;text-align:right}
+  .times div{background:var(--tile);border:2px solid var(--tile-border);border-radius:14px;padding:10px 14px;font-size:1.1rem}
+  .times .de{font-weight:700}
+  .big-btn{
+    border:none;border-radius:999px;background:var(--green);color:#fff;
+    font-size:1.3rem;font-weight:700;padding:14px 42px;min-height:58px;
+    box-shadow:0 5px 0 rgba(0,0,0,.22);
+  }
+  .big-btn:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.22)}
+  .next-row{margin-top:22px;min-height:58px}
+  .scene{font-size:6rem;line-height:1.1;margin:10px 0 6px}
+  .word-big{font-size:2.6rem;font-weight:700;margin:14px 0 20px;line-height:1.2}
+  .greet-big{font-size:2.4rem;font-weight:700;margin:14px 0 20px;line-height:1.2}
+  .de{unicode-bidi:isolate}
+  .choices{display:flex;flex-direction:column;gap:12px;max-width:480px;margin:0 auto}
+  .choice{
+    font-weight:700;color:var(--ink);background:var(--tile);
+    border:3px solid var(--tile-border);border-radius:16px;padding:12px 18px;min-height:64px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  }
+  .choice .de{font-size:1.6rem}
+  .choice .ar{font-size:1.05rem;color:var(--muted);font-weight:700}
+  .choice:active{transform:scale(.97)}
+  .choice.good{background:var(--green-soft);border-color:var(--green);color:var(--green)}
+  .choice.good .ar{color:var(--green)}
+  .choice.bad{background:var(--red-soft);border-color:var(--red);color:var(--red)}
+  .choice.bad .ar{color:var(--red)}
+  .choice:disabled{opacity:.85;cursor:default}
+  .two-choices{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:480px;margin:0 auto}
+  .two-choices .choice .de{font-size:1.9rem}
+  .listen-btn{
+    border:none;border-radius:999px;background:var(--blue);color:#fff;
+    font-size:1.4rem;font-weight:700;padding:14px 28px;min-height:64px;margin:8px 0 16px;
+    box-shadow:0 5px 0 rgba(0,0,0,.22);
+  }
+  .listen-btn:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.22)}
+  .sound-hint{color:var(--red);font-weight:700;font-size:1.05rem;margin:6px 0 0;min-height:1.5rem}
+  .feedback{min-height:2rem;font-size:1.3rem;font-weight:700;margin:18px 0 0;line-height:1.5}
+  .feedback.good{color:var(--green)}
+  .feedback.bad{color:var(--red)}
+  .shake{animation:shake .4s}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+  .pop{animation:pop .35s}
+  @keyframes pop{0%{transform:scale(.85)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
+  .trophy{font-size:6rem;line-height:1;margin:4px 0 8px}
+  .final-score{font-size:2rem;font-weight:700;margin:6px 0 4px}
+  .final-stars{display:flex;justify-content:center;flex-wrap:wrap;gap:3px;max-width:340px;margin:12px auto 20px;font-size:1.6rem;line-height:1.2}
+  #confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:30}
+  .confetti-piece{position:absolute;top:-16px;width:10px;height:16px;border-radius:3px;animation:fall linear forwards}
+  @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+  @media (prefers-reduced-motion: reduce){
+    .shake,.pop,.confetti-piece{animation:none}
+    .confetti-piece{display:none}
+  }
+
+  .home-link{color:#fff;text-decoration:none;font-weight:700;font-size:13.5px;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.18);white-space:nowrap;display:inline-flex;align-items:center;min-height:44px}
+  .home-link:hover{background:rgba(255,255,255,.3)}
+  .site-foot{text-align:center;font-size:12.5px;color:var(--muted);padding:18px 12px 26px;direction:ltr}
+</style>
+
+
+<header class="topbar">
+  <div class="stars" aria-label="النجوم">
+    <span aria-hidden="true">⭐</span>
+    <span id="score">0 / 20</span>
+  </div>
+  <div class="act-label" id="actLabel">لعبة التحيات</div>
+  <button class="sound-btn" id="soundBtn" type="button" aria-pressed="true">🔊 الصوت: يعمل</button>
+  <a class="home-link" href="../">🏠 الرئيسية</a>
+</header>
+<main class="wrap">
+  <div class="steps" id="steps" aria-hidden="true">
+    <div class="step">1</div><div class="step">2</div><div class="step">3</div><div class="step">4</div>
+  </div>
+  <section class="card" id="stage"><h1>لعبة التحيات: <span class="de" dir="ltr" lang="de">Guten Morgen</span></h1><p class="sub">نتعلم كيف نقول أهلاً في أوقات مختلفة من اليوم. بسيطة وممتعة!</p><div class="example"><span aria-hidden="true">🌅</span><span class="de" dir="ltr" lang="de">Guten Morgen</span><span>= صباح الخير</span></div><div class="times"><div>🌅 <span class="de" dir="ltr" lang="de">Morgen</span> = الصبح</div><div>☀️ <span class="de" dir="ltr" lang="de">Tag</span> = النهار</div><div>🌇 <span class="de" dir="ltr" lang="de">Abend</span> = المساء</div><div>🌙 <span class="de" dir="ltr" lang="de">Nacht</span> = الليل</div></div><p class="sub">العب 4 أنشطة واجمع 20 نجمة! ⭐</p><button class="big-btn" id="startBtn" type="button">ابدأ ▶</button></section>
+</main>
+<footer class="site-foot" dir="ltr">Created and developed by Mr/Ahmed Elsaeed ❤️</footer>
+<div id="confetti" aria-hidden="true"></div>
+<script>
+"use strict";
+var soundOn = true;
+var audioCtx = null;
+function ensureAudio(){
+  if (!audioCtx){
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (AC) audioCtx = new AC();
+  }
+  if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+}
+function tone(freq, start, dur, type, vol){
+  if (!soundOn || !audioCtx) return;
+  var t = audioCtx.currentTime + start;
+  var osc = audioCtx.createOscillator();
+  var gain = audioCtx.createGain();
+  osc.type = type || "sine";
+  osc.frequency.setValueAtTime(freq, t);
+  gain.gain.setValueAtTime(0.0001, t);
+  gain.gain.exponentialRampToValueAtTime(vol || 0.22, t + 0.02);
+  gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  osc.connect(gain); gain.connect(audioCtx.destination);
+  osc.start(t); osc.stop(t + dur + 0.05);
+}
+function playCorrect(){ ensureAudio(); tone(659.25,0,0.18,"sine"); tone(987.77,0.13,0.28,"sine"); }
+function playWrong(){ ensureAudio(); tone(196,0,0.28,"triangle",0.18); tone(164.81,0.05,0.3,"triangle",0.16); }
+function playWin(){
+  ensureAudio();
+  var notes=[523.25,659.25,783.99,1046.5,783.99,1046.5,1318.5];
+  for (var i=0;i<notes.length;i++) tone(notes[i], i*0.16, 0.34, "sine", 0.24);
+}
+var deVoice = null;
+function loadVoices(){
+  if (!("speechSynthesis" in window)) return;
+  var vs = window.speechSynthesis.getVoices() || [];
+  deVoice = null;
+  for (var i=0;i<vs.length;i++){
+    if (vs[i].lang && vs[i].lang.toLowerCase().indexOf("de-de") === 0){ deVoice = vs[i]; break; }
+  }
+  if (!deVoice){
+    for (var j=0;j<vs.length;j++){
+      if (vs[j].lang && vs[j].lang.toLowerCase().indexOf("de") === 0){ deVoice = vs[j]; break; }
+    }
+  }
+}
+if ("speechSynthesis" in window){
+  loadVoices();
+  if (typeof window.speechSynthesis.onvoiceschanged !== "undefined"){
+    window.speechSynthesis.onvoiceschanged = loadVoices;
+  }
+  window.speechSynthesis.addEventListener("voiceschanged", loadVoices);
+}
+function speak(text){
+  if (!soundOn) return;
+  if (!("speechSynthesis" in window)) return;
+  try{
+    window.speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = "de-DE";
+    u.rate = 0.85;
+    if (deVoice) u.voice = deVoice;
+    window.speechSynthesis.speak(u);
+  }catch(e){}
+}
+function stopSpeech(){
+  if ("speechSynthesis" in window){
+    try{ window.speechSynthesis.cancel(); }catch(e){}
+  }
+}
+document.getElementById("soundBtn").addEventListener("click", function(){
+  soundOn = !soundOn;
+  this.textContent = soundOn ? "🔊 الصوت: يعمل" : "🔇 الصوت: مغلق";
+  this.setAttribute("aria-pressed", soundOn ? "true" : "false");
+  if (!soundOn){ stopSpeech(); }
+  else { playCorrect(); }
+  updateSoundHint();
+  if (soundOn && activity === 2){
+    var q = ACT2[qIndex];
+    if (q) setTimeout(function(){ speak(q.de); }, 300);
+  }
+});
+document.addEventListener("pointerdown", ensureAudio, { once:false });
+document.addEventListener("pointerdown", function(){
+  if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+});
+function updateSoundHint(){
+  var h = document.getElementById("soundHint");
+  if (h) h.textContent = soundOn ? "" : "الصوت مغلق — شغّله لتسمع";
+}
+var GREET = {
+  "Guten Morgen":"صباح الخير",
+  "Guten Tag":"نهارك سعيد",
+  "Guten Abend":"مساء الخير",
+  "Gute Nacht":"تصبح على خير",
+  "Hallo":"أهلاً",
+  "Tschüss":"باي باي",
+  "Auf Wiedersehen":"مع السلامة"
+};
+var ACT1 = [
+  { emoji:"🌅", correct:"Guten Morgen", options:["Guten Morgen","Guten Tag","Gute Nacht"] },
+  { emoji:"☀️", correct:"Guten Tag", options:["Guten Abend","Guten Tag","Guten Morgen"] },
+  { emoji:"🌇", correct:"Guten Abend", options:["Guten Morgen","Gute Nacht","Guten Abend"] },
+  { emoji:"🌙", correct:"Gute Nacht", options:["Guten Tag","Gute Nacht","Guten Abend"] },
+  { emoji:"🌞", correct:"Guten Tag", options:["Gute Nacht","Guten Morgen","Guten Tag"] }
+];
+var ACT2 = [
+  { de:"Guten Morgen", options:["Guten Morgen","Guten Abend","Gute Nacht"] },
+  { de:"Guten Tag", options:["Guten Tag","Guten Morgen","Hallo"] },
+  { de:"Guten Abend", options:["Guten Abend","Guten Tag","Gute Nacht"] },
+  { de:"Gute Nacht", options:["Gute Nacht","Guten Morgen","Guten Abend"] },
+  { de:"Hallo", options:["Hallo","Tschüss","Guten Tag"] }
+];
+var ACT3 = [
+  { word:"Morgen", correct:"Guten" },
+  { word:"Tag", correct:"Guten" },
+  { word:"Abend", correct:"Guten" },
+  { word:"Nacht", correct:"Gute" },
+  { word:"Nacht", correct:"Gute" }
+];
+var ACT4 = [
+  { de:"Hallo", type:"hello" },
+  { de:"Tschüss", type:"goodbye" },
+  { de:"Auf Wiedersehen", type:"goodbye" },
+  { de:"Guten Tag", type:"hello" },
+  { de:"Guten Abend", type:"hello" }
+];
+var TOTAL = 20;
+var PRAISE = ["أحسنت!","رائع!","ممتاز!","برافو!","صح!"];
+var stage = document.getElementById("stage");
+var scoreEl = document.getElementById("score");
+var actLabel = document.getElementById("actLabel");
+var stepEls = document.querySelectorAll(".step");
+var score = 0, activity = 0, qIndex = 0, missed = false, locked = false;
+function updateTop(){
+  scoreEl.textContent = score + " / " + TOTAL;
+  actLabel.textContent = activity === 0 ? "لعبة التحيات"
+    : activity <= 4 ? "النشاط " + activity + " من 4" : "النهاية";
+  for (var i=0;i<stepEls.length;i++){
+    stepEls[i].className = "step" + (activity === i+1 ? " now" : activity > i+1 ? " done" : "");
+    stepEls[i].textContent = activity > i+1 ? "✓" : String(i+1);
+  }
+}
+function praise(){ return PRAISE[Math.floor(Math.random()*PRAISE.length)]; }
+function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+function shuffle(arr){
+  var a = arr.slice();
+  for (var i=a.length-1;i>0;i--){
+    var j = Math.floor(Math.random()*(i+1));
+    var t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+function feedbackEl(){ return document.getElementById("feedback"); }
+function showGood(extra){
+  var f = feedbackEl();
+  f.className = "feedback good";
+  f.textContent = praise() + (extra ? " " + extra : "") + (missed ? "" : "  ⭐");
+}
+function showBad(msg){
+  var f = feedbackEl();
+  f.className = "feedback bad";
+  f.textContent = msg || "حاول مرة أخرى!";
+}
+function awardStar(){ if (!missed) score++; updateTop(); }
+function nextButton(label){
+  return '<div class="next-row"><button class="big-btn" id="nextBtn" type="button">' + label + '</button></div>';
+}
+function wireNext(fn){
+  var b = document.getElementById("nextBtn");
+  if (b) b.addEventListener("click", fn);
+}
+function advance(totalInActivity){
+  stopSpeech();
+  qIndex++;
+  if (qIndex >= totalInActivity){ activity++; qIndex = 0; }
+  render();
+}
+function optionHtml(de){
+  return '<button class="choice" type="button" data-c="' + esc(de) + '">'
+    + '<span class="de" dir="ltr" lang="de">' + esc(de) + '</span>'
+    + '<span class="ar">' + esc(GREET[de] || "") + '</span></button>';
+}
+function renderIntro(){
+  stage.innerHTML =
+    '<h1>لعبة التحيات: <span class="de" dir="ltr" lang="de">Guten Morgen</span></h1>'
+    + '<p class="sub">نتعلم كيف نقول أهلاً في أوقات مختلفة من اليوم. بسيطة وممتعة!</p>'
+    + '<div class="example"><span aria-hidden="true">🌅</span><span class="de" dir="ltr" lang="de">Guten Morgen</span><span>= صباح الخير</span></div>'
+    + '<div class="times">'
+    + '<div>🌅 <span class="de" dir="ltr" lang="de">Morgen</span> = الصبح</div>'
+    + '<div>☀️ <span class="de" dir="ltr" lang="de">Tag</span> = النهار</div>'
+    + '<div>🌇 <span class="de" dir="ltr" lang="de">Abend</span> = المساء</div>'
+    + '<div>🌙 <span class="de" dir="ltr" lang="de">Nacht</span> = الليل</div>'
+    + '</div>'
+    + '<p class="sub">العب 4 أنشطة واجمع 20 نجمة! ⭐</p>'
+    + '<button class="big-btn" id="startBtn" type="button">ابدأ ▶</button>';
+  document.getElementById("startBtn").addEventListener("click", function(){
+    ensureAudio();
+    if ("speechSynthesis" in window){ try{ window.speechSynthesis.cancel(); }catch(e){} }
+    activity = 1; qIndex = 0; render();
+  });
+}
+function renderAct1(){
+  var q = ACT1[qIndex];
+  missed = false; locked = false;
+  var opts = shuffle(q.options).map(optionHtml).join("");
+  stage.innerHTML =
+    '<h2>طابق المشهد مع التحية</h2>'
+    + '<p class="qcount">السؤال ' + (qIndex+1) + ' من ' + ACT1.length + '</p>'
+    + '<p class="sub">انظر إلى المشهد. ما التحية المناسبة لهذا الوقت؟</p>'
+    + '<div class="scene" aria-hidden="true">' + q.emoji + '</div>'
+    + '<div class="choices">' + opts + '</div>'
+    + '<p class="feedback" id="feedback" aria-live="polite"></p>'
+    + '<div id="nextSlot"></div>';
+  stage.querySelectorAll(".choice").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      if (locked) return;
+      ensureAudio();
+      var c = btn.getAttribute("data-c");
+      if (c === q.correct){
+        locked = true;
+        btn.classList.add("good","pop");
+        stage.querySelectorAll(".choice").forEach(function(b){ b.disabled = true; });
+        awardStar(); playCorrect(); speak(c);
+        showGood(c + " = " + GREET[c]);
+        document.getElementById("nextSlot").innerHTML =
+          nextButton(qIndex === ACT1.length-1 ? "النشاط التالي" : "التالي");
+        wireNext(function(){ advance(ACT1.length); });
+      } else {
+        missed = true; playWrong(); showBad();
+        btn.classList.add("bad","shake");
+        setTimeout(function(){ btn.classList.remove("shake"); }, 450);
+      }
+    });
+  });
+}
+function renderAct2(){
+  var q = ACT2[qIndex];
+  missed = false; locked = false;
+  var opts = shuffle(q.options).map(optionHtml).join("");
+  stage.innerHTML =
+    '<h2>اسمع واختر التحية</h2>'
+    + '<p class="qcount">السؤال ' + (qIndex+1) + ' من ' + ACT2.length + '</p>'
+    + '<p class="sub">اضغط على السماعة واسمع التحية بالألمانية، ثم اخترها.</p>'
+    + '<button class="listen-btn" id="listenBtn" type="button" aria-label="اسمع التحية">🔊 اسمع</button>'
+    + '<p class="sound-hint" id="soundHint"></p>'
+    + '<div class="choices">' + opts + '</div>'
+    + '<p class="feedback" id="feedback" aria-live="polite"></p>'
+    + '<div id="nextSlot"></div>';
+  updateSoundHint();
+  document.getElementById("listenBtn").addEventListener("click", function(){
+    ensureAudio();
+    if (!soundOn){ showBad("الصوت مغلق — شغّله لتسمع"); return; }
+    speak(q.de);
+  });
+  setTimeout(function(){ if (activity === 2) speak(q.de); }, 500);
+  stage.querySelectorAll(".choice").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      if (locked) return;
+      ensureAudio();
+      var c = btn.getAttribute("data-c");
+      if (c === q.de){
+        locked = true;
+        btn.classList.add("good","pop");
+        stage.querySelectorAll(".choice").forEach(function(b){ b.disabled = true; });
+        awardStar(); playCorrect();
+        showGood(c + " = " + GREET[c]);
+        document.getElementById("nextSlot").innerHTML =
+          nextButton(qIndex === ACT2.length-1 ? "النشاط التالي" : "التالي");
+        wireNext(function(){ advance(ACT2.length); });
+      } else {
+        missed = true; playWrong(); showBad();
+        btn.classList.add("bad","shake");
+        setTimeout(function(){ btn.classList.remove("shake"); }, 450);
+      }
+    });
+  });
+}
+function renderAct3(){
+  var q = ACT3[qIndex];
+  missed = false; locked = false;
+  stage.innerHTML =
+    '<h2><span dir="ltr" lang="de">Guten أو Gute؟</span></h2>'
+    + '<p class="qcount">السؤال ' + (qIndex+1) + ' من ' + ACT3.length + '</p>'
+    + '<p class="sub">أكمل التحية. اختر الكلمة الصحيحة.</p>'
+    + '<p class="hint">تلميح: <span dir="ltr" lang="de">Nacht</span> مؤنثة، فنقول <span dir="ltr" lang="de">Gute Nacht</span>.</p>'
+    + '<div class="word-big"><span id="wordBig">_____ <span class="de" dir="ltr" lang="de">' + esc(q.word) + '</span></span></div>'
+    + '<div class="two-choices">'
+    + '<button class="choice" type="button" data-c="Guten"><span class="de" dir="ltr" lang="de">Guten</span></button>'
+    + '<button class="choice" type="button" data-c="Gute"><span class="de" dir="ltr" lang="de">Gute</span></button>'
+    + '</div>'
+    + '<p class="feedback" id="feedback" aria-live="polite"></p>'
+    + '<div id="nextSlot"></div>';
+  stage.querySelectorAll(".choice").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      if (locked) return;
+      ensureAudio();
+      var c = btn.getAttribute("data-c");
+      var full = c + " " + q.word;
+      if (c === q.correct){
+        locked = true;
+        btn.classList.add("good","pop");
+        stage.querySelectorAll(".choice").forEach(function(b){ b.disabled = true; });
+        document.getElementById("wordBig").innerHTML = '<span class="de" dir="ltr" lang="de">' + esc(full) + '</span>';
+        awardStar(); playCorrect(); speak(full);
+        showGood(full + " = " + GREET[full]);
+        document.getElementById("nextSlot").innerHTML =
+          nextButton(qIndex === ACT3.length-1 ? "النشاط التالي" : "التالي");
+        wireNext(function(){ advance(ACT3.length); });
+      } else {
+        missed = true; playWrong(); showBad();
+        btn.classList.add("bad","shake");
+        setTimeout(function(){ btn.classList.remove("shake"); }, 450);
+      }
+    });
+  });
+}
+function renderAct4(){
+  var q = ACT4[qIndex];
+  missed = false; locked = false;
+  stage.innerHTML =
+    '<h2>أهلاً أو وداعاً؟</h2>'
+    + '<p class="qcount">السؤال ' + (qIndex+1) + ' من ' + ACT4.length + '</p>'
+    + '<p class="sub">اقرأ التحية. هل نقولها عند اللقاء أم عند الوداع؟</p>'
+    + '<div class="greet-big"><span class="de" dir="ltr" lang="de">' + esc(q.de) + '</span></div>'
+    + '<button class="listen-btn" id="listenBtn" type="button" aria-label="اسمع التحية">🔊 اسمع</button>'
+    + '<p class="sound-hint" id="soundHint"></p>'
+    + '<div class="two-choices">'
+    + '<button class="choice" type="button" data-c="hello"><span style="font-size:1.4rem">أهلاً 👋</span></button>'
+    + '<button class="choice" type="button" data-c="goodbye"><span style="font-size:1.4rem">وداعاً 👋</span></button>'
+    + '</div>'
+    + '<p class="feedback" id="feedback" aria-live="polite"></p>'
+    + '<div id="nextSlot"></div>';
+  updateSoundHint();
+  document.getElementById("listenBtn").addEventListener("click", function(){
+    ensureAudio();
+    if (!soundOn){ showBad("الصوت مغلق — شغّله لتسمع"); return; }
+    speak(q.de);
+  });
+  stage.querySelectorAll(".choice").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      if (locked) return;
+      ensureAudio();
+      var c = btn.getAttribute("data-c");
+      if (c === q.type){
+        locked = true;
+        btn.classList.add("good","pop");
+        stage.querySelectorAll(".choice").forEach(function(b){ b.disabled = true; });
+        awardStar(); playCorrect(); speak(q.de);
+        showGood(q.de + " = " + GREET[q.de] + (q.type === "hello" ? " — نقولها عند اللقاء!" : " — نقولها عند الوداع!"));
+        document.getElementById("nextSlot").innerHTML =
+          nextButton(qIndex === ACT4.length-1 ? "النهاية" : "التالي");
+        wireNext(function(){ advance(ACT4.length); });
+      } else {
+        missed = true; playWrong(); showBad();
+        btn.classList.add("bad","shake");
+        setTimeout(function(){ btn.classList.remove("shake"); }, 450);
+      }
+    });
+  });
+}
+function renderFinish(){
+  var perfect = score === TOTAL;
+  var stars = "";
+  for (var i=0;i<TOTAL;i++) stars += (i < score ? "⭐" : "☆");
+  stage.innerHTML =
+    '<div class="trophy" aria-hidden="true">🏆</div>'
+    + '<h2>' + (perfect ? "ممتاز! جمعت كل النجوم الـ 20!" : "أحسنت!") + '</h2>'
+    + '<p class="final-score">' + score + ' / ' + TOTAL + ' نجمة</p>'
+    + '<div class="final-stars">' + stars + '</div>'
+    + '<p class="sub">تعلمت التحيات الألمانية! 🎉</p>'
+    + '<button class="big-btn" id="againBtn" type="button">العب مرة أخرى</button>';
+  document.getElementById("againBtn").addEventListener("click", function(){
+    score = 0; activity = 0; qIndex = 0;
+    render();
+  });
+  playWin();
+  confetti();
+}
+function confetti(){
+  var box = document.getElementById("confetti");
+  box.innerHTML = "";
+  var colors = ["#ffc928","#1d9e57","#0b6fa4","#e04a3a","#9775fa","#ff922b"];
+  for (var i=0;i<90;i++){
+    var p = document.createElement("div");
+    p.className = "confetti-piece";
+    p.style.left = Math.random()*100 + "%";
+    p.style.background = colors[i % colors.length];
+    p.style.animationDuration = (2.2 + Math.random()*1.8) + "s";
+    p.style.animationDelay = (Math.random()*0.7) + "s";
+    box.appendChild(p);
+  }
+  setTimeout(function(){ box.innerHTML = ""; }, 5200);
+}
+function render(){
+  updateTop();
+  window.scrollTo(0,0);
+  if (activity === 0) renderIntro();
+  else if (activity === 1) renderAct1();
+  else if (activity === 2) renderAct2();
+  else if (activity === 3) renderAct3();
+  else if (activity === 4) renderAct4();
+  else renderFinish();
+}
+render();
+</script>
+
+
+</div>
+
+</body></html>
