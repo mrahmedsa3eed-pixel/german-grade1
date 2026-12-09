@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ألماني الصف الأول</title>
+<meta name="description" content="تطبيق بسيط لولي الأمر والطفل يذاكروا الألماني مع بعض: دوس على أي كلمة أو جملة تسمعها متنطقة بالألماني.">
+<meta name="theme-color" content="#251f21">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="ألماني أول">
+<style>
+  :root {
+    --ink: #251f21; --ink2: #585254; --hairline: #eae9ea;
+    --page: #ffffff; --raised: #f4efec; --teal: #2f7a6a; --red: #d5202e;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--raised); }
+  body {
+    font-family: "Segoe UI", Tahoma, "Noto Kufi Arabic", "Noto Sans Arabic", Arial, sans-serif;
+    color: var(--ink); -webkit-text-size-adjust: 100%;
+  }
+  .card {
+    max-width: 720px; margin: 0 auto; background: var(--page); min-height: 100vh;
+    padding: 28px 20px 40px;
+  }
+  @media (min-width: 768px) { .card { padding: 40px 36px 56px; margin: 24px auto; border-radius: 24px; box-shadow: 0 8px 30px rgba(37,31,33,.08); min-height: auto; } }
+
+  header h1 { font-size: 28px; margin: 0 0 6px; letter-spacing: -.02em; }
+  @media (min-width: 768px) { header h1 { font-size: 34px; } }
+  .fact { color: var(--ink2); font-size: 13px; margin: 0 0 14px; }
+  .intro { font-size: 15px; line-height: 1.8; margin: 0 0 18px; }
+
+  .hero { width: 100%; border-radius: 16px; display: block; }
+  .caption { color: var(--ink2); font-size: 12px; margin: 6px 0 16px; }
+
+  .callout { background: var(--raised); border-radius: 14px; padding: 14px 16px; margin: 0 0 18px; }
+  .callout b { display: block; margin-bottom: 4px; font-size: 14px; }
+  .callout p { margin: 0; font-size: 13.5px; line-height: 1.7; color: var(--ink); }
+  .callout.danger { background: #fdeef0; border-inline-start: 3px solid var(--red); }
+  .callout.danger b, .callout.danger p { color: var(--red); }
+  .callout[hidden] { display: none; }
+
+  nav { display: flex; flex-wrap: wrap; gap: 18px; border-bottom: 1px solid var(--hairline); margin-bottom: 20px; }
+  nav a {
+    padding: 12px 0; color: var(--ink2); text-decoration: none; font-size: 14.5px; white-space: nowrap;
+    min-height: 44px; display: inline-flex; align-items: center;
+  }
+  nav a.active { color: var(--ink); font-weight: 600; box-shadow: inset 0 -2px 0 var(--ink); }
+
+  .group-label { color: var(--ink2); font-size: 12.5px; margin: 18px 0 4px; }
+  h2 { font-size: 21px; margin: 0 0 10px; letter-spacing: -.02em; }
+  .note { font-size: 14px; line-height: 1.8; color: var(--ink); margin: 0 0 14px; }
+
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  @media (min-width: 768px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+  .word {
+    position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px;
+    padding: 18px 12px 16px; border: 1px solid var(--hairline); border-radius: 16px;
+    background: var(--page); cursor: pointer; font: inherit; color: var(--ink); text-align: center;
+    min-height: 44px; -webkit-tap-highlight-color: transparent;
+  }
+  .word:active { background: var(--raised); }
+  .word .emoji { font-size: 40px; line-height: 1.25; }
+  .word .de { font-weight: 700; font-size: 17px; }
+  .word .ar { color: var(--ink2); font-size: 14px; }
+  .word .hint { position: absolute; top: 8px; inset-inline-start: 10px; font-size: 13px; opacity: .55; }
+
+  .sentence {
+    display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+    border: 1px solid var(--hairline); border-radius: 16px; padding: 16px;
+  }
+  .sentence .emoji { font-size: 32px; }
+  .sentence .text { display: flex; flex-direction: column; gap: 2px; flex: 1 1 150px; }
+  .sentence .de { font-weight: 700; font-size: 17px; }
+  .sentence .ar { color: var(--ink2); font-size: 14px; }
+  .hear {
+    border: 1px solid var(--hairline); background: var(--page); border-radius: 999px;
+    padding: 0 16px; min-height: 44px; font: inherit; font-size: 14px; color: var(--ink); cursor: pointer;
+  }
+  .hear.played { border-color: var(--teal); color: var(--teal); }
+
+  .quiz-prompt { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; padding: 8px 0 4px; }
+  .quiz-prompt .emoji { font-size: 34px; }
+  .quiz-prompt .ar { font-weight: 700; font-size: 20px; }
+  .quiz-prompt .ask { color: var(--ink2); font-size: 14px; }
+  .options { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+  .option {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    border: 1px solid var(--hairline); border-radius: 12px; background: var(--page);
+    padding: 0 16px; min-height: 52px; font: inherit; font-size: 16px; font-weight: 700;
+    color: var(--ink); cursor: pointer; text-align: start; -webkit-tap-highlight-color: transparent;
+  }
+  .option.right { border-color: var(--teal); color: var(--teal); }
+  .option.wrong { border-color: var(--red); color: var(--red); }
+  .option.muted { opacity: .5; }
+  .quiz-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 14px; }
+  .quiz-foot[hidden] { display: none; }
+  .feedback { font-weight: 700; font-size: 15px; }
+  .feedback.right { color: var(--teal); }
+  .feedback.wrong { color: var(--red); }
+  .next {
+    border: 1px solid var(--ink); background: var(--ink); color: var(--page);
+    border-radius: 999px; padding: 0 18px; min-height: 44px; font: inherit; font-size: 14px; cursor: pointer;
+  }
+  .result { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+  .result .emoji { font-size: 44px; }
+  .result p { font-size: 14.5px; line-height: 1.8; margin: 0; }
+
+  footer { margin-top: 28px; color: var(--ink2); font-size: 12.5px; line-height: 1.8; border-top: 1px solid var(--hairline); padding-top: 14px; }
+</style>
+</head>
+<body>
+<div class="card">
+  <header>
+    <h1>ألماني الصف الأول</h1>
+    <p class="fact">نسخة تجربة: المحتوى مؤقت</p>
+    <p class="intro">تطبيق بسيط لولي الأمر والطفل يذاكروا الألماني مع بعض: دوس على أي كلمة أو جملة تسمعها متنطقة بالألماني، وتحتها معناها بالعربي.</p>
+  </header>
+
+  <img class="hero" src="hero.png" alt="رسم توضيحي لولي أمر وطفل بيقروا كتاب صور وبيظهر حواليهم كلمات ألماني وحيوانات">
+  <p class="caption">رسم توضيحي للتطبيق.</p>
+
+  <div class="callout">
+    <b>المحتوى ده مثال مؤقت</b>
+    <p>الدروس دي عينة بس تشوف بيها شكل التطبيق وطريقة التفاعل. أول ما منهج المدرسة يوصل، هنحط الدروس والكلمات الحقيقية مكانها بنفس الطريقة.</p>
+  </div>
+
+  <div class="callout danger" id="noSpeech" hidden>
+    <b>الصوت مش متاح هنا</b>
+    <p>المتصفح ده مش بيدعم النطق. جرب تفتح الصفحة من متصفح تاني على الموبايل.</p>
+  </div>
+
+  <nav id="nav" aria-label="الدروس"></nav>
+  <main id="main"></main>
+
+  <footer>النطق بيشتغل من المتصفح نفسه، ومفيش حاجة بتتبعت أو بتتسجل. المحتوى هيتبدل بمنهج المدرسة أول ما يوصل.</footer>
+</div>
+
+<script>
+const LESSONS = [
+  { id: 'greetings', icon: '👋', title: 'التحيات', note: 'أول ما بيتعلمه الطفل في الألماني: يسلم ويشكر ويودع.',
+    words: [
+      { de: 'Hallo', ar: 'أهلاً', emoji: '👋' },
+      { de: 'Guten Morgen', ar: 'صباح الخير', emoji: '🌅' },
+      { de: 'Guten Tag', ar: 'نهارك سعيد', emoji: '☀️' },
+      { de: 'Danke', ar: 'شكراً', emoji: '🙏' },
+      { de: 'Bitte', ar: 'من فضلك', emoji: '🌷' },
+      { de: 'Auf Wiedersehen', ar: 'مع السلامة', emoji: '🚶' },
+    ],
+    sentence: { de: "Hallo! Wie geht's?", ar: 'أهلاً! كيف حالك؟', emoji: '😊' } },
+  { id: 'colors', icon: '🎨', title: 'الألوان', note: 'أسماء الألوان في الألماني بتتكتب بحرف صغير.',
+    words: [
+      { de: 'rot', ar: 'أحمر', emoji: '🔴' },
+      { de: 'blau', ar: 'أزرق', emoji: '🔵' },
+      { de: 'gelb', ar: 'أصفر', emoji: '🟡' },
+      { de: 'grün', ar: 'أخضر', emoji: '🟢' },
+      { de: 'schwarz', ar: 'أسود', emoji: '⚫' },
+      { de: 'weiß', ar: 'أبيض', emoji: '⚪' },
+    ],
+    sentence: { de: 'Der Apfel ist rot.', ar: 'التفاحة حمراء.', emoji: '🍎' } },
+  { id: 'numbers', icon: '🔢', title: 'الأرقام', note: 'العد من واحد لعشرة، ودوس على أي رقم تسمعه.',
+    words: [
+      { de: 'eins', ar: 'واحد', emoji: '1️⃣' }, { de: 'zwei', ar: 'اتنين', emoji: '2️⃣' },
+      { de: 'drei', ar: 'تلاتة', emoji: '3️⃣' }, { de: 'vier', ar: 'أربعة', emoji: '4️⃣' },
+      { de: 'fünf', ar: 'خمسة', emoji: '5️⃣' }, { de: 'sechs', ar: 'ستة', emoji: '6️⃣' },
+      { de: 'sieben', ar: 'سبعة', emoji: '7️⃣' }, { de: 'acht', ar: 'تمانية', emoji: '8️⃣' },
+      { de: 'neun', ar: 'تسعة', emoji: '9️⃣' }, { de: 'zehn', ar: 'عشرة', emoji: '🔟' },
+    ],
+    sentence: { de: 'Ich bin sechs Jahre alt.', ar: 'عمري ست سنين.', emoji: '🎂' } },
+  { id: 'animals', icon: '🐾', title: 'الحيوانات', note: 'في الألماني كل اسم ليه أداة: der و die و das. هنحفظها مع الاسم من الأول.',
+    words: [
+      { de: 'der Hund', ar: 'الكلب', emoji: '🐶' },
+      { de: 'die Katze', ar: 'القطة', emoji: '🐱' },
+      { de: 'der Vogel', ar: 'العصفور', emoji: '🐦' },
+      { de: 'der Fisch', ar: 'السمكة', emoji: '🐟' },
+      { de: 'das Pferd', ar: 'الحصان', emoji: '🐴' },
+      { de: 'der Hase', ar: 'الأرنب', emoji: '🐰' },
+    ],
+    sentence: { de: 'Die Katze ist klein.', ar: 'القطة صغيرة.', emoji: '🐈' } },
+];
+const ALL_WORDS = LESSONS.flatMap(l => l.words);
+
+function speak(text) {
+  if (!('speechSynthesis' in window)) return false;
+  const synth = window.speechSynthesis;
+  synth.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'de-DE';
+  u.rate = 0.85;
+  const v = synth.getVoices().find(v => v.lang.toLowerCase().startsWith('de'));
+  if (v) u.voice = v;
+  synth.speak(u);
+  return true;
+}
+if (!('speechSynthesis' in window)) document.getElementById('noSpeech').hidden = false;
+
+const main = document.getElementById('main');
+const nav = document.getElementById('nav');
+const routes = [...LESSONS.map(l => ({ path: '#/' + l.id, label: l.icon + ' ' + l.title })), { path: '#/quiz', label: '⭐ اختبر نفسك' }];
+nav.innerHTML = routes.map(r => `<a href="${r.path}" data-path="${r.path}">${r.label}</a>`).join('');
+
+function esc(s) { return s.replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+
+function renderLesson(lesson) {
+  main.innerHTML = `
+    <p class="group-label">الكلمات</p>
+    <h2>${lesson.title}</h2>
+    <p class="note">${lesson.note}</p>
+    <div class="grid">${lesson.words.map(w => `
+      <button type="button" class="word" data-say="${esc(w.de)}" aria-label="${esc(w.de)} يعني ${esc(w.ar)}. اضغط للسماع">
+        <span class="emoji" aria-hidden="true">${w.emoji}</span>
+        <span class="de" dir="ltr" lang="de">${esc(w.de)}</span>
+        <span class="ar">${esc(w.ar)}</span>
+        <span class="hint" aria-hidden="true">🔊</span>
+      </button>`).join('')}
+    </div>
+    <p class="group-label">جملة الدرس</p>
+    <div class="sentence">
+      <span class="emoji" aria-hidden="true">${lesson.sentence.emoji}</span>
+      <span class="text">
+        <span class="de" dir="ltr" lang="de">${esc(lesson.sentence.de)}</span>
+        <span class="ar">${esc(lesson.sentence.ar)}</span>
+      </span>
+      <button type="button" class="hear" data-say="${esc(lesson.sentence.de)}">🔊 اسمع</button>
+    </div>`;
+  main.querySelectorAll('[data-say]').forEach(el => el.addEventListener('click', () => {
+    if (el.classList.contains('hear') && speak(el.dataset.say)) el.classList.add('played');
+    else speak(el.dataset.say);
+  }));
+}
+
+let quiz = null;
+function newQuiz() {
+  const shuffled = [...ALL_WORDS].sort(() => Math.random() - .5);
+  return { qs: shuffled.slice(0, 6).map(p => ({
+      prompt: p,
+      options: [p, ...ALL_WORDS.filter(w => w.de !== p.de).sort(() => Math.random() - .5).slice(0, 2)].sort(() => Math.random() - .5),
+    })), i: 0, score: 0, picked: null };
+}
+
+function renderQuiz() {
+  if (!quiz) quiz = newQuiz();
+  if (quiz.i >= quiz.qs.length) {
+    const total = quiz.qs.length, s = quiz.score;
+    main.innerHTML = `
+      <p class="group-label">النتيجة</p>
+      <h2>خلصنا الاختبار</h2>
+      <div class="result">
+        <span class="emoji" aria-hidden="true">${s === total ? '🏆' : s >= total / 2 ? '💪' : '🌱'}</span>
+        <p>${s === total ? `ممتاز! ${s} من ${total}. جاهزين للدرس الجاي.` : `جبت ${s} من ${total}. ارجع للدروس واسمع الكلمات تاني وبعدين جرب من الأول.`}</p>
+        <button type="button" class="next" id="restart">اختبر نفسك من الأول 🔁</button>
+      </div>`;
+    document.getElementById('restart').addEventListener('click', () => { quiz = newQuiz(); renderQuiz(); });
+    return;
+  }
+  const q = quiz.qs[quiz.i];
+  main.innerHTML = `
+    <p class="group-label">سؤال ${quiz.i + 1} من ${quiz.qs.length}</p>
+    <h2>اختبر نفسك</h2>
+    <div class="quiz-prompt">
+      <span class="emoji" aria-hidden="true">${q.prompt.emoji}</span>
+      <span class="ar">${esc(q.prompt.ar)}</span>
+      <span class="ask">يعني إيه بالألماني؟</span>
+    </div>
+    <div class="options">${q.options.map(o => `
+      <button type="button" class="option" data-de="${esc(o.de)}"><span dir="ltr" lang="de">${esc(o.de)}</span><span class="mark" aria-hidden="true"></span></button>`).join('')}
+    </div>
+    <div class="quiz-foot" id="foot" hidden>
+      <span class="feedback" id="feedback"></span>
+      <button type="button" class="next" id="nextBtn">${quiz.i + 1 === quiz.qs.length ? 'شوف النتيجة' : 'السؤال اللي بعده'} ⬅</button>
+    </div>`;
+  main.querySelectorAll('.option').forEach(btn => btn.addEventListener('click', () => {
+    if (quiz.picked) return;
+    quiz.picked = btn.dataset.de;
+    speak(q.prompt.de);
+    const right = btn.dataset.de === q.prompt.de;
+    if (right) quiz.score++;
+    main.querySelectorAll('.option').forEach(b => {
+      if (b.dataset.de === q.prompt.de) { b.classList.add('right'); b.querySelector('.mark').textContent = ' ✅'; }
+      else if (b.dataset.de === quiz.picked) { b.classList.add('wrong'); b.querySelector('.mark').textContent = ' ❌'; }
+      else b.classList.add('muted');
+    });
+    const fb = document.getElementById('feedback');
+    fb.textContent = right ? 'صح! برافو 👏' : `لأ، الصح: ${q.prompt.de}`;
+    fb.className = 'feedback ' + (right ? 'right' : 'wrong');
+    document.getElementById('foot').hidden = false;
+    document.getElementById('nextBtn').addEventListener('click', () => { quiz.i++; quiz.picked = null; renderQuiz(); });
+  }));
+}
+
+function route() {
+  const hash = location.hash || '#/greetings';
+  nav.querySelectorAll('a').forEach(a => a.classList.toggle('active', a.dataset.path === hash));
+  const lesson = LESSONS.find(l => '#/' + l.id === hash);
+  if (lesson) renderLesson(lesson);
+  else if (hash === '#/quiz') renderQuiz();
+  else { location.hash = '#/greetings'; }
+  window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', route);
+route();
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
+</script>
+</body>
+</html>

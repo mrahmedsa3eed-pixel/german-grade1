@@ -505,7 +505,8 @@ var D = {
 "قدم": "foot",
 "تفاح": "apples",
 "الصورة دي بتوضح الفكرة: ⁦Apfel → Äpfel⁩ (A ← Ä)، ⁦Öl⁩ (O ← Ö)، ⁦Mütze⁩ (U ← Ü)، ⁦Fuß⁩ (حرف ß بيتقال زي ss). دوس على أي كلمة تسمعها.": "This picture shows the idea: ⁦Apfel → Äpfel⁩ (A → Ä), ⁦Öl⁩ (O → Ö), ⁦Mütze⁩ (U → Ü), ⁦Fuß⁩ (the letter ß is said like ss). Tap any word to hear it.",
-"إيه الحرف الخاص في الكلمة دي؟": "Which special letter is in this word?"
+"إيه الحرف الخاص في الكلمة دي؟": "Which special letter is in this word?",
+"الفكرة: ⁦Apfel → Äpfel⁩ (A ← Ä)، ⁦Öl⁩ (O ← Ö)، ⁦Mütze⁩ (U ← Ü)، ⁦Fuß⁩ (حرف ß بيتقال زي ss). دوس على أي كلمة تسمعها.": "The idea: ⁦Apfel → Äpfel⁩ (A → Ä), ⁦Öl⁩ (O → Ö), ⁦Mütze⁩ (U → Ü), ⁦Fuß⁩ (the letter ß is said like ss). Tap any word to hear it."
 };
 var LETTER = {A:'ah',B:'bay',C:'tseh',D:'deh',E:'eh',F:'eff',G:'geh',H:'hah',I:'ee',J:'yot',K:'kah',L:'ell',M:'em',N:'en',O:'oh',P:'pay',Q:'koo',R:'err',S:'ess',T:'teh',U:'oo',V:'fow',W:'veh',X:'iks',Y:'ypsilon',Z:'tset','ä':'ah (umlaut)','ö':'rounded "o" (umlaut)','ü':'"ee" with rounded lips (umlaut)','ß':'ess-tset'};
 var AR = /[\u0600-\u06FF]/;
