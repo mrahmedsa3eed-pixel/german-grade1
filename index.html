@@ -193,6 +193,17 @@
   .tile .t-ar { font-weight: 700; font-size: 15.5px; color: var(--teal-dark); }
   .tile .t-de { color: var(--ink2); font-size: 12.5px; }
 
+  .term-tile { padding: 22px 12px 20px; gap: 6px; position: relative; }
+  .term-badge { width: 84px; height: 84px; border-radius: 24px; background: linear-gradient(115deg, #008378, #006861); color: #fff; font-size: 46px; font-weight: 800; display: flex; align-items: center; justify-content: center; margin-bottom: 4px; }
+  .term-tile .t-ar { font-size: 18px; }
+  .term-tile.locked { opacity: .62; background: var(--raised); cursor: default; }
+  .term-tile.locked .term-badge { background: #9AA8B5; }
+  .soon { margin-top: 4px; background: #fff; border: 1px solid var(--hairline); color: var(--ink2); font-weight: 700; font-size: 13px; border-radius: 999px; padding: 4px 12px; }
+  .tiles.terms { grid-template-columns: repeat(2, 1fr); }
+  main > .group-label:first-child { margin-top: 34px; }
+  a.back { color: var(--teal-dark); text-decoration: none; font-weight: 700; }
+  .drawer .d-locked { display: flex; align-items: center; gap: 10px; padding: 12px 18px; min-height: 48px; color: var(--ink2); font-size: 15px; opacity: .8; }
+  .drawer .d-locked em { margin-inline-start: auto; font-style: normal; font-size: 12px; background: var(--raised); border-radius: 999px; padding: 2px 10px; }
   .site-foot { text-align: center; font-size: 12.5px; color: #7A8A99; margin-top: 26px; padding-top: 14px; border-top: 1px solid #E3EAEF; direction: ltr; }
   .game-cta { display: flex; align-items: center; gap: 12px; background: linear-gradient(115deg, #008378, #006861); color: #fff; border-radius: 14px; padding: 14px 16px; text-decoration: none; margin-top: 22px; box-shadow: 0 6px 18px rgba(0,104,97,.22); }
   .game-cta .gc-emoji { font-size: 30px; }
@@ -201,6 +212,7 @@
   .game-cta .gc-text span { font-size: 12.5px; opacity: .92; }
   .game-cta .gc-go { font-size: 22px; }
 </style>
+<script src="config.js"></script>
 <script src="i18n.js"></script>
 </head>
 <body>
@@ -212,7 +224,7 @@
   <div class="d-head"><b>📚 القايمة</b><button type="button" class="d-close" id="drawerClose" aria-label="اقفل القايمة">✕</button></div>
   <div class="d-group">الوحدة الأولى — Mini Deutsch 1</div>
   <div id="drawerLinks"></div>
-  <div class="d-foot">الكتاب كامل: خمس دروس بصور وصوت وتمارين.</div>
+  <div class="d-foot">دروس بصور وصوت وتمارين.</div>
 </aside>
 <div class="card">
   <div class="callout danger" id="noSpeech" hidden>
@@ -227,7 +239,7 @@
 
 <script>
 const LESSONS = [
-  { id: 'das-bin-ich', icon: '🧒', title: 'الدرس 1: Das bin ich — أنا',
+  { id: 'das-bin-ich', term: 1, icon: '🧒', title: 'الدرس 1: Das bin ich — أنا',
     note: 'أول درس في الكتاب: الطفل يعرف يقول اسمه ويسأل عن اسم اللي قدامه.',
     sections: [
       { label: 'كلمات الدرس', note: 'الكلمات الأساسية اللي بيبني بيها الطفل جمل التعارف. دوس على أي كلمة تسمعها.',
@@ -263,7 +275,7 @@ const LESSONS = [
       { play: 'Ich heiße Sebastian.', q: 'Ich ___ Sebastian.', ar: 'إيه الكلمة الناقصة؟', options: ['heiße', 'bin', 'heißt'], answer: 'heiße' },
       { play: 'Ich heiße Lukas. Wie heißt du?', q: 'Ich heiße Lukas. Und ___?', ar: 'كمّل السؤال: عايز يسأل عن اسم اللي قدامه', options: ['wer bist', 'wie heißt du', 'ich bin'], answer: 'wie heißt du' },
     ] },
-  { id: 'das-abc', icon: '🔤', title: 'الدرس 2: Das Abc — الحروف',
+  { id: 'das-abc', term: 1, icon: '🔤', title: 'الدرس 2: Das Abc — الحروف',
     note: 'تاني درس: الحروف الألمانية ونطقها، وبعدين كلمة على كل حرف.',
     sections: [
       { label: 'الحروف', note: 'دوس على أي حرف تسمع اسمه بالألماني، وجنبه نطقه مقرب بالعربي. الألماني فيه 3 حروف زيادة: ä و ö و ü، وحرف ß (بيتقال Eszett).',
@@ -360,7 +372,7 @@ const LESSONS = [
       { play: 'Äpfel', q: 'Äpfel', ar: 'إيه معنى الكلمة دي؟', options: ['تفاحة', 'تفاح', 'زيت', 'قدم'], answer: 'تفاح' },
       { play: 'Fuß', q: 'Fuß', ar: 'إيه معنى الكلمة دي؟', options: ['قبعة', 'زيت', 'تفاح', 'قدم'], answer: 'قدم' },
     ] },
-  { id: 'guten-morgen', icon: '🌅', title: 'الدرس 3: Guten Morgen — التحيات',
+  { id: 'guten-morgen', term: 1, icon: '🌅', title: 'الدرس 3: Guten Morgen — التحيات',
     note: 'في الدرس ده بنتعلم نحيي الناس حسب وقت اليوم: الصبح غير النهار غير المساء غير قبل النوم. دوس على أي كلمة أو جملة تسمعها بالألماني.',
     hero: 'img/l3-hero.png',
     sections: [
@@ -402,7 +414,7 @@ const LESSONS = [
       { play: 'Guten Tag', q: 'اسمع التحية واختارها', ar: 'أي تحية سمعتها؟', options: ['Guten Morgen', 'Guten Tag', 'Gute Nacht', 'Tschüss'], answer: 'Guten Tag' },
       { play: 'Guten Abend', q: 'اسمع التحية واختارها', ar: 'أي تحية سمعتها؟', options: ['Hallo', 'Guten Morgen', 'Guten Abend', 'Auf Wiedersehen'], answer: 'Guten Abend' },
     ] },
-  { id: 'mein-name-ist', icon: '🏷️', title: 'الدرس 4: Mein Name ist — اسمي',
+  { id: 'mein-name-ist', term: 2, icon: '🏷️', title: 'الدرس 4: Mein Name ist — اسمي',
     note: 'في الدرس ده بنتعلم طريقة تانية نقول بيها اسمنا ونسأل عن اسم اللي قدامنا: Mein Name ist... بنراجع كمان الطرق اللي اتعلمناها في الدرس الأول.',
     hero: 'img/l4-hero.png',
     sections: [
@@ -442,7 +454,7 @@ const LESSONS = [
       { play: 'Wer bist du?', q: 'Wer ___ du?', ar: 'اختار الكلمة الناقصة', options: ['bin', 'ist', 'bist', 'dein'], answer: 'bist' },
       { play: 'Mein Name ist Sebastian. Und wie heißt du?', q: 'اسمع الجملة', ar: 'الجملة دي فيها طريقتين من طرق الاسم. إيه هما؟', options: ['Mein Name ist + Wie heißt du', 'Ich bin + Guten Tag', 'Mein Name ist + Tschüss', 'Wer bist du + Hallo'], answer: 'Mein Name ist + Wie heißt du' },
     ] },
-  { id: 'zahlen', icon: '🔢', title: 'الدرس 5: Zahlen — الأرقام والساعة',
+  { id: 'zahlen', term: 2, icon: '🔢', title: 'الدرس 5: Zahlen — الأرقام والساعة',
     note: 'آخر درس في الكتاب: الأرقام من صفر لمية، وبعدين بنتعلم نقول الساعة. دوس على أي رقم أو جملة تسمعه متنطق بالألماني.',
     hero: 'img/l5-hero.png',
     sections: [
@@ -517,7 +529,14 @@ const LESSONS = [
       { play: 'Wie spät ist es?', q: 'Wie spät ist es?', ar: 'إيه معنى السؤال ده؟', options: ['الساعة كام؟', 'اسمك إيه؟', 'انت مين؟', 'عندك كام سنة؟'], answer: 'الساعة كام؟' },
     ] },
 ];
-const ALL_WORDS = LESSONS.flatMap(l => (l.sections || []).flatMap(sec => sec.words)).filter(w => !w.letter);
+const TERMS = [
+  { n: 1, id: 't1', title: 'الترم الأول', range: '1–3', icon: '1', open: true },
+  { n: 2, id: 't2', title: 'الترم التاني', range: '4–5', icon: '2', open: window.TERM2_OPEN === true },
+];
+const termOf = n => TERMS.find(t => t.n === n);
+const lessonsOf = n => LESSONS.filter(l => l.term === n);
+const wordsOf = n => lessonsOf(n).flatMap(l => (l.sections || []).flatMap(sec => sec.words)).filter(w => !w.letter);
+const lessonPath = l => '#/t' + l.term + '/' + l.id;
 
 function speak(text) {
   if (!('speechSynthesis' in window)) return false;
@@ -533,16 +552,21 @@ function speak(text) {
 }
 if (!('speechSynthesis' in window)) document.getElementById('noSpeech').hidden = false;
 
+function esc(s) { return s.replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
 const main = document.getElementById('main');
 const drawer = document.getElementById('drawer');
 const overlay = document.getElementById('overlay');
 const menuBtn = document.getElementById('menuBtn');
-const routes = [{ path: '#/', label: 'الرئيسية', icon: '🏠', home: true },
-  ...LESSONS.map(l => ({ path: '#/' + l.id, label: l.title, icon: l.icon })),
-  { path: '#/quiz', label: 'اختبر نفسك', icon: '⭐' },
-  { path: 'games/index.html', label: 'ألعاب', icon: '🎮' }];
-document.getElementById('drawerLinks').innerHTML = routes.map(r =>
-  `<a href="${r.path}" data-path="${r.path}"><span class="ico" aria-hidden="true">${r.icon}</span>${esc(r.label)}</a>`).join('');
+const drawerHTML = [`<a href="#/" data-path="#/"><span class="ico" aria-hidden="true">🏠</span>${esc('الرئيسية')}</a>`]
+  .concat(TERMS.flatMap(t => {
+    if (!t.open) return [`<div class="d-locked"><span class="ico" aria-hidden="true">🔒</span><span>${esc(t.title)}</span><em>${esc('قريبًا')}</em></div>`];
+    return [`<div class="d-group">${esc(t.title)}</div>`,
+      `<a href="#/${t.id}" data-path="#/${t.id}"><span class="ico" aria-hidden="true">📘</span>${esc(t.title)}</a>`,
+      ...lessonsOf(t.n).map(l => `<a href="${lessonPath(l)}" data-path="${lessonPath(l)}"><span class="ico" aria-hidden="true">${l.icon}</span>${esc(l.title)}</a>`),
+      `<a href="#/${t.id}/quiz" data-path="#/${t.id}/quiz"><span class="ico" aria-hidden="true">⭐</span>${esc('اختبر نفسك')}</a>`,
+      `<a href="games/${t.id}/index.html"><span class="ico" aria-hidden="true">🎮</span>${esc('ألعاب')}</a>`];
+  })).join('');
+document.getElementById('drawerLinks').innerHTML = drawerHTML;
 function setDrawer(open) {
   drawer.classList.toggle('open', open);
   overlay.classList.toggle('open', open);
@@ -553,43 +577,64 @@ document.getElementById('drawerClose').addEventListener('click', () => setDrawer
 overlay.addEventListener('click', () => setDrawer(false));
 drawer.addEventListener('click', e => { if (e.target.closest('a')) setDrawer(false); });
 
-function esc(s) { return s.replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
 
 const TILE_IMG = { 'das-bin-ich': 'img/l1-girl.png', 'das-abc': 'img/tile-abc.png' };
 
 const GAME_LINK = {
-  'das-bin-ich': ['games/das-bin-ich.html', 'لعبة التعارف', 'Das bin ich'],
-  'das-abc': ['games/abc.html', 'لعبة الحروف', 'Das Abc'],
-  'guten-morgen': ['games/greetings.html', 'لعبة التحيات', 'Guten Morgen'],
-  'zahlen': ['games/zahlen.html', 'لعبة الأرقام', 'Die Zahlen'],
-  'mein-name-ist': ['games/mukhtalif.html', 'لعبة المختلف', 'Was passt hier nicht?'],
+  'das-bin-ich': ['games/t1/das-bin-ich.html', 'لعبة التعارف', 'Das bin ich'],
+  'das-abc': ['games/t1/abc.html', 'لعبة الحروف', 'Das Abc'],
+  'guten-morgen': ['games/t1/greetings.html', 'لعبة التحيات', 'Guten Morgen'],
+  'zahlen': ['games/t2/zahlen.html', 'لعبة الأرقام', 'Die Zahlen'],
+  'mein-name-ist': ['games/t2/mukhtalif.html', 'لعبة المختلف', 'Was passt hier nicht?'],
 };
 
 function renderHome() {
-  const tiles = LESSONS.map(l => {
+  const tiles = TERMS.map(t => {
+    const nums = `<span>${esc('الدروس')}</span> <bdi dir="ltr">${t.range}</bdi>`;
+    return t.open
+      ? `<a class="tile term-tile" href="#/${t.id}">
+      <span class="term-badge" aria-hidden="true">${t.icon}</span>
+      <span class="t-ar">${esc(t.title)}</span>
+      <span class="t-de">${nums}</span>
+    </a>`
+      : `<div class="tile term-tile locked" role="button" aria-disabled="true" tabindex="-1">
+      <span class="term-badge" aria-hidden="true">${t.icon}</span>
+      <span class="t-ar">${esc(t.title)}</span>
+      <span class="t-de">${nums}</span>
+      <span class="soon"><span aria-hidden="true">🔒</span> ${esc('قريبًا')}</span>
+    </div>`;
+  }).join('');
+  main.innerHTML = `
+    <img class="hero" src="hero.png" alt="رسم توضيحي لولي أمر وطفل بيقروا كتاب صور وبيظهر حواليهم كلمات ألماني وحيوانات">
+    <div class="home-greet">
+      <div><b>👋 أهلاً!</b><span>اختار الترم وابدأ: كل كلمة وجملة بتتسمع بالألماني.</span></div>
+    </div>
+    <div class="tiles terms">${tiles}</div>`;
+}
+
+function renderTerm(t) {
+  const tiles = lessonsOf(t.n).map(l => {
     const img = TILE_IMG[l.id] || l.hero;
     const num = (l.title.match(/الدرس \S+/) || [''])[0].replace(':', '');
     const parts = (l.title.split(': ')[1] || '').split(' — ');
     const de = parts[0] || '';
     const ar = parts[1] || '';
-    return `<a class="tile" href="#/${l.id}">
+    return `<a class="tile" href="${lessonPath(l)}">
       ${img ? `<img src="${img}" alt="" loading="lazy">` : `<span class="t-emoji" aria-hidden="true">${l.icon}</span>`}
       <span class="t-ar">${esc(num)}${ar ? ' · ' + esc(ar) : ''}</span>
       <span class="t-de" dir="ltr" lang="de">${esc(de)}</span>
     </a>`;
   }).join('');
   main.innerHTML = `
-    <img class="hero" src="hero.png" alt="رسم توضيحي لولي أمر وطفل بيقروا كتاب صور وبيظهر حواليهم كلمات ألماني وحيوانات">
-    <div class="home-greet">
-      <div><b>👋 أهلاً!</b><span>اختار درس وابدأ: كل كلمة وجملة بتتسمع بالألماني.</span></div>
-    </div>
+    <p class="group-label"><a class="back" href="#/">‹ ${esc('الرئيسية')}</a></p>
+    <h2>${esc(t.title)}</h2>
     <div class="tiles">${tiles}
-      <a class="tile" href="#/quiz">
+      <a class="tile" href="#/${t.id}/quiz">
         <span class="t-emoji" aria-hidden="true">⭐</span>
         <span class="t-ar">اختبر نفسك</span>
-        <span class="t-de">أسئلة سريعة من كل الدروس</span>
+        <span class="t-de">أسئلة سريعة من دروس الترم</span>
       </a>
-      <a class="tile" href="games/index.html">
+      <a class="tile" href="games/${t.id}/index.html">
         <span class="t-emoji" aria-hidden="true">🎮</span>
         <span class="t-ar">ألعاب</span>
         <span class="t-de">العب وراجع الدروس</span>
@@ -606,7 +651,7 @@ function renderLesson(lesson) {
         <span class="hint" aria-hidden="true">🔊</span>
       </button>`;
   main.innerHTML = `
-    <p class="group-label">${esc(lesson.title.split(':')[0])}</p>
+    <p class="group-label"><a class="back" href="#/t${lesson.term}">‹ ${esc(termOf(lesson.term).title)}</a> · ${esc(lesson.title.split(':')[0])}</p>
     <h2>${esc(lesson.title)}</h2>
     <p class="note">${esc(lesson.note)}</p>
     ${lesson.hero ? `<img class="hero" src="${lesson.hero}" alt="" loading="lazy"><p class="caption">رسم توضيحي للدرس.</p>` : ''}
@@ -678,7 +723,9 @@ function renderLesson(lesson) {
 }
 
 let quiz = null;
+let quizTerm = 0;
 function newQuiz() {
+  const ALL_WORDS = wordsOf(quizTerm);
   const shuffled = [...ALL_WORDS].sort(() => Math.random() - .5);
   return { qs: shuffled.slice(0, 6).map(p => ({
       prompt: p,
@@ -686,12 +733,13 @@ function newQuiz() {
     })), i: 0, score: 0, picked: null };
 }
 
-function renderQuiz() {
+function renderQuiz(termN) {
+  if (termN) { if (quizTerm !== termN) { quizTerm = termN; quiz = null; } }
   if (!quiz) quiz = newQuiz();
   if (quiz.i >= quiz.qs.length) {
     const total = quiz.qs.length, s = quiz.score;
     main.innerHTML = `
-      <p class="group-label">النتيجة</p>
+      <p class="group-label"><a class="back" href="#/t${quizTerm}">‹ ${esc(termOf(quizTerm).title)}</a> · النتيجة</p>
       <h2>خلصنا الاختبار</h2>
       <div class="result">
         <span class="emoji" aria-hidden="true">${s === total ? '🏆' : s >= total / 2 ? '💪' : '🌱'}</span>
@@ -703,7 +751,7 @@ function renderQuiz() {
   }
   const q = quiz.qs[quiz.i];
   main.innerHTML = `
-    <p class="group-label">سؤال ${quiz.i + 1} من ${quiz.qs.length}</p>
+    <p class="group-label"><a class="back" href="#/t${quizTerm}">‹ ${esc(termOf(quizTerm).title)}</a> · سؤال ${quiz.i + 1} من ${quiz.qs.length}</p>
     <h2>اختبر نفسك</h2>
     <div class="quiz-prompt">
       ${q.prompt.img ? `<img class="pic" src="${q.prompt.img}" alt="" loading="lazy">` : q.prompt.big ? `<span class="big" aria-hidden="true">${esc(q.prompt.big)}</span>` : `<span class="emoji" aria-hidden="true">${q.prompt.emoji}</span>`}
@@ -737,13 +785,23 @@ function renderQuiz() {
 }
 
 function route() {
-  const hash = location.hash || '#/';
+  let hash = location.hash || '#/';
+  const legacy = LESSONS.find(l => '#/' + l.id === hash);
+  if (legacy) { location.replace(lessonPath(legacy)); return; }
+  if (hash === '#/quiz') { location.replace('#/t1/quiz'); return; }
   drawer.querySelectorAll('a').forEach(a => a.classList.toggle('active', a.dataset.path === hash));
-  const lesson = LESSONS.find(l => '#/' + l.id === hash);
-  if (lesson) renderLesson(lesson);
-  else if (hash === '#/quiz') renderQuiz();
-  else if (hash === '#/') renderHome();
-  else { location.hash = '#/'; }
+  const m = /^#\/t([12])(?:\/(.+))?$/.exec(hash);
+  if (hash === '#/') renderHome();
+  else if (m && termOf(+m[1]).open) {
+    const t = termOf(+m[1]), rest = m[2];
+    if (!rest) renderTerm(t);
+    else if (rest === 'quiz') renderQuiz(t.n);
+    else {
+      const lesson = lessonsOf(t.n).find(l => l.id === rest);
+      if (lesson) renderLesson(lesson); else location.replace('#/' + t.id);
+    }
+  }
+  else { location.replace('#/'); return; }
   window.scrollTo(0, 0);
 }
 window.addEventListener('hashchange', route);
