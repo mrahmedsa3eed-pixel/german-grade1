@@ -88,6 +88,7 @@
 
   .quiz-prompt { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; padding: 8px 0 4px; }
   .quiz-prompt .emoji { font-size: 34px; }
+  .quiz-prompt .big { font-size: 30px; font-weight: 800; color: var(--teal); }
   .quiz-prompt .ar { font-weight: 700; font-size: 20px; }
   .quiz-prompt .ask { color: var(--ink2); font-size: 14px; }
   .options { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
@@ -685,7 +686,7 @@ function renderQuiz() {
     <p class="group-label">سؤال ${quiz.i + 1} من ${quiz.qs.length}</p>
     <h2>اختبر نفسك</h2>
     <div class="quiz-prompt">
-      ${q.prompt.img ? `<img class="pic" src="${q.prompt.img}" alt="" loading="lazy">` : `<span class="emoji" aria-hidden="true">${q.prompt.emoji}</span>`}
+      ${q.prompt.img ? `<img class="pic" src="${q.prompt.img}" alt="" loading="lazy">` : q.prompt.big ? `<span class="big" aria-hidden="true">${esc(q.prompt.big)}</span>` : `<span class="emoji" aria-hidden="true">${q.prompt.emoji}</span>`}
       <span class="ar">${esc(q.prompt.ar)}</span>
       <span class="ask">يعني إيه بالألماني؟</span>
     </div>
