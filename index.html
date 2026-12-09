@@ -521,7 +521,8 @@ const overlay = document.getElementById('overlay');
 const menuBtn = document.getElementById('menuBtn');
 const routes = [{ path: '#/', label: 'الرئيسية', icon: '🏠', home: true },
   ...LESSONS.map(l => ({ path: '#/' + l.id, label: l.title, icon: l.icon })),
-  { path: '#/quiz', label: 'اختبر نفسك', icon: '⭐' }];
+  { path: '#/quiz', label: 'اختبر نفسك', icon: '⭐' },
+  { path: 'games/index.html', label: 'ألعاب', icon: '🎮' }];
 document.getElementById('drawerLinks').innerHTML = routes.map(r =>
   `<a href="${r.path}" data-path="${r.path}"><span class="ico" aria-hidden="true">${r.icon}</span>${esc(r.label)}</a>`).join('');
 function setDrawer(open) {
