@@ -52,12 +52,12 @@
   .callout.danger b, .callout.danger p { color: var(--red); }
   .callout[hidden] { display: none; }
 
-  nav { display: flex; flex-wrap: wrap; gap: 18px; border-bottom: 1px solid var(--hairline); margin-bottom: 20px; }
-  nav a {
+  nav:not(.nav-drawer) { display: flex; flex-wrap: wrap; gap: 18px; border-bottom: 1px solid var(--hairline); margin-bottom: 20px; }
+  nav:not(.nav-drawer) a {
     padding: 12px 0; color: var(--ink2); text-decoration: none; font-size: 14.5px; white-space: nowrap;
     min-height: 44px; display: inline-flex; align-items: center;
   }
-  nav a.active { color: var(--teal-dark); font-weight: 600; box-shadow: inset 0 -2px 0 var(--teal); }
+  nav:not(.nav-drawer) a.active { color: var(--teal-dark); font-weight: 600; box-shadow: inset 0 -2px 0 var(--teal); }
 
   .group-label { color: var(--ink2); font-size: 12.5px; margin: 18px 0 4px; }
   h2 { font-size: 21px; margin: 0 0 10px; letter-spacing: -.02em; color: var(--teal-dark); }
@@ -273,6 +273,40 @@
     .grade-cover { max-height: 275px; margin: 24px 0; }
     body.grade-home .card { padding-bottom: 28px; }
   }
+.drawer.nav-drawer { width:min(330px,87vw,100%); max-width:100%; max-height:min(660px, 88dvh); height:auto; bottom:auto; overscroll-behavior:contain; }
+.nav-drawer > * { flex:0 0 auto; }
+.nav-drawer .d-head { background:white; padding:10px 12px; position:sticky;top:0;z-index:1; }
+.nav-drawer .d-close { width:44px; height:44px; flex:none; }
+.nav-drawer .nav-stack { padding:10px; }
+html[dir=ltr] .drawer.nav-drawer:not(.open) { transform:translateX(110%); }
+.nav-drawer :is(a,button):focus-visible { outline:2px solid #008378; outline-offset:-3px; }
+.nav-tree-list { list-style:none; margin:0; padding:0; display:grid; gap:4px; }
+.nav-tree-list[hidden] { display:none; }
+.nav-tree { gap:8px; }
+.nav-children { padding-inline-start:9px; margin:4px 9px 5px 9px; border-inline-start:2px solid #cde6e0; }
+.nav-row { display:flex; align-items:stretch; border-radius:10px; min-width:0; }
+.nav-tree > .nav-parent > .nav-row { background:#e6f3f0; }
+.nav-children > .nav-parent > .nav-row { background:#f0f7f5; }
+.drawer.nav-drawer .nav-link { display:flex; flex:1; gap:8px; align-items:center; min-width:0; min-height:44px; margin:0; padding:5px 7px; color:#073e3b; text-decoration:none; font-size:14px; line-height:1.2; font-weight:720; border-radius:10px; overflow-wrap:anywhere; }
+.drawer.nav-drawer .nav-link.active { color:white; background:#006861; }
+.nav-tree > li > .nav-row > .nav-link { min-height:48px; font-size:16px; padding-inline:9px; }
+.nav-link small { display:block; color:#526563; font-size:11.5px; line-height:1.2; margin-block-start:3px; }
+.nav-link.active small { color:white; }
+.nav-num { display:grid; place-items:center; width:22px; height:22px; flex:none; color:#004f4d; border-radius:6px; background:#e2f0ed; font-size:11px; }
+.nav-tree > li > .nav-row .nav-num { width:28px; height:28px; background:#d1e9e2; font-size:13px; }
+.nav-link svg { width:17px; height:17px; flex:none; }
+.nav-toggle { flex:0 0 46px; padding:0; border:0; border-inline-start:1px solid #c7e1db; border-radius:0; background:transparent; color:#005651; display:grid; place-items:center; cursor:pointer; }
+.nav-toggle:hover { background:#dceee9; }
+.nav-toggle svg { width:17px; }
+html[dir=rtl] .nav-toggle[aria-expanded=false] svg { transform:rotate(180deg); }
+.nav-toggle[aria-expanded=true] svg { transform:rotate(90deg); }
+.nav-locked { display:flex; align-items:center; min-height:44px; padding:5px 6px; gap:5px; background:#f0f3f4; color:#526563; font-size:13px; font-weight:720; border-radius:8px; }
+.nav-locked svg { width:15px; height:15px; flex:none; }
+.nav-soon { margin-inline-start:auto; color:#34534f; background:#dfe9e7; border-radius:999px; padding:4px 7px; font-size:11px; }
+
+.drawer.nav-drawer {bottom:0;height:auto;max-height:none;}
+.drawer.nav-drawer:not(.open) {visibility:hidden;}
+.drawer.nav-drawer .nav-link.active {padding-inline:7px;}
 </style>
 <script>
 window.addEventListener('error', function () {
@@ -289,16 +323,14 @@ window.addEventListener('error', function () {
 <script src="grade2.js"></script>
 </head>
 <body>
-<button type="button" class="menu-btn" id="menuBtn" aria-label="افتح القايمة" aria-expanded="false">
+<button type="button" class="menu-btn" id="menuBtn" data-noi18n aria-label="افتح القايمة" aria-expanded="false">
   <span></span><span></span><span></span>
 </button>
 <div class="overlay" id="overlay"></div>
-<aside class="drawer" id="drawer" aria-label="قايمة الدروس">
-  <div class="d-head"><b>📚 القايمة</b><button type="button" class="d-close" id="drawerClose" aria-label="اقفل القايمة">✕</button></div>
-  <div class="d-group" lang="en" dir="ltr">German for Kids</div>
-  <div id="drawerLinks"></div>
-  <div class="d-foot">دروس بصور وصوت وتمارين.</div>
-</aside>
+<nav class="drawer nav-drawer" id="drawer" data-noi18n aria-label="القائمة">
+  <div class="d-head"><b id="drawerTitle">القائمة</b><button type="button" class="d-close" id="drawerClose" aria-label="اقفل القايمة">✕</button></div>
+  <div id="drawerLinks" class="nav-stack"></div>
+</nav>
 <div class="card">
   <div class="callout danger" id="noSpeech" hidden>
     <b>الصوت مش متاح هنا</b>
@@ -640,29 +672,72 @@ const main = document.getElementById('main');
 const drawer = document.getElementById('drawer');
 const overlay = document.getElementById('overlay');
 const menuBtn = document.getElementById('menuBtn');
-const drawerHTML = [`<a href="#/" data-path="#/"><span class="ico" aria-hidden="true">🏠</span>${esc('الرئيسية')}</a>`,
-  `<a href="#/grade-1" data-path="#/grade-1"><span class="ico" aria-hidden="true">1</span><bdi lang="en">Grade 1</bdi></a>`,
-  `<a href="#/grade-2" data-path="#/grade-2"><span class="ico" aria-hidden="true">2</span><bdi lang="en">Grade 2</bdi></a>`,
-  `<a href="#/grade-2/t1/games" data-path="#/grade-2/t1/games"><span class="ico" aria-hidden="true">›</span>${esc('ألعاب الصف التاني')}</a>`,
-  `<div class="d-group" lang="en">Grade 1</div>`]
-  .concat(TERMS.flatMap(t => {
-    if (!t.open) return [`<div class="d-locked"><span class="ico" aria-hidden="true">🔒</span><span>${esc(t.title)}</span><em>${esc('قريبًا')}</em></div>`];
-    return [`<div class="d-group">${esc(t.title)}</div>`,
-      `<a href="#/${t.id}" data-path="#/${t.id}"><span class="ico" aria-hidden="true">📘</span>${esc(t.title)}</a>`,
-      ...lessonsOf(t.n).map(l => `<a href="${lessonPath(l)}" data-path="${lessonPath(l)}"><span class="ico" aria-hidden="true">${l.icon}</span>${esc(l.title)}</a>`),
-      `<a href="#/${t.id}/quiz" data-path="#/${t.id}/quiz"><span class="ico" aria-hidden="true">⭐</span>${esc('اختبر نفسك')}</a>`,
-      `<a href="games/${t.id}/index.html"><span class="ico" aria-hidden="true">🎮</span>${esc('ألعاب')}</a>`];
-  })).join('');
-document.getElementById('drawerLinks').innerHTML = drawerHTML;
-function setDrawer(open) {
-  drawer.classList.toggle('open', open);
-  overlay.classList.toggle('open', open);
-  menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+const sidebarWords={home:['الرئيسية','Home'],menu:['القائمة','Menu'],open:['افتح القايمة','Open menu'],close:['اقفل القايمة','Close menu'],t1:['الترم الأول','Term 1'],t2:['الترم التاني','Term 2'],games:['الألعاب','Games'],review:['مراجعة','Review'],soon:['قريبًا','Coming soon']};
+const navIcons={home:'<path d="M3 11 12 4l9 7v9h-6v-5H9v5H3z"/>',arrow:'<path d="m9 5 7 7-7 7"/>',lock:'<rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',games:'<path d="M7 7h10l4 8q1 4-3 4l-4-3h-4l-4 3q-4 0-3-4zm1 3v4m-2-2h4m5 0h1m2 2h1"/>',review:'<path d="M7 4h10v3h3v14H4V7h3zm0 0v5h10V4M8 13l2 2 4-4m-6 7h8"/>'};
+const dIcon=n=>`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${navIcons[n]}</svg>`;
+const navRoot=document.getElementById('drawerLinks');
+const navClose=document.getElementById('drawerClose');
+const navHeading=document.getElementById('drawerTitle');
+const navExpanded=new Set();
+const navLesson=(de,label,href,icon)=>({de,label,href,icon});
+const g1TreeLessons=[
+ ['Das bin ich',['التعارف','Introductions'],'das-bin-ich.html'],
+ ['Das Abc',['الحروف','The alphabet'],'abc.html'],
+ ['Guten Morgen',['التحيات','Greetings'],'greetings.html']
+];
+const navTree=[{key:'home',word:'home',icon:'home',href:'#/'},...[1,2].map(g=>{
+ const term=g===1?'#/t1':'#/grade-2/t1';
+ const lessons=g===1?lessonsOf(1).map((l,i)=>navLesson(g1TreeLessons[i][0],g1TreeLessons[i][1],lessonPath(l),i+1)):window.G2_LESSONS.slice(0,3).map((l,i)=>navLesson(l.de,l.title,term+'/'+l.id,i+1));
+ const games=g===1?[...g1TreeLessons.map(([de,label,file])=>navLesson(de,label,'games/t1/'+file)),navLesson('Was passt hier nicht?',['لعبة المختلف','Odd one out'],'games/t1/mukhtalif.html')]:window.G2_LESSONS.slice(0,3).map(l=>navLesson(l.de,l.title,'games/g2/'+l.id+'.html'));
+ return {key:`g${g}`,grade:g,href:`#/grade-${g}`,children:[
+  {key:`g${g}-t1`,word:'t1',href:term,children:[...lessons,
+   {key:`g${g}-games`,word:'games',icon:'games',href:g===1?'games/t1/index.html':term+'/games',children:games},
+   {word:'review',icon:'review',href:g===1?term+'/quiz':term+'/review'}]},
+  {word:'t2',href:g===1&&TERMS[1].open?'#/t2':null}
+ ]};
+})];
+function renderDrawer(hash=location.hash||'#/'){
+ const en=window.__i18n?.lang()==='en'; const idx=+en;
+ const t=key=>esc(sidebarWords[key][idx]);
+ const badge=n=>`<span class="nav-num" aria-hidden="true">${n}</span>`;
+ navHeading.textContent=t('menu');menuBtn.setAttribute('aria-label',t('open'));navClose.setAttribute('aria-label',t('close'));drawer.setAttribute('aria-label',t('menu'));
+ const branchList=(nodes,level=0,id='',hidden=false)=>`<ul ${id?`id="${id}"`:''} class="nav-tree-list ${level?'nav-children':'nav-tree'}" ${hidden?'hidden':''}>${nodes.map(n=>{
+  if(!n.href)return `<li><div class="nav-locked" aria-disabled="true">${dIcon('lock')}<span>${t(n.word)}</span><span class="nav-soon" lang="en" aria-label="${t('soon')}">Soon</span></div></li>`;
+  const icon=n.grade?badge(n.grade):typeof n.icon==='number'?badge(n.icon):n.icon?dIcon(n.icon):'';
+  const label=n.grade?`<bdi lang="en">Grade ${n.grade}</bdi>`:n.de?`<bdi lang="de" dir="ltr">${esc(n.de)}</bdi><small>${esc(n.label[idx])}</small>`:t(n.word);
+  const name=n.grade?`Grade ${n.grade}`:t(n.word||'home');
+  const href=n.href.startsWith('games/g2/')?n.href+'?lang='+(en?'en':'ar'):n.href;
+  const open=n.children&&navExpanded.has(n.key);
+  const toggle=n.children?`<button type="button" class="nav-toggle" data-branch="${n.key}" data-branch-name="${name}" aria-controls="nav-${n.key}" aria-expanded="${!!open}" aria-label="${en?(open?'Collapse':'Expand'):(open?'اقفل فروع':'افتح فروع')} ${name}">${dIcon('arrow')}</button>`:'';
+  return `<li class="nav-node ${n.children?'nav-parent':''}" ${n.key?`data-node="${n.key}"`:''}><div class="nav-row"><a class="nav-link" href="${href}" ${href.startsWith('#/')?`data-path="${href}"`:''}>${icon}<span>${label}</span></a>${toggle}</div>${n.children?branchList(n.children,level+1,'nav-'+n.key,!open):''}</li>`;
+ }).join('')}</ul>`;
+ navRoot.innerHTML=branchList(navTree);
+ markDrawerPath(hash);
 }
-menuBtn.addEventListener('click', () => setDrawer(!drawer.classList.contains('open')));
-document.getElementById('drawerClose').addEventListener('click', () => setDrawer(false));
-overlay.addEventListener('click', () => setDrawer(false));
-drawer.addEventListener('click', e => { if (e.target.closest('a')) setDrawer(false); });
+navRoot.addEventListener('click',e=>{
+ const toggle=e.target.closest('.nav-toggle');if(!toggle)return;
+ const key=toggle.dataset.branch;const open=!navExpanded.has(key);
+ if(open)navExpanded.add(key);else navExpanded.delete(key);
+ toggle.setAttribute('aria-expanded',String(open));
+ document.getElementById(toggle.getAttribute('aria-controls')).hidden=!open;
+ const en=window.__i18n?.lang()==='en';
+ toggle.setAttribute('aria-label',`${en?(open?'Collapse':'Expand'):(open?'اقفل فروع':'افتح فروع')} ${toggle.dataset.branchName}`);
+});
+function markDrawerPath(hash){drawer.querySelectorAll('a[data-path]').forEach(a=>{const active=a.dataset.path===hash;a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});}
+renderDrawer();
+function setDrawer(open,restore=true){
+ drawer.classList.toggle('open',open);overlay.classList.toggle('open',open);drawer.inert=!open;
+ menuBtn.setAttribute('aria-expanded',String(open));
+ if(open){const selected=drawer.querySelector('a[aria-current="page"]:not([hidden] *)')||navClose;selected.focus({preventScroll:true});}
+ else if(restore)menuBtn.focus({preventScroll:true});
+}
+drawer.inert=true;
+menuBtn.setAttribute('aria-controls','drawer');
+menuBtn.addEventListener('click',()=>setDrawer(!drawer.classList.contains('open')));
+navClose.addEventListener('click',()=>setDrawer(false));
+overlay.addEventListener('click',()=>setDrawer(false));
+drawer.addEventListener('click',e=>{if(e.target.closest('a'))setDrawer(false,false);});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&drawer.classList.contains('open'))setDrawer(false);});
 
 
 const TILE_IMG = { 'das-bin-ich': 'img/l1-girl.png', 'das-abc': 'img/tile-abc.webp' };
@@ -894,7 +969,7 @@ function route() {
   const legacy = LESSONS.find(l => '#/' + l.id === hash);
   if (legacy) { location.replace(lessonPath(legacy)); return; }
   if (hash === '#/quiz') { location.replace('#/t1/quiz'); return; }
-  drawer.querySelectorAll('a').forEach(a => a.classList.toggle('active', a.dataset.path === hash));
+  markDrawerPath(hash);
   const m = /^#\/t([12])(?:\/(.+))?$/.exec(hash);
   document.body.classList.toggle('grade-home', hash === '#/');
   const g2 = /^#\/grade-2(?:\/(.+))?$/.exec(hash);
@@ -916,7 +991,7 @@ function route() {
   window.scrollTo(0, 0);
 }
 window.addEventListener('hashchange', route);
-window.addEventListener('g2-language-change', () => { if (/^#\/grade-2(?:\/|$)/.test(location.hash)) route(); });
+window.addEventListener('g2-language-change', () => { renderDrawer(); if (/^#\/grade-2(?:\/|$)/.test(location.hash)) route(); });
 route();
 
 if ('serviceWorker' in navigator) {
