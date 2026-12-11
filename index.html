@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>German Grade 1</title>
+<title>German for Kids</title>
 <meta name="description" content="تطبيق بسيط لولي الأمر والطفل يذاكروا الألماني مع بعض: دوس على أي كلمة أو جملة تسمعها متنطقة بالألماني.">
 <meta name="theme-color" content="#006861">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -219,8 +219,60 @@
   .install { margin: 14px 0 6px; background: #fff; border: 1px solid var(--hairline); border-radius: 16px; padding: 14px 16px; }
   .install[hidden] { display: none; }
   .install b { color: var(--teal-dark); font-size: 15px; display: block; margin-bottom: 4px; }
+  .install .install-icon { width: 17px; height: 17px; vertical-align: -.17em; margin-inline-end: 5px; }
   .install p { margin: 4px 0 8px; font-size: 14px; color: var(--ink2); line-height: 1.7; }
   .install button { min-height: 46px; padding: 0 20px; border: 0; border-radius: 12px; background: linear-gradient(115deg, #008378, #006861); color: #fff; font: 700 15px Cairo, sans-serif; cursor: pointer; }
+
+  /* Grade picker */
+  body.grade-home .card { overflow: hidden; }
+  body.grade-home .menu-btn, body.grade-home .lang-btn.floating {
+    position: absolute; top: 13px; background: #fff; color: var(--teal-dark);
+    border: 0; box-shadow: none; height: 44px;
+  }
+  body.grade-home .menu-btn { width: 44px; inset-inline-end: 16px; }
+  body.grade-home .lang-btn.floating { inset-inline-start: 16px; }
+  .grade-brand {
+    margin: -28px -20px 0; min-height: 70px; padding: 0 72px;
+    display: grid; place-items: center; background: linear-gradient(115deg,#008378,#006861);
+    color: #fff; text-align: center;
+  }
+  .grade-brand h1 { font-size: clamp(19px,5.5vw,27px); font-weight: 800; line-height: 1.25; margin: 0; }
+  .grade-cover { display: block; width: 100%; height: auto; aspect-ratio: 2.12; object-fit: cover;
+    object-position: center 28%; border-radius: 16px; margin: 18px 0 18px; background: #fff4db; }
+  .grade-heading { margin: 0 0 10px; font-size: 20px; font-weight: 800; }
+  .grade-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .grade-choice {
+    color: var(--teal-dark); background: #fff; display: grid; align-items: center;
+    grid-template-columns: 48px minmax(0,1fr) auto; gap: 12px; text-decoration: none;
+    padding: 13px; min-height: 82px; border: 1px solid #b9dcd6; border-radius: 16px;
+  }
+  a.grade-choice:hover, a.grade-choice:active { background: #f0faf8; border-color: #6db5aa; }
+  a.grade-choice:focus-visible { outline: 3px solid #006861; outline-offset: 3px; }
+  .grade-choice.pending { background: #f3f6f8; border-color: #dbe3ea; color: #475873; }
+  .grade-choice .grade-icon {
+    width: 48px; height: 48px; display: grid; place-items: center; border-radius: 13px;
+    color: #fff; background: linear-gradient(115deg,#008378,#006861); font-size: 26px;
+    font-weight: 800; line-height: 1;
+  }
+  .grade-choice.pending .grade-icon { color: #526580; background: #e3eaf0; }
+  .grade-name { display: block; direction: ltr; unicode-bidi: isolate; font-size: 18px;
+    font-weight: 800; line-height: 1.25; }
+  [dir=rtl] .grade-name { text-align: right; }
+  .grade-desc { display: block; font-size: 13px; line-height: 1.5; color: #4c6073; margin-top: 3px; }
+  .grade-chevron { width: 16px; height: 16px; }
+  [dir=rtl] .grade-chevron { transform: scaleX(-1); }
+  .grade-soon { border-radius: 999px; background: #e3eaf0; color: #40536e; padding: 4px 9px;
+     font-size: 11px; font-weight: 700; line-height: 1.4; white-space: nowrap; }
+  @media (max-width: 359px) { .grade-choice { padding: 11px; gap: 8px; } }
+  @media (min-width: 610px) { .grade-list { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; } }
+  @media (min-width: 768px) {
+    body.grade-home .menu-btn, body.grade-home .lang-btn.floating { top: 37px; }
+    body.grade-home .menu-btn { inset-inline-end: calc((100% - 720px)/2 + 20px); }
+    body.grade-home .lang-btn.floating { inset-inline-start: calc((100% - 720px)/2 + 20px); }
+    .grade-brand { margin: -40px -36px 0; }
+    .grade-cover { max-height: 275px; margin: 24px 0; }
+    body.grade-home .card { padding-bottom: 28px; }
+  }
 </style>
 <script>
 window.addEventListener('error', function () {
@@ -231,6 +283,10 @@ window.addEventListener('error', function () {
 <script src="config.js"></script>
 <script src="track.js" defer></script>
 <script src="i18n.js"></script>
+<link rel="stylesheet" href="grade2.css">
+<script src="grade2-data.js"></script>
+<script src="grade2-pictures.js"></script>
+<script src="grade2.js"></script>
 </head>
 <body>
 <button type="button" class="menu-btn" id="menuBtn" aria-label="افتح القايمة" aria-expanded="false">
@@ -239,7 +295,7 @@ window.addEventListener('error', function () {
 <div class="overlay" id="overlay"></div>
 <aside class="drawer" id="drawer" aria-label="قايمة الدروس">
   <div class="d-head"><b>📚 القايمة</b><button type="button" class="d-close" id="drawerClose" aria-label="اقفل القايمة">✕</button></div>
-  <div class="d-group">الوحدة الأولى — Mini Deutsch 1</div>
+  <div class="d-group" lang="en" dir="ltr">German for Kids</div>
   <div id="drawerLinks"></div>
   <div class="d-foot">دروس بصور وصوت وتمارين.</div>
 </aside>
@@ -249,9 +305,9 @@ window.addEventListener('error', function () {
     <p>المتصفح ده مش بيدعم النطق. جرب تفتح الصفحة من متصفح تاني على الموبايل.</p>
   </div>
 
-  <main id="main"><div class="boot"><span class="spin" aria-hidden="true"></span><b dir="ltr">German Grade 1</b></div></main>
+  <main id="main"><div class="boot"><span class="spin" aria-hidden="true"></span><b dir="ltr">German for Kids</b></div></main>
   <div class="install" id="install" hidden>
-    <b>📲 ثبّت التطبيق على موبايلك</b>
+    <b><svg class="install-icon" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="5.3" y="1.8" width="9.4" height="16.4" rx="2"/><path d="M10 6v6m-2-2 2 2 2-2"/></svg><span>ثبّت التطبيق على موبايلك</span></b>
     <div id="installAndroid" hidden>
       <p>افتحه من الشاشة الرئيسية زي أي تطبيق، وبيشتغل أسرع.</p>
       <button type="button" id="installBtn">ثبّت التطبيق</button>
@@ -584,7 +640,11 @@ const main = document.getElementById('main');
 const drawer = document.getElementById('drawer');
 const overlay = document.getElementById('overlay');
 const menuBtn = document.getElementById('menuBtn');
-const drawerHTML = [`<a href="#/" data-path="#/"><span class="ico" aria-hidden="true">🏠</span>${esc('الرئيسية')}</a>`]
+const drawerHTML = [`<a href="#/" data-path="#/"><span class="ico" aria-hidden="true">🏠</span>${esc('الرئيسية')}</a>`,
+  `<a href="#/grade-1" data-path="#/grade-1"><span class="ico" aria-hidden="true">1</span><bdi lang="en">Grade 1</bdi></a>`,
+  `<a href="#/grade-2" data-path="#/grade-2"><span class="ico" aria-hidden="true">2</span><bdi lang="en">Grade 2</bdi></a>`,
+  `<a href="#/grade-2/t1/games" data-path="#/grade-2/t1/games"><span class="ico" aria-hidden="true">›</span>${esc('ألعاب الصف التاني')}</a>`,
+  `<div class="d-group" lang="en">Grade 1</div>`]
   .concat(TERMS.flatMap(t => {
     if (!t.open) return [`<div class="d-locked"><span class="ico" aria-hidden="true">🔒</span><span>${esc(t.title)}</span><em>${esc('قريبًا')}</em></div>`];
     return [`<div class="d-group">${esc(t.title)}</div>`,
@@ -616,6 +676,25 @@ const GAME_LINK = {
 };
 
 function renderHome() {
+  main.innerHTML = `
+    <header class="grade-brand"><h1 dir="ltr" lang="en">German for Kids</h1></header>
+    <img class="grade-cover" src="hero.webp" alt="">
+    <h2 class="grade-heading" id="grade-heading">اختار الصف</h2>
+    <div class="grade-list" aria-labelledby="grade-heading" role="group">
+      <a class="grade-choice" href="#/grade-1">
+        <span class="grade-icon" aria-hidden="true">1</span>
+        <span><strong class="grade-name" lang="en">Grade 1</strong><span class="grade-desc">دروس وتمارين وألعاب</span></span>
+        <svg class="grade-chevron" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 3 5 5-5 5"/></svg>
+      </a>
+      <a class="grade-choice" href="#/grade-2">
+        <span class="grade-icon" aria-hidden="true">2</span>
+        <span><strong class="grade-name" lang="en">Grade 2</strong><span class="grade-desc">دروس وتمارين ولعبة مراجعة</span></span>
+        <svg class="grade-chevron" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 3 5 5-5 5"/></svg>
+      </a>
+    </div>`;
+}
+
+function renderGrade1() {
   const tiles = TERMS.map(t => {
     const nums = `<span>${esc('الدروس')}</span> <bdi dir="ltr">${t.range}</bdi>`;
     return t.open
@@ -632,10 +711,9 @@ function renderHome() {
     </div>`;
   }).join('');
   main.innerHTML = `
-    <img class="hero" src="hero.webp" alt="رسم توضيحي لولي أمر وطفل بيقروا كتاب صور وبيظهر حواليهم كلمات ألماني وحيوانات">
-    <div class="home-greet">
-      <div><b>👋 أهلاً!</b><span>اختار الترم وابدأ: كل كلمة وجملة بتتسمع بالألماني.</span></div>
-    </div>
+    <p class="group-label"><a class="back" href="#/">‹ ${esc('الرئيسية')}</a></p>
+    <h2><bdi dir="ltr" lang="en">Grade 1</bdi></h2>
+    <p class="note">اختار الترم وابدأ: كل كلمة وجملة بتتسمع بالألماني.</p>
     <div class="tiles terms">${tiles}</div>`;
 }
 
@@ -653,7 +731,7 @@ function renderTerm(t) {
     </a>`;
   }).join('');
   main.innerHTML = `
-    <p class="group-label"><a class="back" href="#/">‹ ${esc('الرئيسية')}</a></p>
+    <p class="group-label"><a class="back" href="#/grade-1">‹ <bdi dir="ltr" lang="en">Grade 1</bdi></a></p>
     <h2>${esc(t.title)}</h2>
     <div class="tiles">${tiles}
       <a class="tile" href="#/${t.id}/quiz">
@@ -818,7 +896,13 @@ function route() {
   if (hash === '#/quiz') { location.replace('#/t1/quiz'); return; }
   drawer.querySelectorAll('a').forEach(a => a.classList.toggle('active', a.dataset.path === hash));
   const m = /^#\/t([12])(?:\/(.+))?$/.exec(hash);
-  if (hash === '#/') renderHome();
+  document.body.classList.toggle('grade-home', hash === '#/');
+  const g2 = /^#\/grade-2(?:\/(.+))?$/.exec(hash);
+  document.body.classList.toggle('g2-screen', !!g2);
+  if (!g2) window.G2.leave();
+  if (g2) window.G2.render(main, g2[1] || '');
+  else if (hash === '#/') renderHome();
+  else if (hash === '#/grade-1') renderGrade1();
   else if (m && termOf(+m[1]).open) {
     const t = termOf(+m[1]), rest = m[2];
     if (!rest) renderTerm(t);
@@ -832,6 +916,7 @@ function route() {
   window.scrollTo(0, 0);
 }
 window.addEventListener('hashchange', route);
+window.addEventListener('g2-language-change', () => { if (/^#\/grade-2(?:\/|$)/.test(location.hash)) route(); });
 route();
 
 if ('serviceWorker' in navigator) {

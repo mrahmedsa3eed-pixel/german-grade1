@@ -2,6 +2,12 @@
 (function(){
 'use strict';
 var D = {
+"ألعاب الصف التاني": "Grade 2 games",
+"دروس وتمارين ولعبة مراجعة": "Lessons, exercises and a review game",
+"ثبّت التطبيق على موبايلك": "Install the app on your phone",
+"اختار الصف": "Choose a grade",
+"دروس وتمارين وألعاب": "Lessons, exercises and games",
+"المنهج لسه مش متاح": "Curriculum not available yet",
 "صفر": "zero",
 "واحد": "one",
 "اتنين": "two",
@@ -599,7 +605,7 @@ css.textContent = [
 document.head.appendChild(css);
 
 var busy = false;
-function skip(el){ return el && el.closest && el.closest('script,style,textarea,[data-noi18n]'); }
+function skip(el){ return el && el.closest && el.closest('script,style,textarea,[data-noi18n],[data-g2-localized]'); }
 function doText(n){
   if (n.__en !== undefined && n.nodeValue === n.__en) return;
   var p = n.parentNode; if (!p || skip(p)) return;
@@ -661,6 +667,7 @@ function setLang(l){
   if (lang === 'en') walk(root); else restoreAll(root);
   if (btn) { btn.textContent = btnLabel(); btn.setAttribute('aria-label', lang==='en' ? 'العربية' : 'English'); }
   observe();
+  window.dispatchEvent(new Event('g2-language-change'));
 }
 function init(){
   btn = document.createElement('button');

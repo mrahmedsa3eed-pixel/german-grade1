@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مين بتكلم؟</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;padding:0}body{background:#F3F6F8;color:#004F4D;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-size:18px;line-height:1.5}
+.wrap{width:100%;max-width:720px;margin:0 auto;padding:12px}.card{background:#fff;border:3px solid #008378;border-radius:22px;padding:18px;box-shadow:0 4px 0 #006861}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.icon{font-size:44px;line-height:1}
+h1{font-size:32px;line-height:1.25;margin:8px 0}h2{font-size:22px;margin:6px 0}.muted{color:#006861}
+button{font:inherit;min-height:44px;min-width:44px;padding:11px 16px;border-radius:14px;border:2px solid #006861;background:#fff;color:#004F4D;cursor:pointer;font-weight:700}
+button:hover{background:#F3F6F8}button:focus-visible{outline:4px solid #008378;outline-offset:2px}
+.primary{background:#006861;color:#fff;width:100%;font-size:21px}.primary:hover{background:#004F4D}
+.meta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:700;color:#006861;margin:12px 0}
+.bar{height:14px;background:#F3F6F8;border:2px solid #006861;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:#008378;width:0}
+.de{direction:ltr;unicode-bidi:isolate;text-align:center;font-size:28px;font-weight:800;overflow-wrap:anywhere;margin:16px 0;color:#004F4D}
+.opts{display:grid;grid-template-columns:1fr;gap:10px;margin-top:14px}@media(min-width:560px){.opts{grid-template-columns:1fr 1fr}}
+.opt{direction:ltr;unicode-bidi:isolate;overflow-wrap:anywhere}.opt.local{direction:inherit}
+.opt.correct{background:#008378;color:#fff;border-color:#004F4D}.opt.wrong{background:#fff;color:#004F4D;border:3px dashed #004F4D;text-decoration:underline}
+.feedback{min-height:56px;margin:14px 0;padding:12px;border-radius:14px;background:#F3F6F8;border:2px solid #008378}
+.pairs{display:grid;gap:8px;margin:14px 0}.pairs div{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;background:#F3F6F8;border:2px solid #008378;border-radius:14px;padding:10px;text-align:center;overflow-wrap:anywhere}
+.hidden{display:none!important}.center{text-align:center}.big{font-size:44px;font-weight:800}
+
+.local-back{display:inline-flex;align-items:center;min-height:44px;padding:4px 2px;color:#004f4d;font-weight:750;margin-bottom:7px}
+.local-credit{font-size:.82rem;text-align:center;margin:22px 12px 6px;color:#4d6570}
+</style></head>
+<body>
+<main class="wrap"><a id="local-back" class="local-back" href="../../index.html#/grade-2/t1/wie-gehts">الرجوع للدرس</a><section class="card">
+<div class="top"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h17v12H9l-5 4v-4H3zM7 8h9M7 12h6"/></svg></span><button id="langBtn" type="button">English</button></div>
+<div id="intro">
+<h1 id="title">مين بتكلم؟</h1><p id="introText">بص على الموقف الأول: صاحبك، ولا أصحابك، ولا المدرّس؟ وبعدين اختار الكلمة الصح.</p><div id="extraIntro"></div>
+<button id="startBtn" class="primary" type="button">ابدأ اللعب ▶</button>
+</div>
+<div id="game" class="hidden">
+<div class="meta"><span id="round"></span><span id="progress"></span><span id="score"></span></div>
+<div class="bar" aria-hidden="true"><i id="barFill"></i></div>
+<div id="extraGame"></div>
+<h2 id="prompt" tabindex="-1"></h2>
+<p class="de" id="german" dir="ltr" lang="de"></p>
+<div class="center"><button id="hearBtn" type="button">اسمع الألماني</button></div>
+<div class="opts" id="opts"></div>
+<div class="feedback hidden" id="feedback" aria-live="polite"></div>
+<button id="nextBtn" class="primary hidden" type="button">السؤال اللي بعده ←</button>
+</div>
+<div id="end" class="hidden center">
+<div class="icon" aria-hidden="true">⭐</div><h1 id="endTitle" tabindex="-1"></h1>
+<p class="big" id="finalScore"></p><p id="endText"></p>
+<button id="againBtn" class="primary" type="button">العب تاني ↻</button>
+</div>
+</section><footer class="local-credit" dir="ltr">Created and developed by Mr/Ahmed Elsaeed ❤️</footer></main>
+<script>
+"use strict";
+const G={"titleAr": "مين بتكلم؟", "titleEn": "Who Are You Talking To?", "introAr": "بص على الموقف الأول: صاحبك، ولا أصحابك، ولا المدرّس؟ وبعدين اختار الكلمة الصح.", "introEn": "Look at the situation first: one friend, friends, or a teacher? Then choose the correct word.", "extra": "", "extraAlways": false, "questions": [{"roundAr": "الجولة 1: بتكلم مين؟", "roundEn": "Round 1: Who are you talking to?", "promptAr": "بتسأل صاحبك واحد. اختار الصح.", "promptEn": "You ask one friend. Choose correctly.", "de": "Wie geht es ___?", "options": [{"t": "dir"}, {"t": "euch"}, {"t": "Ihnen"}], "correct": 0, "explainAr": "لصاحب واحد بنقول dir.", "explainEn": "For one friend, we say dir."}, {"roundAr": "الجولة 1: بتكلم مين؟", "roundEn": "Round 1: Who are you talking to?", "promptAr": "بتسأل أصحابك كلهم. اختار الصح.", "promptEn": "You ask all your friends. Choose correctly.", "de": "Wie geht es ___?", "options": [{"t": "dir"}, {"t": "euch"}, {"t": "Ihnen"}], "correct": 1, "explainAr": "لأصحابك كمجموعة بنقول euch.", "explainEn": "For your friends as a group, we say euch."}, {"roundAr": "الجولة 1: بتكلم مين؟", "roundEn": "Round 1: Who are you talking to?", "promptAr": "بتسأل المدرّس بطريقة رسمية. اختار الصح.", "promptEn": "You are addressing your teacher formally. Choose the correct form.", "de": "Wie geht es ___?", "options": [{"t": "dir"}, {"t": "euch"}, {"t": "Ihnen"}], "correct": 2, "explainAr": "للمدرّس باحترام بنقول Ihnen.", "explainEn": "For a teacher, politely, we say Ihnen."}, {"roundAr": "الجولة 2: الرد عليّا ولا علينا؟", "roundEn": "Round 2: Me or us?", "promptAr": "إنت بترد عن نفسك وإنك كويس.", "promptEn": "You answer for yourself and you are well.", "de": "___ geht es gut.", "options": [{"t": "Mir"}, {"t": "Uns"}, {"t": "Dir"}], "correct": 0, "explainAr": "عن نفسك: Mir geht es gut.", "explainEn": "For yourself: Mir geht es gut."}, {"roundAr": "الجولة 2: الرد عليّا ولا علينا؟", "roundEn": "Round 2: Me or us?", "promptAr": "إنت بترد عنك إنت وأصحابك وإنكم كويسين.", "promptEn": "You answer for you and your friends, and you are well.", "de": "___ geht es gut.", "options": [{"t": "Mir"}, {"t": "Uns"}, {"t": "Euch"}], "correct": 1, "explainAr": "عن المجموعة: Uns geht es gut.", "explainEn": "For the group: Uns geht es gut."}, {"roundAr": "الجولة 2: الرد عليّا ولا علينا؟", "roundEn": "Round 2: Me or us?", "promptAr": "الرد ده معناه كويس ولا مش كويس؟", "promptEn": "Does this reply mean well or not well?", "de": "Mir geht es nicht gut.", "options": [{"ar": "مش كويس", "en": "Not well"}, {"ar": "كويس", "en": "Well"}], "correct": 0, "explainAr": "كلمة nicht بتخلي المعنى مش كويس.", "explainEn": "The word nicht makes it not well."}, {"roundAr": "الجولة 2: الرد عليّا ولا علينا؟", "roundEn": "Round 2: Me or us?", "promptAr": "الرد ده إيجابي ولا سلبي؟", "promptEn": "Is this reply positive or negative?", "de": "Uns geht es sehr gut!", "options": [{"ar": "إيجابي", "en": "Positive"}, {"ar": "سلبي", "en": "Negative"}], "correct": 0, "explainAr": "sehr gut يعني كويس أوي، فده إيجابي.", "explainEn": "sehr gut means very well, so it is positive."}, {"roundAr": "الجولة 3: الفعل الصح", "roundEn": "Round 3: Correct verb form", "promptAr": "اختار صيغة sein الصح.", "promptEn": "Choose the correct form of sein.", "de": "Ich ___ acht Jahre alt.", "options": [{"t": "bin"}, {"t": "bist"}, {"t": "sind"}], "correct": 0, "explainAr": "مع ich بنقول bin.", "explainEn": "With ich, we say bin."}, {"roundAr": "الجولة 3: الفعل الصح", "roundEn": "Round 3: Correct verb form", "promptAr": "اختار صيغة spielen الصح.", "promptEn": "Choose the correct form of spielen.", "de": "Ihr ___ im Garten.", "options": [{"t": "spiele"}, {"t": "spielt"}, {"t": "spielen"}], "correct": 1, "explainAr": "مع ihr بنقول spielt.", "explainEn": "With ihr, we say spielt."}, {"roundAr": "الجولة 3: الفعل الصح", "roundEn": "Round 3: Correct verb form", "promptAr": "اختار صيغة wohnen الصح.", "promptEn": "Choose the correct form of wohnen.", "de": "Wir ___ in Kairo.", "options": [{"t": "wohne"}, {"t": "wohnt"}, {"t": "wohnen"}], "correct": 2, "explainAr": "مع wir بنقول wohnen.", "explainEn": "With wir, we say wohnen."}]};
+const UI={ar:{start:"ابدأ اللعب ▶",hear:"اسمع الألماني",next:"السؤال اللي بعده ←",again:"العب تاني ↻",score:"النقط",question:"سؤال",of:"من",correct:"برافو! صح ✓",wrong:"مش صح ✗",end:"خلصت اللعبة!",great:"ممتاز! إنت بطل ★",good:"أحسنت! جرّب تاني عشان تجيب نقط أكتر ",noVoice:"مفيش صوت ألماني على الجهاز ده، بس الكلام مكتوب قدامك."},
+en:{start:"Start playing ▶",hear:"Hear the German",next:"Next question →",again:"Play again ↻",score:"Score",question:"Question",of:"of",correct:"Well done! Correct ✓",wrong:"Not correct ✗",end:"Game finished!",great:"Excellent! You are a star ★",good:"Good job! Play again to get more points ",noVoice:"No German voice is installed on this device, but the text is shown for you."}};
+let lang=new URLSearchParams(location.search).get("lang")==="en"?"en":"ar",idx=0,score=0,answered=false,shuffled=[],lastPick=null;
+const $=id=>document.getElementById(id);
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function setup(){shuffled=G.questions.map(q=>shuffle(q.options.map((o,i)=>({o:o,ok:i===q.correct}))));}
+function renderStatic(){
+ $("local-back").textContent=lang==="en"?"Back to the lesson":"الرجوع للدرس";
+ document.documentElement.lang=lang;document.documentElement.dir=(lang==="ar"?"rtl":"ltr");
+ $("langBtn").textContent=(lang==="ar"?"English":"العربية");
+ $("title").textContent=(lang==="ar"?G.titleAr:G.titleEn);
+ document.title=(lang==="ar"?G.titleAr:G.titleEn);
+ $("introText").textContent=(lang==="ar"?G.introAr:G.introEn);
+ $("extraIntro").innerHTML=G.extra||"";
+ $("extraGame").innerHTML=G.extraAlways?(G.extra||""):"";
+ $("startBtn").textContent=UI[lang].start;$("hearBtn").textContent=UI[lang].hear;
+ $("nextBtn").textContent=UI[lang].next;$("againBtn").textContent=UI[lang].again;
+ if(!$("game").classList.contains("hidden")){const pick=lastPick;renderQ(false);if(pick!==null)paintAnswer(pick,false);}
+ if(!$("end").classList.contains("hidden"))renderEnd();
+}
+function renderQ(focus=true){
+ const q=G.questions[idx];answered=false;lastPick=null;
+ $("round").textContent=(lang==="ar"?q.roundAr:q.roundEn);
+ $("progress").textContent=UI[lang].question+" "+(idx+1)+" "+UI[lang].of+" "+G.questions.length;
+ $("score").textContent="⭐ "+UI[lang].score+": "+score;
+ $("barFill").style.width=(idx/G.questions.length*100)+"%";
+ $("prompt").textContent=(lang==="ar"?q.promptAr:q.promptEn);
+ $("german").textContent=q.de;
+ $("feedback").className="feedback hidden";$("feedback").textContent="";
+ $("nextBtn").classList.add("hidden");
+ const box=$("opts");box.innerHTML="";
+ shuffled[idx].forEach(item=>{
+  const b=document.createElement("button");b.type="button";
+  b.className="opt"+(item.o.t?"":" local");
+  if(item.o.t){b.lang="de";b.dir="ltr";}
+  b.textContent=item.o.t||(lang==="ar"?item.o.ar:item.o.en);
+  b.onclick=()=>answer([...box.children].indexOf(b));box.appendChild(b);
+ });
+ if(focus)$("prompt").focus();
+}
+function answer(i){ if(!answered)paintAnswer(i,true); }
+function paintAnswer(i,fresh){
+ const btn=$("opts").children[i],item=shuffled[idx][i];
+ answered=true;lastPick=i;const q=G.questions[idx];
+ [...$("opts").children].forEach((b,i)=>{b.disabled=true;if(shuffled[idx][i].ok){b.classList.add("correct");b.textContent="✓ "+b.textContent;}});
+ if(item.ok){if(fresh)score++;}else{btn.classList.add("wrong");btn.textContent="✗ "+btn.textContent;}
+ $("score").textContent="⭐ "+UI[lang].score+": "+score;
+ $("barFill").style.width=((idx+1)/G.questions.length*100)+"%";
+ const f=$("feedback");f.classList.remove("hidden");
+ f.textContent=(item.ok?UI[lang].correct:UI[lang].wrong)+" — "+(lang==="ar"?q.explainAr:q.explainEn);
+ $("nextBtn").classList.remove("hidden");if(fresh)$("nextBtn").focus();
+}
+function renderEnd(){
+ $("endTitle").textContent=UI[lang].end;
+ $("finalScore").textContent="⭐ "+score+" / "+G.questions.length;
+ $("endText").textContent=(score>=G.questions.length-2?UI[lang].great:UI[lang].good);
+}
+function start(){idx=0;score=0;setup();$("intro").classList.add("hidden");$("end").classList.add("hidden");$("game").classList.remove("hidden");renderQ();}
+$("startBtn").onclick=start;$("againBtn").onclick=start;
+$("nextBtn").onclick=()=>{idx++;if(idx>=G.questions.length){$("game").classList.add("hidden");$("end").classList.remove("hidden");renderEnd();$("endTitle").focus();}else renderQ();};
+$("langBtn").onclick=()=>{lang=(lang==="ar"?"en":"ar");renderStatic();};
+$("hearBtn").onclick=()=>{
+ const text=G.questions[idx].de.replace(/___/g," … ").replace(/[🎉💬🌍🎂🌳]/g,"").trim();
+ const voices=("speechSynthesis" in window)?speechSynthesis.getVoices():[];
+ const v=voices.find(x=>x.lang&&/^de(?:[-_]|$)/i.test(x.lang));
+ if(!v||!text){const f=$("feedback");if(!answered){f.classList.remove("hidden");f.textContent=UI[lang].noVoice;}return;}
+ speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.voice=v;u.lang=v.lang;u.rate=0.85;speechSynthesis.speak(u);
+};
+if("speechSynthesis" in window)speechSynthesis.getVoices();
+setup();renderStatic();
+</script>
+</body>
+</html>
