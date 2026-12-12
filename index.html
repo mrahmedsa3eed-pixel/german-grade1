@@ -688,7 +688,7 @@ const g1TreeLessons=[
 const navTree=[{key:'home',word:'home',icon:'home',href:'#/'},...[1,2].map(g=>{
  const term=g===1?'#/t1':'#/grade-2/t1';
  const lessons=g===1?lessonsOf(1).map((l,i)=>navLesson(g1TreeLessons[i][0],g1TreeLessons[i][1],lessonPath(l),i+1)):window.G2_LESSONS.slice(0,3).map((l,i)=>navLesson(l.de,l.title,term+'/'+l.id,i+1));
- const games=g===1?[...g1TreeLessons.map(([de,label,file])=>navLesson(de,label,'games/t1/'+file)),navLesson('Was passt hier nicht?',['لعبة المختلف','Odd one out'],'games/t1/mukhtalif.html')]:window.G2_LESSONS.slice(0,3).map(l=>navLesson(l.de,l.title,'games/g2/'+l.id+'.html'));
+ const games=g===1?[...g1TreeLessons.map(([de,label,file])=>navLesson(de,label,'games/t1/'+file)),navLesson('Was passt hier nicht?',['لعبة المختلف','Odd one out'],'games/t1/mukhtalif.html')]: [...window.G2_LESSONS.slice(0,3).map(l=>navLesson(l.de,l.title,'games/g2/'+l.id+'.html')),navLesson('Was passt hier nicht?',['لعبة المختلف','Odd one out'],'games/g2/mukhtalif.html')];
  return {key:`g${g}`,grade:g,href:`#/grade-${g}`,children:[
   {key:`g${g}-t1`,word:'t1',href:term,children:[...lessons,
    {key:`g${g}-games`,word:'games',icon:'games',href:g===1?'games/t1/index.html':term+'/games',children:games},

@@ -41,12 +41,12 @@ const wordArt=(w)=>{
  if(p?.city && flags[p.city])return `<span class="g2-picture g2-city" aria-hidden="true"><svg viewBox="0 0 104 74" focusable="false"><rect width="104" height="74" rx="16" fill="#eaf6f3"/><path d="m14 52 13-22 22 6 25-13 16 14-9 16-22 2-17 7Z" fill="#c7e8df" stroke="#7cb8a8" stroke-width="2" stroke-dasharray="4 3"/><path d="M52 58C47 51 35 39 35 30a17 17 0 0 1 34 0c0 9-12 21-17 28Z" fill="#197b71" stroke="#174b4b" stroke-width="2"/><circle cx="52" cy="30" r="6" fill="white"/></svg><img alt="" decoding="async" src="${flags[p.city]}"></span>`;
  return '';
 };
-const speakBtn=(s,label)=>`<button class="hear" type="button" data-g2-say="${escape(s)}">${speaker} <span>${label}</span></button>`;
+const speakBtn=(s,label,name='')=>`<button class="hear" type="button" ${name?`aria-label="${name}: ${escape(s)}"`:''} data-g2-say="${escape(s)}">${speaker} <span>${label}</span></button>`;
 const link=(href,label)=>`<a class="next" href="${href}">${label}</a>`;
 const termHome=()=>`<p class="g2-crumb"><a class="back" href="${base}"><bdi lang="en">Grade 2</bdi></a></p>
 <header class="g2-hero"><div><h1 class="g2-title">${t('الترم الأول','Term 1')}</h1><p class="g2-sub">${t('دروس ألماني وتمارين','German lessons and practice')}</p></div>${art(0)}</header>
 <div class="g2-cards">${data.map((x,i)=>`<a class="tile g2-card" href="${term1}/${x.id}"><span class="g2-num" aria-hidden="true">${i+1}</span><span>${de(x.de)}<small>${text(x.title)}</small></span>${next}</a>`).join('')}</div>
-<div class="g2-box"><h2>${t('ألعاب الدروس','Lesson games')}</h2><p class="note">${t('كل درس له لعبة لوحده.','Each lesson has its own game.')}</p>${link(term1+'/games',t('شوف الألعاب','See the games'))}</div>
+<div class="g2-box"><h2>${t('ألعاب الترم الأول','Term 1 games')}</h2><p class="note">${t('العب ألعاب الدروس أو جرّب لعبة المختلف.','Play the lesson games or try Odd one out.')}</p>${link(term1+'/games',t('شوف الألعاب','See the games'))}</div>
 <div class="g2-box"><h2>${t('لعبة المراجعة','Review game')}</h2><p class="note">${t('راجع دروس الترم الأول في 6 أسئلة قصيرة.','Review Term 1 in 6 quick questions.')}</p>${link(term1+'/review',t('ابدأ اللعب','Start the game'))}</div>`;
 const home=()=>`<p class="g2-crumb"><a class="back" href="#/">${t('الرئيسية','Home')}</a></p>
 <header class="g2-hero"><div><h1 class="g2-title"><bdi lang="en">Grade 2</bdi></h1><p class="g2-sub">${t('اختار الترم','Choose a term')}</p></div>${art(0)}</header>
@@ -55,31 +55,31 @@ const home=()=>`<p class="g2-crumb"><a class="back" href="#/">${t('الرئيس�
 <div class="tile g2-card g2-locked" aria-disabled="true"><span class="g2-num" aria-hidden="true">2</span><span>${t('الترم التاني','Term 2')}</span><span class="g2-soon" lang="en">Soon</span></div>
 </div>`;
 const gameLink = x => `games/g2/${x.id}.html?lang=${window.__i18n?.lang()==='en'?'en':'ar'}`;
-const gameHub=()=>`<p class="g2-crumb"><a class="back" href="${base}"><bdi lang="en">Grade 2</bdi></a></p><h1 class="g2-title">${t('ألعاب الترم الأول','Term 1 games')}</h1><div class="g2-cards">${data.map((x,i)=>`<a class="tile g2-card" href="${gameLink(x)}"><span class="g2-num" aria-hidden="true">${i+1}</span><span>${de(x.de)}<small>${text(x.title)}</small></span>${next}</a>`).join('')}</div>`;
+const gameHub=()=>`<p class="g2-crumb"><a class="back" href="${base}"><bdi lang="en">Grade 2</bdi></a></p><h1 class="g2-title">${t('ألعاب الترم الأول','Term 1 games')}</h1><div class="g2-cards">${[...data,{id:'mukhtalif',de:'Was passt hier nicht?',title:['لعبة المختلف','Odd one out']}].map((x,i)=>`<a class="tile g2-card" href="${gameLink(x)}"><span class="g2-num" aria-hidden="true">${i+1}</span><span>${de(x.de)}<small>${text(x.title)}</small></span>${next}</a>`).join('')}</div>`;
 const mix=arr=>{const out=arr.slice();for(let i=out.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[out[i],out[j]]=[out[j],out[i]];}return out;};
 function lesson(x){const n=data.indexOf(x);return `
 <p class="g2-crumb"><a class="back" href="${base}"><bdi lang="en">Grade 2</bdi></a> · ${t('الدرس','Lesson')} ${n+1}</p>
 <header class="g2-hero"><div><h1 class="g2-title">${de(x.de)}</h1><p class="g2-sub">${text(x.title)}</p></div>${art(n)}</header>
 <div class="g2-intro">${x.intro.map(p=>`<p>${mixed(p)}</p>`).join('')}</div>
-<div class="g2-nav"><a class="back" href="#g2-practice" data-g2-jump="g2-practice">${t('روح للتمارين ↓','Go to exercises ↓')}</a></div>
+<div class="g2-nav"><a class="back" href="#g2-practice" data-g2-jump="g2-practice">${t('روح للتمارين ↓','Go to exercises ↓')}</a>${x.ex.some(q=>q.odd)?`<a class="back" href="#g2-odd-practice" data-g2-jump="g2-odd-practice">${t('تمارين المختلف ↓','Odd-one-out exercises ↓')}</a>`:''}</div>
 <p class="note">${t('دوس على أي كلمة أو جملة عشان تسمعها بالألماني.','Tap a word or sentence to hear it in German.')}</p><p class="g2-audio-note" id="g2-audio" role="status"></p>
 ${x.sections.map(sec=>`<section class="g2-section"><h2>${text(sec.title)}</h2><div class="grid">${sec.words.map(w=>`<button type="button" class="word g2-word" data-g2-say="${escape(w[0])}" title="${t('دوس عشان تسمع النطق','Tap to hear the pronunciation')}">${wordArt(w) || (w[3]?`<span class="g2-swatch" aria-hidden="true" style="background:${escape(w[3])}"></span>`:'')}<bdi class="de" lang="de" dir="ltr">${escape(w[0])}</bdi><span class="meaning"${/^\d[\d ]*$/.test(w[2])?' dir="ltr"':''}>${text(w.slice(1,3))}</span>${speaker}</button>`).join('')}</div></section>`).join('')}
 <section class="g2-section"><h2>${t('جمل نسمعها ونقولها','Listen and repeat')}</h2><div class="g2-phrases">${x.examples.map(w=>`<button type="button" class="sentence g2-phrase" data-g2-say="${escape(w[0])}"><span>${de(w[0])}<small>${text(w.slice(1,3))}</small></span>${speaker}</button>`).join('')}</div></section>
-<section class="g2-section" id="g2-practice" tabindex="-1"><h2>${t('تمارين الدرس','Lesson exercises')}</h2>${x.ex.map((q,i)=>exercise(q,i,false)).join('')}</section>
+<section class="g2-section" id="g2-practice" tabindex="-1"><h2>${t('تمارين الدرس','Lesson exercises')}</h2>${x.ex.map((q,i)=>q.odd?'':exercise(q,i,false)).join('')}${x.ex.some(q=>q.odd)?`<h3 id="g2-odd-practice" tabindex="-1">${de('Was passt hier nicht?')}</h3><p class="note">${t('اختار الكلمة المختلفة في كل سؤال.','Choose the odd one out in each question.')}</p>${x.ex.map((q,i)=>q.odd?exercise(q,i,false):'').join('')}`:''}</section>
 ${n===0?`<p class="g2-flag-credit">${t('الأعلام من','Flags from')} <bdi dir="ltr">Flagpedia.net</bdi></p>`:''}
 <div class="g2-box"><h2>${t('لعبة الدرس','Lesson game')}</h2>${link(gameLink(x),t('العب دلوقتي','Play now'))}</div>
 <div class="g2-box"><h2>${t('جرّب على ورقة','Try it on paper')}</h2><p class="note">${text(x.write)}</p></div>
 <div class="g2-nav">${link(n+1<data.length?term1+'/'+data[n+1].id:term1+'/review',n+1<data.length?t('الدرس اللي بعده','Next lesson'):t('لعبة المراجعة','Review game'))}</div>`;}
 function exercise(q,i,game){
- const id='g2-q'+i;const opts=mix(q.choices.map((value,index)=>({value,correct:index===0})));
+ const id='g2-q'+i;const opts=mix(q.choices.map(value=>({value,correct:JSON.stringify(value)===JSON.stringify(q.answer)})));
  const sw=q.swatch?`<span class="g2-swatch g2-swatch-box" style="background:${escape(q.swatch)}" role="img" aria-label="${text(q.alt)}"></span>`:'';
  return `<div class="ex g2-example" data-g2-q="${i}" ${game?'data-g2-game':''} data-mode="${q.mode}"><p id="${id}" class="ex-q">${mixed(q.prompt)}</p>${sw}${q.speech?speakBtn(q.speech,t('اسمع','Listen'))+`<button class="g2-reveal" type="button" aria-expanded="false" data-g2-show>${t('اظهر الكلام','Show transcript')}</button><p hidden data-g2-transcript>${de(q.speech)}</p><p class="g2-audio-note" role="status"></p>`:''}
- ${q.mode==='type'?`<form class="g2-form" autocomplete="off"><input lang="de" dir="ltr" autocapitalize="off" spellcheck="false" required aria-labelledby="${id}"><button type="button" data-g2-check class="next">${t('اتأكد','Check')}</button></form>`:`<div class="options">${opts.map(({value:c,correct})=>`<button type="button" class="option g2-option" data-g2-answer="${Number(correct)}" ${game&&session.done?(correct?'disabled style="background:#e7f4f1"':'disabled'):''}>${both(c)}</button>`).join('')}</div>`}
- <div class="g2-status" role="status" aria-live="polite">${game&&session.done?(session.correct?t('صح!','Correct!'):t('الإجابة الصح:','Correct answer:')+' '+both(q.answer)):''}</div></div>`;
+ ${q.mode==='type'?`<form class="g2-form" autocomplete="off"><input lang="de" dir="ltr" autocapitalize="off" spellcheck="false" required aria-labelledby="${id}"><button type="button" data-g2-check class="next">${t('اتأكد','Check')}</button></form>`:`<div class="options">${opts.map(({value:c,correct})=>`${q.odd?'<div class="g2-odd-choice">':''}<button type="button" class="option g2-option" data-g2-answer="${Number(correct)}" ${game&&session.done?(correct?'disabled style="background:#e7f4f1"':'disabled'):''}>${both(c)}</button>${q.odd?speakBtn(c,t('اسمع','Listen'),t('اسمع','Listen'))+'</div>':''}` ).join('')}</div>`}
+ ${q.odd?'<p class="g2-audio-note" role="status"></p>':''}<div class="g2-status" role="status" aria-live="polite">${game&&session.done?(session.correct?t('صح!','Correct!'):t('الإجابة الصح:','Correct answer:')+' '+both(q.answer)):''}</div></div>`;
 }
 const normalize=s=>s.normalize('NFC').trim().replace(/[.!?]+$/g,'').replace(/\s+/g,' ');
 let session=null;
-function startGame(){session={questions:mix(data.flatMap(l=>mix(l.ex.filter(q=>q.mode!=='type')).slice(0,2))),i:0,score:0,done:false};}
+function startGame(){session={questions:mix(data.flatMap(l=>mix(l.ex.filter(q=>q.mode!=='type'&&!q.odd)).slice(0,2))),i:0,score:0,done:false};}
 function review(){if(!session)startGame();const {questions,i,score}=session;return `<p class="g2-crumb"><a class="back" href="${base}"><bdi lang="en">Grade 2</bdi></a></p><h1 class="g2-title">${t('لعبة المراجعة','Review game')}</h1>${i<questions.length?`<p class="note">${t('سؤال','Question')} <bdi dir="ltr">${i+1} / ${questions.length}</bdi></p>${exercise(questions[i],i,true)}<button class="next" type="button" data-g2-next ${session.done?'':'hidden'}>${t('اللي بعده','Next')}</button>`:`<div class="g2-box"><h2>${t('خلصت المراجعة!','Review complete!')}</h2><p>${t('النتيجة','Score')}: <bdi>${score} / ${questions.length}</bdi></p><button class="next" type="button" data-g2-reset>${t('العب تاني','Play again')}</button></div>`}`;}
 let active=null, host;
 function render(root,path){host=root;
@@ -96,6 +96,7 @@ function answer(container,correct,button){const feedback=container.querySelector
  const current=game?session.questions[session.i]:data.find(x=>x.id===active).ex[+container.dataset.g2Q];
  feedback.className='g2-status '+(correct?'correct':'incorrect');
  feedback.innerHTML=correct?t('صح!','Correct!'):game?t('الإجابة الصح:','Correct answer:')+' '+both(current.answer):t('حاول تاني.','Try again.');
+ if(correct&&current.odd)feedback.innerHTML+=' '+text(current.explain);
  if(game){session.done=true;session.correct=correct;session.score+=Number(correct);host.querySelector('[data-g2-next]').hidden=false;host.querySelector('[data-g2-next]').focus();}
 }
 document.addEventListener('click',e=>{if(!host||!location.hash.startsWith(base)||!host.contains(e.target))return;const say=e.target.closest('[data-g2-say]');if(say){play(say.dataset.g2Say,say);return;}

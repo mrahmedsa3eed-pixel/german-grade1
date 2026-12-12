@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="color-scheme" content="light"><title>Was passt hier nicht? | Grade 2</title><style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:#F3F6F8;color:#004F4D;
+  font-family:"Cairo",system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;
+  font-size:18px;line-height:1.6;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+.wrap{width:100%;max-width:720px;margin:0 auto;padding:12px}
+.card{background:#fff;border:3px solid #008378;border-radius:22px;padding:18px;box-shadow:0 4px 0 #006861}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.icon{font-size:44px;line-height:1}
+h1{font-size:32px;line-height:1.3;margin:8px 0;font-weight:900}
+h2{font-size:22px;margin:6px 0;font-weight:800}
+p{margin:8px 0}
+.muted{color:#006861}
+button{
+  font:inherit;min-height:44px;min-width:44px;padding:11px 16px;border-radius:14px;
+  border:2px solid #006861;background:#fff;color:#004F4D;cursor:pointer;font-weight:700;
+}
+button:hover{background:#F3F6F8}
+button:focus-visible{outline:4px solid #008378;outline-offset:2px}
+.primary{background:#006861;color:#fff;width:100%;font-size:21px;font-weight:800}
+.primary:hover{background:#004F4D}
+.de-title{
+  direction:ltr;unicode-bidi:isolate;text-align:center;
+  font-size:30px;font-weight:900;color:#006861;margin:4px 0 10px;overflow-wrap:anywhere;
+}
+.howto{background:#F3F6F8;border:2px solid #008378;border-radius:14px;padding:12px 14px;margin:14px 0}
+.howto p{margin:4px 0}
+.meta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:800;color:#006861;margin:12px 0 8px}
+.bar{height:14px;background:#F3F6F8;border:2px solid #006861;border-radius:99px;overflow:hidden;margin-bottom:6px}
+.bar i{display:block;height:100%;background:#008378;width:0;transition:width .35s ease}
+.prompt-de{
+  direction:ltr;unicode-bidi:isolate;text-align:center;
+  font-size:26px;font-weight:900;color:#004F4D;margin:10px 0 2px;overflow-wrap:anywhere;
+}
+.opts{display:grid;grid-template-columns:1fr;gap:10px;margin-top:14px}
+@media(min-width:560px){.opts{grid-template-columns:1fr 1fr}}
+.opt-wrap{position:relative}
+.opt{
+  direction:ltr;unicode-bidi:isolate;overflow-wrap:anywhere;
+  width:100%;min-height:72px;font-size:24px;font-weight:800;
+  padding:14px 56px;text-align:center;border-radius:16px;
+}
+.opt.correct{background:#008378;color:#fff;border-color:#004F4D}
+.opt.wrong{background:#fff;color:#004F4D;border:3px dashed #004F4D;text-decoration:line-through}
+.opt:disabled{cursor:default;opacity:1}
+.opt.dim{opacity:.75}
+.speak{
+  position:absolute;top:50%;transform:translateY(-50%);inset-inline-end:8px;
+  min-width:44px;min-height:44px;padding:6px;border-radius:12px;font-size:20px;line-height:1;
+  background:#F3F6F8;z-index:1;
+}
+.speak:hover{background:#fff}
+.feedback{min-height:56px;margin:14px 0;padding:12px 14px;border-radius:14px;background:#F3F6F8;border:2px solid #008378}
+.feedback .verdict{font-size:21px;font-weight:900;margin:0 0 4px}
+.feedback p{margin:0}
+.hidden{display:none!important}
+.center{text-align:center}
+.big{font-size:46px;font-weight:900;margin:6px 0;color:#006861}
+.stars{font-size:30px;letter-spacing:2px;line-height:1.4;overflow-wrap:anywhere}
+.recap{margin:16px 0;text-align:start}
+.recap h2{text-align:center}
+.recap-row{
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  background:#F3F6F8;border:2px solid #008378;border-radius:14px;
+  padding:8px 12px;margin:8px 0;
+}
+.recap-num{font-weight:900;color:#006861;min-width:28px;text-align:center}
+.recap-words{direction:ltr;unicode-bidi:isolate;flex:1;overflow-wrap:anywhere;font-size:17px}
+.recap-words b{color:#006861;background:#fff;border:2px solid #008378;border-radius:8px;padding:0 6px}
+.recap .speak{position:static;transform:none;flex:none}
+footer{
+  text-align:center;padding:18px 12px 22px;color:#006861;
+  font-size:clamp(13px,3.7vw,16px);font-weight:700;direction:ltr;
+}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+
+.odd-back{min-height:44px;display:inline-flex;align-items:center;margin-bottom:8px;font-weight:700;color:#004f4d}.opt-wrap{display:grid;grid-template-columns:minmax(0,1fr) 48px;gap:6px;align-items:center}.opt{padding:10px 6px}.opt-wrap .speak{position:static;transform:none}.howto{font-size:16px} #oddAudio{font-size:15px} .de-title{font-size:clamp(23px,7vw,30px)}
+
+@media(max-width:400px){.opt{min-height:58px;font-size:20px}.card{padding:13px}.prompt-de{font-size:21px}}
+.speak svg{vertical-align:middle}
+</style></head>
+<body><main class="wrap"><a id="oddBack" class="odd-back" href="../../index.html#/grade-2/t1/games">الرجوع للألعاب</a>
+<section class="card">
+  <div class="top">
+    <span class="icon" aria-hidden="true">⌕</span>
+    <button id="langBtn" type="button">English</button>
+  </div>
+
+  <div id="intro">
+    <h1 id="title">طلّع الكلمة المختلفة</h1>
+    <p class="de-title" dir="ltr" lang="de">Was passt hier nicht?</p>
+    <p id="introText">في كل سؤال فيه 4 كلمات ألمانية: 3 منهم شبه بعض، وواحدة مختلفة. تقدر تطلّعها؟ عندك 10 أسئلة.</p>
+    <div class="howto">
+      <p id="how1">دوس على الكلمة المختلفة عشان تختارها، وهتسمع نطقها بالألماني.</p>
+      <p id="how2">🔊 ولو عايز تسمع نطق أي كلمة قبل ما تختار، دوس على علامة الصوت اللي جنبها.</p>
+      <p id="how3">كل إجابة صح بنقطة، وبعد كل سؤال هتعرف ليه الكلمة دي هي المختلفة.</p>
+    </div>
+    <button id="startBtn" class="primary" type="button">ابدأ اللعب ▶</button>
+  </div>
+
+  <div id="game" class="hidden">
+    <div class="meta">
+      <span id="progress"></span>
+      <span id="score"></span>
+    </div>
+    <div class="bar" aria-hidden="true"><i id="barFill"></i></div>
+    <p class="prompt-de" dir="ltr" lang="de">Was passt hier nicht?</p>
+    <h2 id="prompt" class="center" tabindex="-1"></h2>
+    <div class="opts" id="opts"></div>
+    <p id="oddAudio" role="status" hidden></p><div class="feedback hidden" id="feedback" aria-live="polite"></div>
+    <button id="nextBtn" class="primary hidden" type="button"></button>
+  </div>
+
+  <div id="end" class="hidden center">
+    <div class="icon" aria-hidden="true">★</div>
+    <h1 id="endTitle" tabindex="-1"></h1>
+    <p class="big" id="finalScore"></p>
+    <p class="stars" id="stars" aria-hidden="true"></p>
+    <p id="endText"></p>
+    <div class="recap" id="recap"></div>
+    <button id="againBtn" class="primary" type="button">العب تاني ↻</button>
+  </div>
+</section>
+</main>
+<footer dir="ltr">Created and developed by Mr/Ahmed Elsaeed ❤️</footer><script>
+"use strict";
+
+/* The 10 questions exactly as on the school worksheet.
+   Word positions are shuffled each play so the odd word is not always last. */
+var QUESTIONS = [
+  { words:["Guten Morgen","Guten Tag","Guten Abend","Tschüs"], odd:"Tschüs",
+    ar:"التلاتة الأوائل تحيات بنقولها لما نقابل حد: صباح الخير، نهارك سعيد، مساء الخير. لكن Tschüs بنقولها وإحنا ماشيين: مع السلامة!",
+    en:"The first three are greetings when we meet someone: good morning, good day, good evening. But Tschüs is what we say when we leave: bye!" },
+  { words:["Trinken","Kommen","Wohnen","Hallo"], odd:"Hallo",
+    ar:"Trinken وKommen وWohnen أفعال: يشرب، ييجي، يسكن. لكن Hallo تحية معناها أهلاً!",
+    en:"Trinken, Kommen and Wohnen are verbs: to drink, to come, to live. But Hallo is a greeting: hello!" },
+  { words:["Ich","Du","Sie","Wo"], odd:"Wo",
+    ar:"Ich وDu وSie ضمائر: أنا، إنت، حضرتك أو حضراتكم. لكن Wo كلمة سؤال معناها: فين؟",
+    en:"Ich, Du and Sie are pronouns: I, you, you (formal, singular or plural). But Wo is a question word: where?" },
+  { words:["Deutschland","Tunesien","Marokko","Woher"], odd:"Woher",
+    ar:"Deutschland وTunesien وMarokko أسماء بلاد: ألمانيا، تونس، المغرب. لكن Woher كلمة سؤال معناها: منين؟",
+    en:"Deutschland, Tunesien and Marokko are countries: Germany, Tunisia, Morocco. But Woher is a question word: where from?" },
+  { words:["Wo","Woher","Wie","Türkei"], odd:"Türkei",
+    ar:"Wo وWoher وWie كلمات سؤال: فين؟ منين؟ إزاي؟ لكن Türkei اسم بلد: تركيا.",
+    en:"Wo, Woher and Wie are question words: where? where from? how? But Türkei is a country: Türkiye." },
+  { words:["Bin","Bist","Sind","Max"], odd:"Max",
+    ar:"Bin وBist وSind أشكال من فعل sein اللي معناه يكون. لكن Max اسم ولد.",
+    en:"Bin, Bist and Sind are forms of the verb sein (to be). But Max is a boy's name." },
+  { words:["Gute Nacht","Auf Wiedersehen","Tschüs","USA"], odd:"USA",
+    ar:"Gute Nacht وAuf Wiedersehen وTschüs بنقولهم لما نمشي أو ننام: تصبح على خير، إلى اللقاء، مع السلامة. لكن USA اسم بلد: أمريكا.",
+    en:"Gute Nacht, Auf Wiedersehen and Tschüs are things we say when we leave or go to sleep: good night, goodbye, bye. But USA is a country." },
+  { words:["Kommen","Komme","Kommst","Wir"], odd:"Wir",
+    ar:"Kommen وKomme وKommst أشكال من فعل kommen اللي معناه ييجي. لكن Wir ضمير معناه: إحنا.",
+    en:"Kommen, Komme and Kommst are forms of the verb kommen (to come). But Wir is a pronoun: we." },
+  { words:["Kairo","Tunis","Rabat","woher"], odd:"woher",
+    ar:"Kairo وTunis وRabat أسماء مدن وعواصم: القاهرة، تونس، الرباط. لكن woher كلمة سؤال معناها: منين؟",
+    en:"Kairo, Tunis and Rabat are cities and capitals: Cairo, Tunis, Rabat. But woher is a question word: where from?" },
+  { words:["Australien","Schweiz","Türkei","Max"], odd:"Max",
+    ar:"Australien وSchweiz وTürkei أسماء بلاد: أستراليا، سويسرا، تركيا. لكن Max اسم ولد.",
+    en:"Australien, Schweiz and Türkei are countries: Australia, Switzerland, Türkiye. But Max is a boy's name." }
+];
+
+var UI = {
+  ar:{
+    langBtn:"English",
+    title:"طلّع الكلمة المختلفة",
+    intro:"في كل سؤال فيه 4 كلمات ألمانية: 3 منهم شبه بعض، وواحدة مختلفة. تقدر تطلّعها؟ عندك 10 أسئلة.",
+    how1:"دوس على الكلمة المختلفة عشان تختارها، وهتسمع نطقها بالألماني.",
+    how2:"ولو عايز تسمع نطق أي كلمة قبل ما تختار، دوس على علامة الصوت اللي جنبها.",
+    how3:"كل إجابة صح بنقطة، وبعد كل سؤال هتعرف ليه الكلمة دي هي المختلفة.",
+    start:"ابدأ اللعب ▶",
+    prompt:"إيه الكلمة المختلفة؟",
+    question:"سؤال", of:"من", score:"النقط",
+    correct:"برافو! صح ✓",
+    wrong:"مش صح ✗ الكلمة المختلفة هي:",
+    next:"السؤال اللي بعده ←",
+    last:"شوف النتيجة",
+    end:"خلصت اللعبة!",
+    great:"ممتاز! إنت بطل الكلمات",
+    good:"أحسنت! العب تاني عشان تجيب نقط أكتر",
+    tryAgain:"محاولة حلوة! بص على المراجعة تحت والعب تاني",
+    recap:"مراجعة سريعة",
+    again:"العب تاني ↻",
+    hear:"اسمع نطق"
+  },
+  en:{
+    langBtn:"عربي",
+    title:"Find the Odd Word",
+    intro:"Each question has 4 German words: 3 of them belong together, and 1 is different. Can you find it? You have 10 questions.",
+    how1:"Tap the odd word to choose it, and you will hear it pronounced in German.",
+    how2:"To hear any word before you choose, tap the speaker next to it.",
+    how3:"Each correct answer is 1 point, and after each question you will see why that word is the odd one.",
+    start:"Start ▶",
+    prompt:"Which word is different?",
+    question:"Question", of:"of", score:"Score",
+    correct:"Great! Correct ✓",
+    wrong:"Not quite ✗ The odd word is:",
+    next:"Next question →",
+    last:"See my score",
+    end:"You finished the game!",
+    great:"Excellent! You are a word champion",
+    good:"Well done! Play again to get more points",
+    tryAgain:"Nice try! Look at the review below and play again",
+    recap:"Quick review",
+    again:"Play again ↻",
+    hear:"Hear"
+  }
+};
+
+var lang = new URLSearchParams(location.search).get("lang")==="en" ? "en" : "ar";
+var idx = 0;
+var score = 0;
+var answered = false;
+var order = []; /* shuffled words for current question */
+
+function $(id){ return document.getElementById(id); }
+function t(){ return UI[lang]; }
+
+function speak(text){
+  const note=$("oddAudio");
+  note.hidden=true;
+  function unavailable(){ note.textContent=lang==="ar"?"النطق الألماني مش متاح على الجهاز ده.":"German audio is not available on this device.";note.hidden=false; }
+  if(!("speechSynthesis" in window)){unavailable();return;}
+  const synth=window.speechSynthesis;
+  const voice=synth.getVoices().find(v=>/^de(?:[-_]|$)/i.test(v.lang));
+  if(!voice){unavailable();return;}
+  synth.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=voice.lang;u.voice=voice;u.rate=.85;
+  u.onerror=e=>{if(!["canceled","interrupted"].includes(e.error))unavailable();};synth.speak(u);
+}
+if("speechSynthesis" in window) window.speechSynthesis.getVoices();
+
+function shuffle(arr){
+  var a = arr.slice();
+  for(var i=a.length-1;i>0;i--){
+    var j = Math.floor(Math.random()*(i+1));
+    var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+  }
+  return a;
+}
+
+function applyLang(){
+  document.documentElement.lang = lang;
+  document.documentElement.dir = (lang === "ar") ? "rtl" : "ltr";
+  $("langBtn").textContent = t().langBtn;
+  $("oddBack").textContent=lang==="ar"?"الرجوع للألعاب":"Back to games";
+  $("oddAudio").hidden=true;
+  $("title").textContent = t().title;
+  $("introText").textContent = t().intro;
+  $("how1").textContent = t().how1;
+  $("how2").textContent = t().how2;
+  $("how3").textContent = t().how3;
+  $("startBtn").textContent = t().start;
+  $("againBtn").textContent = t().again;
+  if(!$("game").classList.contains("hidden")) renderQuestion(true);
+  if(!$("end").classList.contains("hidden")) renderEnd();
+}
+
+function startGame(){
+  idx = 0;
+  score = 0;
+  $("intro").classList.add("hidden");
+  $("end").classList.add("hidden");
+  $("game").classList.remove("hidden");
+  order = shuffle(QUESTIONS[idx].words);
+  renderQuestion(false);
+  $("prompt").focus({preventScroll:true});
+}
+
+function renderQuestion(keepState){
+  var q = QUESTIONS[idx];
+  $("oddAudio").hidden=true;
+  if(!keepState){ answered = false; }
+  $("progress").textContent = t().question + " " + (idx+1) + " " + t().of + " " + QUESTIONS.length;
+  $("score").textContent = "" + t().score + ": " + score;
+  $("barFill").style.width = ((idx+Number(answered)) / QUESTIONS.length * 100) + "%";
+  $("prompt").textContent = t().prompt;
+
+  var box = $("opts");
+  box.innerHTML = "";
+  order.forEach(function(word){
+    var wrap = document.createElement("div");
+    wrap.className = "opt-wrap";
+
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "opt";
+    btn.dir = "ltr";
+    btn.lang = "de";
+    btn.textContent = word;
+    btn.dataset.word = word;
+    btn.addEventListener("click", function(){ choose(word, btn); });
+
+    var sp = document.createElement("button");
+    sp.type = "button";
+    sp.className = "speak";
+    sp.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9v6h4l5 4V5L7 9H3Zm13 0a4 4 0 0 1 0 6m2-8a7 7 0 0 1 0 10"/></svg>';
+    sp.setAttribute("aria-label", t().hear + " " + word);
+    sp.addEventListener("click", function(ev){
+      ev.stopPropagation();
+      speak(word);
+    });
+
+    wrap.appendChild(btn);
+    wrap.appendChild(sp);
+    box.appendChild(wrap);
+  });
+
+  if(keepState && answered){
+    markAnswered(null);
+  }else{
+    $("feedback").classList.add("hidden");
+    $("feedback").innerHTML = "";
+    $("nextBtn").classList.add("hidden");
+  }
+}
+
+var lastChosen = null;
+
+function choose(word, btn){
+  speak(word);
+  if(answered) return;
+  answered = true;
+  lastChosen = word;
+  var q = QUESTIONS[idx];
+  if(word === q.odd) score++;
+  $("score").textContent = "" + t().score + ": " + score;
+  $("barFill").style.width = ((idx+1) / QUESTIONS.length * 100) + "%";
+  markAnswered(btn);
+  $("nextBtn").focus({preventScroll:true});
+}
+
+function markAnswered(chosenBtn){
+  var q = QUESTIONS[idx];
+  var btns = $("opts").querySelectorAll(".opt");
+  btns.forEach(function(b){
+    b.disabled = true;
+    if(b.dataset.word === q.odd){
+      b.classList.add("correct");
+      b.textContent = "✓ " + b.dataset.word;
+    }else if(b.dataset.word === lastChosen){
+      b.classList.add("wrong");
+      b.textContent = "✗ " + b.dataset.word;
+    }else{
+      b.classList.add("dim");
+    }
+  });
+
+  var fb = $("feedback");
+  fb.innerHTML = "";
+  var verdict = document.createElement("p");
+  verdict.className = "verdict";
+  if(lastChosen === q.odd){
+    verdict.textContent = t().correct;
+  }else{
+    verdict.textContent = t().wrong + " ";
+    var oddSpan = document.createElement("span");
+    oddSpan.dir = "ltr";
+    oddSpan.lang = "de";
+    oddSpan.textContent = q.odd;
+    verdict.appendChild(oddSpan);
+  }
+  var explain = document.createElement("p");
+  explain.textContent = (lang === "ar") ? q.ar : q.en;
+  fb.appendChild(verdict);
+  fb.appendChild(explain);
+  fb.classList.remove("hidden");
+
+  var next = $("nextBtn");
+  next.textContent = (idx === QUESTIONS.length - 1) ? t().last : t().next;
+  next.classList.remove("hidden");
+}
+
+function nextQuestion(){
+  if(idx >= QUESTIONS.length - 1){
+    $("game").classList.add("hidden");
+    $("end").classList.remove("hidden");
+    renderEnd();
+    $("endTitle").focus();
+    return;
+  }
+  idx++;
+  lastChosen = null;
+  order = shuffle(QUESTIONS[idx].words);
+  renderQuestion(false);
+  $("prompt").focus({preventScroll:true});
+}
+
+function renderEnd(){
+  $("endTitle").textContent = t().end;
+  $("finalScore").textContent = score + " / " + QUESTIONS.length;
+  var stars = "";
+  for(var i=0;i<QUESTIONS.length;i++) stars += (i < score) ? "★" : "☆";
+  $("stars").textContent = stars;
+  $("endText").textContent = (score >= 9) ? t().great : (score >= 6 ? t().good : t().tryAgain);
+
+  var recap = $("recap");
+  recap.innerHTML = "";
+  var h = document.createElement("h2");
+  h.textContent = t().recap;
+  recap.appendChild(h);
+  QUESTIONS.forEach(function(q, i){
+    var row = document.createElement("div");
+    row.className = "recap-row";
+    var num = document.createElement("span");
+    num.className = "recap-num";
+    num.textContent = (i+1) + ".";
+    var words = document.createElement("span");
+    words.className = "recap-words";
+    words.dir = "ltr";
+    words.lang = "de";
+    q.words.forEach(function(w, j){
+      if(j > 0) words.appendChild(document.createTextNode(" – "));
+      if(w === q.odd){
+        var b = document.createElement("b");
+        b.textContent = w;
+        words.appendChild(b);
+      }else{
+        words.appendChild(document.createTextNode(w));
+      }
+    });
+    var sp = document.createElement("button");
+    sp.type = "button";
+    sp.className = "speak";
+    sp.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9v6h4l5 4V5L7 9H3Zm13 0a4 4 0 0 1 0 6m2-8a7 7 0 0 1 0 10"/></svg>';
+    sp.setAttribute("aria-label", t().hear + " " + q.odd);
+    sp.addEventListener("click", function(){ speak(q.odd); });
+    row.appendChild(num);
+    row.appendChild(words);
+    row.appendChild(sp);
+    recap.appendChild(row);
+  });
+}
+
+$("langBtn").addEventListener("click", function(){
+  lang = (lang === "ar") ? "en" : "ar";
+  applyLang();
+});
+$("startBtn").addEventListener("click", startGame);
+$("nextBtn").addEventListener("click", nextQuestion);
+$("againBtn").addEventListener("click", startGame);
+
+applyLang();
+</script></body></html>

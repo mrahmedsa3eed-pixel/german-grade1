@@ -74,3 +74,7 @@ body.g2-screen:has([data-g2-next], [data-g2-reset]) #install { display:none; }
 
 .g2-screen .g2-picture svg text{direction:ltr;unicode-bidi:isolate}
 @media(max-width:350px){.g2-screen .g2-word .de{font-size:.93rem}}
+
+.g2-odd-choice{display:flex;gap:6px;align-items:stretch;min-width:0}
+.g2-odd-choice .g2-option{flex:1;min-width:0;overflow-wrap:anywhere;min-height:44px}
+.g2-odd-choice .hear{min-width:44px;min-height:44px;font-size:.78rem;margin:0}
